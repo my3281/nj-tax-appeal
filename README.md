@@ -4,7 +4,7 @@ A prototype that tells whether a New Jersey single-family home is over-assessed 
 
 Enter a county, municipality, address and the home's living area. The tool picks three comparable sales nearby, adjusts their prices to the subject home, estimates its market value as of the valuation date, and applies New Jersey's Chapter 123 test.
 
-**Live site:** https://maggieyuan0622.github.io/nj-tax-appeal/ *(update with the actual GitHub username)*
+**Live site:** https://my3281.github.io/nj-tax-appeal/
 
 ## Coverage
 
