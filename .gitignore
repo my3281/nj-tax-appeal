@@ -1,0 +1,15 @@
+# Raw inputs are not committed (size limits, licensing, personal names in SR1A)
+raw/
+*.txt
+*.zip
+*.sqlite
+*ATTOM*.csv
+pipeline/*.pkl
+pipeline/NJ_3县_*.csv
+pipeline/houses_v2.pkl
+pipeline/comps_clean.pkl
+pipeline/munis_v2.json
+pipeline/county_coef.json
+pipeline/fit_log.txt
+__pycache__/
+.DS_Store

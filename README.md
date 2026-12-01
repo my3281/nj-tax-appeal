@@ -1,0 +1,78 @@
+# NJ Tax Appeal Check
+
+A prototype that tells whether a New Jersey single-family home is over-assessed for property tax, and by how much the owner may be overpaying.
+
+Enter a county, municipality, address and the home's living area. The tool picks three comparable sales nearby, adjusts their prices to the subject home, estimates its market value as of the valuation date, and applies New Jersey's Chapter 123 test.
+
+**Live site:** https://maggieyuan0622.github.io/nj-tax-appeal/ *(update with the actual GitHub username)*
+
+## Coverage
+
+| | |
+|---|---|
+| Area | Bergen, Essex and Middlesex counties (South Plainfield excluded) |
+| Homes | 426,289 Class 2 single-family homes |
+| Comparable sales | ~15,000 usable SR-1A sales, Jan 2024 – Jun 2026 |
+| Tax year | 2026 (valuation date October 1, 2025) |
+
+## Data sources (all public)
+
+| Data | Source | Used for |
+|---|---|---|
+| 2026 MOD-IV tax list | NJ Division of Taxation | Assessments (land, improvement, net), prior-year assessment, 2025 tax billed |
+| SR-1A sales, 2025 and 2026 files | NJ Division of Taxation | Comparable sales, living area, usable-sale flag |
+| Parcels and MOD-IV Composite | NJ Office of GIS | Parcel coordinates (distance only, not a valuation feature) |
+| 2026 Chapter 123 average ratios | NJ Division of Taxation | Average ratio and common level range per municipality |
+| 2024 and 2025 General Tax Rates | NJ Division of Taxation | General and effective tax rates |
+
+Home features come from a 21-field dataset assembled for this project. Eleven fields that need MLS-type data (renovation, condition, bedrooms, baths, basement, pool, fireplaces, central air) are not used yet.
+
+## Method
+
+1. **Comparable selection.** Same municipality; usable single-lot sale between 10/1/2024 and 3/31/2026 (relaxed to 10/1/2023). Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories; relaxed once to ±40%, ±30, ±100%, ±2, any. Ranked by distance, living area, age, lot, class and sale date.
+2. **Adjustments.** One log-price regression per municipality (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model when sales are few. Coefficients with an implausible sign are set to zero. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
+3. **Value.** Weighted average of the three adjusted prices (lower gross adjustment, higher weight).
+4. **Chapter 123.** Assessment ÷ value compared with the municipality's average ratio ±15% (ratios above 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value, flagged only beyond a 10% margin. Over-assessed homes get a corrected assessment (value × average ratio) and an estimated yearly overpayment.
+5. **Confidence.** Low-confidence results (fewer than three comps, or a comp over the adjustment limits) give no verdict and are marked for manual review.
+
+Leave-one-out test on 10,811 sales: median absolute error 10.8%, 47% within 10%.
+
+## Run locally
+
+The page loads its data with `fetch`, so it must be served, not opened as a file.
+
+```
+cd docs
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. On Windows, double-click `docs/start.bat`.
+
+## Rebuild the data
+
+Put the raw files in `raw/` (not committed):
+
+- `NJ_3县_单户住宅_21字段_v2.csv` (21-field home dataset)
+- `Bergen 26 RE.txt`, `Essex 26 RE.txt`, `Middlesex 26 RE.txt` (from the 2026 MOD-IV download)
+- `Sales2025.txt`, `Sales2026.txt` (SR-1A)
+- `nj_sf_bergen.csv`, `nj_sf_essex.csv`, `nj_sf_middlesex.csv` (parcel coordinates from the NJOGIS service)
+
+Then, from `pipeline/`:
+
+```
+python build_comps.py        # comparable-sales library
+python fit_adjust.py         # coefficients per municipality
+python prep_v2.py            # homes + assessments + municipal parameters
+python build_site_v2.py      # docs/data/*.json
+python assemble_page.py      # docs/index.html
+node validate2.js            # leave-one-out accuracy
+```
+
+For a new tax year, replace the inputs (MOD-IV list, Chapter 123 table, tax rates, newer SR-1A files), update the valuation date in `fit_adjust.py` and `engine2.js`, and rerun.
+
+## Known limitations
+
+- 2026 general tax rates were not yet published; overpayment uses each home's 2025 billed rate (rescaled in revaluation towns).
+- Revaluation towns are detected from the change in assessments (median change outside 0.87–1.15) and should be verified.
+- Small municipalities have few sales, so their adjustment rates lean on the county model.
+- Living area is entered by the owner and strongly affects the result.

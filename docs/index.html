@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NJ Tax Appeal Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful appraiser's worksheet, plain and exact.
+   IDEA: the county tax board's comparable-sales grid plus the Chapter 123 corridor.
+   PICTURE: the corridor ruler, where the house's assessment ratio lands against the legal band.
+   COLOUR and TYPE: white paper, ink, carmine for over-assessed, prussian for fair/under; Literata throughout.
+   LAYOUT: lookup row, verdict and corridor, key figures, comps grid, method notes. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b2);--rule:light-dark(#d9dce3,#2a2f3a);--soft:light-dark(#f4f5f8,#171b23);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6aaef0);--band:light-dark(#e3ecf6,#1b2b3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;font-weight:600}
+.sub{color:var(--mute);margin:0;font-size:15px}
+.look{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.8fr) 150px auto;gap:12px;align-items:end;margin-top:22px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+select,input,button{font:inherit;font-size:16px;height:46px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+button{background:var(--ink);color:var(--bg);border:0;font-weight:600;cursor:pointer;padding:0 22px;width:auto}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.msg{color:var(--mute);font-size:15px;margin-top:10px;min-height:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center;border-top:2px solid var(--ink)}
+.verdict .tag{font-size:13px;color:var(--mute)}
+.verdict .big{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;margin:6px 0 10px}
+.verdict .big.over{color:var(--red)}.verdict .big.ok{color:var(--blue)}
+.verdict p{margin:0 0 8px;max-width:60ch}
+.fig{position:relative;min-height:190px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpi{padding:14px 16px;border-right:1px solid var(--rule)}.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:clamp(20px,2.4vw,26px);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;color:var(--mute);font-weight:400}
+thead th{font-weight:600;color:var(--ink);vertical-align:bottom;white-space:normal;min-width:130px}
+thead th.subj{background:var(--soft)}td.subj{background:var(--soft)}
+tr.sec td{color:var(--ink);font-weight:600;padding-top:16px;border-bottom:1px solid var(--ink)}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.neg{color:var(--red)}.pos{color:var(--blue)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.rec td{white-space:normal}
+details{border-top:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:600}
+details p,details li{max-width:80ch;font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+.hide{display:none}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.flag{color:var(--red)}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:1px 9px;margin:2px 4px 2px 0}
+@media(max-width:900px){.look{grid-template-columns:1fr 1fr}.look .sq{grid-column:auto}.look .addr{grid-column:1/-1}.hero,.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:600px){table{font-size:13px}.look{grid-template-columns:1fr}button{width:100%}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Is this New Jersey house over-assessed?</h1>
+  <p class="sub" id="dataline">Tax year 2026 · single-family homes · loading data…</p>
+  <form class="look" id="f" autocomplete="off">
+    <div><label for="cty">County</label><select id="cty"></select></div>
+    <div><label for="mun">Municipality</label><select id="mun"></select></div>
+    <div class="addr"><label for="addr">Property address</label><input id="addr" list="addrs" placeholder="e.g. 12 MAIN ST" spellcheck="false"><datalist id="addrs"></datalist></div>
+    <div class="sq"><label for="sqft">Living area (sq ft)</label><input id="sqft" type="number" min="300" max="20000" step="1" inputmode="numeric" placeholder="Owner enters"></div>
+    <button id="go" type="submit" disabled>Analyze</button>
+  </form>
+  <div class="hint" id="sqhint">Living area is entered by the owner. If the house sold in 2024–2026, the recorded figure is filled in for the owner to confirm.</div>
+  <div class="msg" id="msg"></div>
+</div></section>
+
+<div id="out" class="hide">
+<section class="band" style="padding-top:0"><div class="wrap hero">
+  <div class="verdict" id="verdict"></div>
+  <div><div class="fig" id="corr"><svg id="cs" role="img" aria-label="Chapter 123 corridor"></svg></div>
+  <p class="note" id="corrnote"></p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap kpis" id="kpis"></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Comparable sales and adjustments</h2>
+  <div class="scroll"><table id="grid"></table></div>
+  <p class="note" id="gridnote"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div><h2>Assessment and tax</h2><table class="rec" id="rec"></table></div>
+  <div><h2>Municipal parameters</h2><table class="rec" id="mrec"></table></div>
+</div></section>
+</div>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<details><summary>Method</summary>
+<ol>
+<li><b>Houses.</b> The 21-field dataset of Class 2 single-family homes in Bergen, Essex and Middlesex (v2), excluding South Plainfield. Assessments and last year's tax come from the 2026 MOD-IV tax list. Coordinates from the NJ Office of GIS parcel layer are used only to measure distance between houses.</li>
+<li><b>Comparable sales.</b> SR-1A deed records for 2024–2026 that the state marked usable, single-lot, matched to a house in the dataset. Living area comes from SR-1A. Sales more than 3.5 standard deviations from the county model are removed.</li>
+<li><b>Comp rules.</b> Same municipality; sold between 10/1/2024 and 3/31/2026 (relaxed to 10/1/2023). Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (relaxed once to ±40%, ±30, ±100%, ±2, any stories). Ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced by the next one.</li>
+<li><b>Adjustments.</b> One log-price regression per municipality on its own sales (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model when sales are few. Coefficients with an impossible sign (class, garage, lot, living area, age) are set to zero. Each comp's price is adjusted to the subject and to 10/1/2025.</li>
+<li><b>Indicated value.</b> Weighted average of the three adjusted prices; lower gross adjustment, higher weight.</li>
+<li><b>Confidence.</b> High: three comps within the adjustment limits, strict rules, adjusted prices within 15% of each other. Medium: three comps within the limits, but relaxed rules or a wider spread. Low: fewer than three comps, or a comp over the limits. A low-confidence result gives no over/under verdict and is sent for manual review.</li>
+<li><b>Tax rate.</b> 2026 rates are not yet published. The overpayment uses the house's own 2025 billed rate (2025 tax ÷ TY2025 assessment, which includes any fire-district tax), rescaled in towns that revalued.</li>
+<li><b>Chapter 123, tax year 2026.</b> Assessment ÷ indicated value is compared with the Director's average ratio and its ±15% common level range (2026 Chapter 123 table; ratios over 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value; the tool flags only assessments more than 10% above the indicated value, since that is about the model's typical error. If the ratio is above the upper limit, the assessment is reduced to value × average ratio; the yearly overpayment is the reduction × the estimated 2026 rate.</li>
+</ol>
+<p class="note">Not yet used (need MLS data): renovation, last renovation year, condition, bedrooms, full baths, half baths, basement type, basement finish, pool, fireplaces, central air. The 2026 general tax rates are not yet published; the 2025 rate is used, rescaled by the change in total assessments in towns that revalued.</p>
+</details>
+</div></section>
+
+<script>
+// NJ tax-appeal engine v2 (tax year 2026, valuation date 10/1/2025).
+// Comp rules: 4 layers agreed with the user. Works in browser (window.PTA) and Node (module.exports).
+(function (root) {
+  const VAL = '2025-10-01';
+  const WIN = { from: '2024-10-01', to: '2026-03-31', fromWide: '2023-10-01' };   // 12 months before / 6 after; relax to 24 before
+  const STRICT = { sqft: 0.25, yb: 15, lot: 0.50, cls: 1, stories: true };
+  const RELAX = { sqft: 0.40, yb: 30, lot: 1.00, cls: 2, stories: false };
+  const GROSS_MAX = 0.25, NET_MAX = 0.15;
+  const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
+
+  const months = d => (Date.parse(d + 'T00:00:00Z') - Date.parse(VAL + 'T00:00:00Z')) / 864e5 / 30.44;
+  const km = (a, b) => {
+    if (a.lat == null || b.lat == null) return null;
+    const t = Math.PI / 180, dl = (b.lat - a.lat) * t, dn = (b.lon - a.lon) * t;
+    const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dn / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const okCls = c => c != null && c >= 12 && c <= 25 ? c : null;      // class 10 / out of R-12..R-23 range = unknown
+  const lnLot = a => a > 0 ? Math.log(Math.min(Math.max(a, 0.02), 10)) : null;
+  const age = y => y ? Math.min(Math.max(2026 - y, 0), 150) : null;
+  const both = (a, b) => a != null && b != null;
+
+  function passes(s, c, T) {
+    if (Math.abs(Math.log(c.sqft / s.sqft)) > Math.log(1 + T.sqft)) return false;
+    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > T.yb) return false;
+    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && Math.abs(Math.log(c.lot / s.lot)) > Math.log(1 + T.lot)) return false;
+    if (both(okCls(s.cls), okCls(c.cls)) && Math.abs(s.cls - c.cls) > T.cls) return false;
+    if (T.stories && both(s.stories, c.stories) && s.stories !== c.stories) return false;
+    return true;
+  }
+
+  function score(s, c) {
+    const d = km(s, c);
+    const W = root.PTA_W || {d: 5, s: 20};
+    return (d == null ? 1 : d * W.d)
+      + Math.abs(Math.log(c.sqft / s.sqft)) * W.s                     // living area: 10% ≈ 2 points; distance: 1 km = 5 points
+      + (both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5)
+      + (both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5)
+      + (both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5)
+      + Math.abs(months(c.date)) / 12;                               // recency
+  }
+
+  // Sequential multiplicative adjustments using the municipal coefficients (b_*)
+  function adjust(s, c, b) {
+    const lines = []; let p = c.price;
+    const add = (key, label, delta, sv, cv) => {
+      const ok = delta != null && isFinite(delta) && Math.abs(delta) > 1e-9;
+      const amt = ok ? p * (Math.exp(delta) - 1) : 0; if (ok) p += amt;
+      lines.push({ key, label, amt, sv, cv });
+    };
+    add('time', 'Time (to 10/1/2025)', b.months * (0 - months(c.date)), '10/2025', c.date.slice(0, 7));
+    add('sqft', 'Living area', b.ln_sqft * Math.log(s.sqft / c.sqft), s.sqft, c.sqft);
+    add('lot', 'Lot size', both(lnLot(s.lot), lnLot(c.lot)) ? b.ln_lot * (lnLot(s.lot) - lnLot(c.lot)) : null, s.lot, c.lot);
+    add('age', 'Age (year built)', both(age(s.yb), age(c.yb)) ? b.age * (age(s.yb) - age(c.yb)) : null, s.yb, c.yb);
+    add('cls', 'Building class', both(okCls(s.cls), okCls(c.cls)) ? b.cls * (s.cls - c.cls) : null, s.cls, c.cls);
+    add('stories', 'Stories', both(s.stories, c.stories) ? b.stories * (Math.min(Math.max(s.stories, 1), 3) - Math.min(Math.max(c.stories, 1), 3)) : null, s.stories, c.stories);
+    add('gar', 'Garage spaces', both(s.gar, c.gar) ? b.gar * (Math.min(s.gar, 4) - Math.min(c.gar, 4)) : null, s.gar, c.gar);
+    const gross = lines.reduce((a, l) => a + Math.abs(l.amt), 0);
+    return { lines, adjusted: p, grossPct: gross / c.price, netPct: (p - c.price) / c.price };
+  }
+
+  // s: subject {id (block|lot), sqft, lot (acres),yb,cls,stories,gar,lat,lon,net26,...}; comps: array; m: municipal parameters
+  function analyze(s, comps, m) {
+    if (!(s.sqft > 0)) return { error: 'Living area is required.' };
+    const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot; the subject's own sale is never a comp
+    let relaxed = false;
+    let cand = pool.filter(c => c.date >= WIN.from && passes(s, c, STRICT));
+    if (cand.length < 3) { relaxed = true; cand = pool.filter(c => c.date >= WIN.fromWide && passes(s, c, RELAX)); }
+    cand = cand.map(c => ({ c, sc: score(s, c) })).sort((a, b) => a.sc - b.sc);
+    const chosen = [], rejected = [];
+    for (const x of cand) {
+      const a = adjust(s, x.c, m.b);
+      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc }, a);
+      if (a.grossPct <= GROSS_MAX && Math.abs(a.netPct) <= NET_MAX) chosen.push(item); else rejected.push(item);
+      if (chosen.length === 3) break;
+    }
+    let overLimit = 0;
+    while (chosen.length < 3 && rejected.length) {                   // fallback: least-adjusted rejects, flagged
+      rejected.sort((a, b) => a.grossPct - b.grossPct); chosen.push(Object.assign(rejected.shift(), { overLimit: true })); overLimit++;
+    }
+    if (!chosen.length) return { error: 'No comparable sales meet the rules in this municipality.', relaxed };
+    const w = chosen.map(c => 1 / (0.05 + c.grossPct)), W = w.reduce((a, b) => a + b, 0);
+    const value = chosen.reduce((a, c, i) => a + c.adjusted * w[i], 0) / W;
+    const adj = chosen.map(c => c.adjusted), spread = (Math.max(...adj) - Math.min(...adj)) / value;
+
+    // Chapter 123 (TY2026). Ratios above 100% are treated as 100%. Revaluation year: common level is 100% of true value.
+    let r = Math.min(m.ch123[0], 100) / 100, lo = m.ch123[1] / 100, hi = m.ch123[2] / 100, basis = 'ch123';
+    if (m.ch123[0] > 100) { lo = 0.85; hi = 1.15; }
+    if (m.reval26) { r = 1; lo = 1; hi = 1 + REVAL_MARGIN; basis = 'reval'; }   // flag only beyond the model's typical error
+    const ratio = s.net26 / value;
+    let status, corrected = s.net26;
+    if (ratio > hi) { status = 'over'; corrected = value * r; }
+    else if (basis === 'reval') status = 'fair';                       // revaluation year: only over-assessment is flagged
+    else if (ratio < lo) { status = 'under'; corrected = value * r; }
+    else status = ratio > r ? 'high-within' : 'fair';
+    // 2026 rate per $100: the house's own 2025 billed rate (captures fire-district tax), rescaled like the town's general rate
+    const own = s.tax25 > 0 && s.net25 > 0 ? 100 * s.tax25 / s.net25 : null;
+    const rate = own != null ? own * m.g26_est / m.g25 : m.g26_est;
+    const ownSale = comps.find(c => c.id === s.id) || null;              // subject's own recent usable sale: cross-check only
+    const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
+    const conf = chosen.length < 3 || overLimit ? 'low' : (spread <= 0.15 && !relaxed ? 'high' : 'medium');
+    chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
+    return { subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
+      overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length };
+  }
+
+  const api = { analyze, months, km, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX };
+  if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = v => v == null || !isFinite(v) ? '—' : (v < 0 ? '−$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US');
+const sgn = v => !v ? '<span class="note">0</span>' : `<span class="${v < 0 ? 'neg' : 'pos'}">${v < 0 ? '−' : '+'}$${Math.round(Math.abs(v)).toLocaleString('en-US')}</span>`;
+const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v * 100).toFixed(d) + '%';
+const num = v => v == null ? '—' : (+v).toLocaleString('en-US');
+const title = s => esc(String(s).toLowerCase().replace(/\b\w/g, c => c.toUpperCase()));
+const H = ['block','lotno','qual','addr','land26','impr26','net26','tax25','net25','sqftRec','lot','yb','cls','stories','gar','garType','style','lat','lon','amb'];
+const C = ['block','lotno','addr','date','price','sqft','lot','yb','cls','stories','gar','lat','lon','net26','tax25'];
+const obj = (cols, r) => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); o.id = o.block + '|' + o.lotno; return o; };
+const GAR = { '有（类型未注明）': 'Garage, type not stated', '附属': 'Attached', '独立': 'Detached', '内置': 'Built-in', '无': 'None' };
+const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
+let META, D = null, CUR = null, last = null, sel = null;
+
+fetch('data/meta.json').then(r => r.json()).then(m => {
+  META = m;
+  const cs = [...new Set(Object.values(m.munis).map(x => x.county))].sort();
+  const n = Object.values(m.munis).reduce((a, x) => a + x.n, 0), ns = Object.values(m.munis).reduce((a, x) => a + x.nsales, 0);
+  $('dataline').textContent = `Tax year 2026 · ${cs.join(', ')} counties · ${n.toLocaleString('en-US')} single-family homes · ${ns.toLocaleString('en-US')} comparable sales · valuation date Oct 1, 2025`;
+  $('cty').innerHTML = cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const sc = store.get('pta2-cty'); if (sc && cs.includes(sc)) $('cty').value = sc;
+  fillMun(store.get('pta2-mun'));
+}).catch(() => { $('msg').textContent = 'Could not load the dataset.'; });
+
+function fillMun(pref) {
+  const ms = Object.entries(META.munis).filter(([, x]) => x.county === $('cty').value).sort((a, b) => a[1].name.localeCompare(b[1].name));
+  $('mun').innerHTML = ms.map(([k, x]) => `<option value="${esc(k)}">${esc(x.name)}</option>`).join('');
+  if (pref && ms.some(([k]) => k === pref)) $('mun').value = pref;
+  loadMun();
+}
+function loadMun() {
+  const k = $('mun').value; CUR = k; D = null; $('go').disabled = true; $('msg').textContent = 'Loading parcels…';
+  store.set('pta2-cty', $('cty').value); store.set('pta2-mun', k);
+  fetch(`data/m${k}.json`).then(r => r.json()).then(d => {
+    if (CUR !== k) return;
+    D = { h: d.h.map(r => obj(H, r)), c: d.c.map(r => obj(C, r)) };
+    const seen = new Set();
+    $('addrs').innerHTML = D.h.map(h => h.addr).filter(a => a && !seen.has(a) && seen.add(a)).map(a => `<option value="${esc(a)}">`).join('');
+    const m = META.munis[k];
+    $('msg').textContent = `${m.n.toLocaleString('en-US')} homes · ${m.nsales} comparable sales` + (m.reval26 ? ' · revalued for 2026' : '');
+    $('go').disabled = false;
+    const sa = store.get('pta2-addr-' + k); if (sa && !$('addr').value) { $('addr').value = sa; pick(); }
+  }).catch(() => { $('msg').textContent = 'Could not load this municipality.'; });
+}
+function find(q) {
+  q = q.trim().toUpperCase().replace(/\s+/g, ' ');
+  if (!q || !D) return null;
+  const hits = D.h.filter(h => h.addr === q);
+  return hits.length ? hits : null;
+}
+function pick() {
+  const hits = find($('addr').value); sel = hits ? hits[0] : null;
+  if (sel && sel.sqftRec) { $('sqft').value = sel.sqftRec; $('sqhint').textContent = `Recorded living area ${num(sel.sqftRec)} sq ft from a 2024–2026 sale. Owner to confirm or correct.`; }
+  else if (sel) { $('sqhint').textContent = 'No recorded living area for this house. Owner enters it.'; if (!$('sqft').value) $('sqft').focus(); }
+}
+$('cty').addEventListener('change', () => fillMun());
+$('mun').addEventListener('change', () => { $('addr').value = ''; $('sqft').value = ''; loadMun(); });
+$('addr').addEventListener('change', () => { $('sqft').value = ''; pick(); });
+$('f').addEventListener('submit', e => {
+  e.preventDefault(); if (!D) return;
+  const hits = find($('addr').value);
+  if (!hits) { const q = $('addr').value.trim().toUpperCase(); const near = q ? D.h.filter(h => h.addr.includes(q)).slice(0, 4).map(h => h.addr) : [];
+    $('msg').textContent = near.length ? 'Did you mean: ' + near.join(' · ') : 'No single-family home with that address in this municipality.'; return; }
+  const sq = +$('sqft').value;
+  if (!(sq >= 300 && sq <= 20000)) { $('msg').textContent = 'Enter the living area in square feet (300–20,000).'; $('sqft').focus(); return; }
+  const s = Object.assign({}, hits[0], { sqft: sq });
+  store.set('pta2-addr-' + CUR, s.addr);
+  const m = META.munis[CUR];
+  render(PTA.analyze(s, D.c, m), m, hits.length, s.sqftRec && Math.abs(s.sqftRec - sq) > 1);
+});
+
+function render(a, m, dup, edited) {
+  last = a; $('out').classList.remove('hide');
+  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('cs').innerHTML = ''; return; }
+  const s = a.subject;
+  const head = { over: 'Over-assessed', 'high-within': 'Slightly high, within the legal range', fair: 'Fairly assessed', under: 'Under-assessed' }[a.status];
+  const std = a.basis === 'reval' ? 'market value (revaluation year)' : `the ${pct(a.r)} average ratio`;
+  const lines = {
+    over: `Comparable sales indicate ${usd(a.value)}. The ${usd(s.net26)} assessment is ${pct(a.ratio)} of that, above the ${pct(a.hi)} ${a.basis === 'reval' ? 'threshold' : 'upper limit'}. An appeal would set the assessment at about ${usd(a.corrected)}, saving roughly <b>${usd(a.overpay)} a year</b>.`,
+    'high-within': `The assessment is ${pct(a.ratio)} of the ${usd(a.value)} indicated value: above ${std} but inside the ±15% range, so it would stand.`,
+    fair: `The assessment is ${pct(a.ratio)} of the ${usd(a.value)} indicated value, at or below ${std}. No overpayment.`,
+    under: `The assessment is ${pct(a.ratio)} of the ${usd(a.value)} indicated value, below the ${pct(a.lo)} lower limit. An appeal could raise it.`
+  }[a.status];
+  const flags = [];
+  if (a.relaxed) flags.push('comp rules relaxed'); if (a.overLimit) flags.push(`${a.overLimit} comp over the adjustment limits`);
+  if (a.comps.length < 3) flags.push(`only ${a.comps.length} comp${a.comps.length > 1 ? 's' : ''}`);
+  if (dup > 1) flags.push(`address shared by ${dup} lots, first shown`); if (edited) flags.push('living area edited by owner');
+  if (m.reval26) flags.push('town revalued for 2026');
+  const low = a.conf === 'low';
+  const why = [];
+  if (a.comps.length < 3) why.push(`Only ${a.comps.length} comparable sale${a.comps.length > 1 ? 's' : ''} met the rules (3 required).`);
+  if (a.overLimit) why.push(`${a.overLimit} of ${a.comps.length} comps ${a.overLimit > 1 ? 'exceed' : 'exceeds'} the adjustment limits (gross over 25% or net over 15%), so ${a.overLimit > 1 ? 'they are' : 'it is'} not a close match.`);
+  if (a.spread > 0.15) why.push(`The adjusted prices of the comps differ by ${pct(a.spread, 0)} (15% or less expected).`);
+  if (a.relaxed) why.push('The relaxed comp rules were needed.');
+  const lowLine = `On the current evidence the assessment is ${pct(a.ratio)} of a ${usd(a.value)} indicated value (range ${pct(a.lo)}–${pct(a.hi)}), but the comparable sales are too weak to conclude (insufficient evidence).`;
+  $('verdict').innerHTML = `<div class="tag">${title(s.addr)}, ${esc(m.name)} · Block ${esc(s.block)} Lot ${esc(s.lotno)}${s.qual ? ' ' + esc(s.qual) : ''}</div>
+    <div class="big ${low ? 'ok' : (a.status === 'over' ? 'over' : 'ok')}">${low ? 'Needs manual review' : head}</div>
+    <p>${low ? lowLine : lines}</p>${low ? `<ul class="note" style="margin:0 0 8px;padding-left:18px">${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+    ${a.ownSale ? `<p class="note">Cross-check: this house sold for ${usd(a.ownSale.price)} on ${esc(a.ownSale.date)}; its assessment is ${pct(s.net26 / a.ownSale.price)} of that price.</p>` : ''}
+    <p class="note">Confidence: ${a.conf} · adjusted prices spread ${pct(a.spread, 0)}${flags.length ? ' · ' + flags.map(esc).join(' · ') : ''}</p>`;
+  $('kpis').innerHTML = [[usd(s.net26), 'Assessment, tax year 2026'], [usd(a.value), 'Indicated market value, 10/1/2025'],
+    [pct(a.ratio), a.basis === 'reval' ? 'Assessment ÷ value (standard 100%)' : `Assessment ÷ value vs ${pct(a.r)} average`],
+    [a.conf === 'low' ? '—' : (a.status === 'over' ? usd(a.overpay) : '$0'), a.conf === 'low' ? 'Overpayment not estimated (manual review)' : 'Estimated overpayment per year']].map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${esc(t)}</span></div>`).join('');
+  grid(a, m); records(a, m); draw();
+}
+
+function grid(a, m) {
+  const s = a.subject, X = a.comps, ac = v => v == null ? '—' : (+v).toFixed(2) + ' ac';
+  const row = (lab, f, sf, cls = '') => `<tr class="${cls}"><td>${lab}</td><td class="subj">${sf ?? ''}</td>${X.map(c => `<td>${f(c)}</td>`).join('')}</tr>`;
+  let h = `<thead><tr><th></th><th class="subj">Subject<br><span class="note">${title(s.addr)}</span></th>${X.map((c, i) => `<th>Comp ${i + 1}${c.overLimit ? ' <span class="flag">*</span>' : ''}<br><span class="note">${title(c.row.addr)}</span></th>`).join('')}</tr></thead><tbody>`;
+  h += row('Distance', c => c.km == null ? '—' : c.km.toFixed(2) + ' km', '—');
+  h += row('Sale date', c => esc(c.row.date), '—');
+  h += row('Sale price', c => usd(c.row.price), '—');
+  h += row('Living area', c => num(c.row.sqft) + ' sf', num(s.sqft) + ' sf');
+  h += row('Lot size', c => ac(c.row.lot), ac(s.lot));
+  h += row('Year built', c => c.row.yb ?? '—', s.yb ?? '—');
+  h += row('Building class', c => c.row.cls ?? '—', s.cls ?? '—');
+  h += row('Stories / garage spaces', c => `${c.row.stories ?? '—'} / ${c.row.gar ?? '—'}`, `${s.stories ?? '—'} / ${s.gar ?? '—'}`);
+  h += `<tr class="sec"><td colspan="${X.length + 2}">Adjustments to the subject</td></tr>`;
+  X[0].lines.forEach((l, i) => { h += row(esc(l.label), c => sgn(c.lines[i].amt), ''); });
+  h += row('Gross / net adjustment', c => `${pct(c.grossPct, 0)} / ${pct(c.netPct, 0)}`, '≤25% / ≤15%');
+  h += `<tr class="tot"><td>Adjusted price</td><td class="subj">${usd(a.value)}</td>${X.map(c => `<td>${usd(c.adjusted)}</td>`).join('')}</tr>`;
+  h += `<tr class="sec"><td colspan="${X.length + 2}">Assessment and tax</td></tr>`;
+  h += row('Assessment, TY2026', c => usd(c.row.net26), usd(s.net26));
+  h += row('Assessment ÷ sale price', c => pct(c.asr), pct(a.ratio));
+  h += row('2025 tax billed', c => usd(c.row.tax25), usd(s.tax25));
+  h += '</tbody>';
+  $('grid').innerHTML = h;
+  const b = m.b, r = v => pct(Math.exp(v) - 1, 2);
+  $('gridnote').textContent = `Subject column shows the indicated value. ${m.name} rates: living area ${b.ln_sqft.toFixed(2)}% per 1%, lot ${b.ln_lot.toFixed(2)}% per 1%, age ${r(b.age)} per year, class ${r(b.cls)} per level, garage ${r(b.gar)} per space, time ${pct(Math.exp(b.months * 12) - 1)} per year; from ${m.nsales} sales${m.weight < 0.5 ? ', mostly borrowed from the county model' : ''}.` + (X.some(c => c.overLimit) ? ' * Exceeds the 25% gross / 15% net limit; used because fewer than three comps passed.' : '');
+}
+
+function records(a, m) {
+  const s = a.subject, r = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  $('rec').innerHTML = [
+    r('Land assessment, TY2026', usd(s.land26)), r('Improvement assessment, TY2026', usd(s.impr26)),
+    r('Net taxable value (tax base), TY2026', usd(s.net26)), r('Net taxable value, TY2025', usd(s.net25)),
+    r('2025 tax billed', usd(s.tax25)), r('2025 billed rate', s.tax25 && s.net25 ? (100 * s.tax25 / s.net25).toFixed(3) + ' per $100 assessed' : '—'),
+    r('2026 rate used (estimated)', a.rate.toFixed(3) + ' per $100' + (a.rateBasis === 'own' ? ' (this house’s 2025 billed rate' + (m.reval26 ? ', rescaled for revaluation)' : ')') : '')), r('2026 tax (estimated)', usd(a.tax26)), r('Garage type / style', `${esc(GAR[s.garType] ?? (s.garType || '—'))} / ${esc(s.style || '—')}`)
+  ].join('');
+  const ch = m.ch123;
+  $('mrec').innerHTML = [
+    r('General tax rate 2025', m.g25.toFixed(3) + ' per $100 of assessed value'), r('Effective tax rate 2025', m.e25.toFixed(3) + ' per $100 of market value'),
+    r('General tax rate 2026 (estimated)', m.g26_est.toFixed(3) + ' per $100' + (m.reval26 ? ' (2025 rate rescaled for revaluation)' : ' (2025 rate)')),
+    r('Chapter 123, TY2026', m.reval26 ? `Revaluation year: standard is 100% of market value (table shows ${ch[0].toFixed(2)}%)` : `Average ${ch[0].toFixed(2)}%${ch[0] > 100 ? ' (counted as 100%)' : ''} · range ${ch[1].toFixed(2)}%–${ch[2].toFixed(2)}%`),
+    r('Homes / comparable sales', `${m.n.toLocaleString('en-US')} / ${m.nsales}`),
+    r('Model accuracy (held-out sales)', m.acc ? `median error ${pct(m.acc.mdae)} · ${pct(m.acc.w10, 0)} within 10% (n=${m.acc.n})` : 'too few sales to test'),
+    r('Coefficients set to zero', m.signfix ? esc(m.signfix.replace('ln_sqft', 'living area').replace('ln_lot', 'lot').replace('cls', 'class').replace('gar', 'garage').replace('age', 'age')) : 'none')
+  ].join('');
+}
+
+function draw() {
+  const a = last; if (!a || a.error) return;
+  const sv = $('cs'), W = sv.clientWidth, Hh = sv.clientHeight;
+  const lo = Math.min(a.lo * 0.8, a.ratio * 0.92), hi = Math.max(a.hi * 1.15, a.ratio * 1.08);
+  const pad = 18, x = v => pad + (v - lo) / (hi - lo) * (W - 2 * pad), y0 = Hh * 0.55, narrow = W < 520;
+  const step = (hi - lo) > 0.6 ? 0.2 : 0.1, ticks = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(t);
+  const col = a.status === 'over' ? 'var(--red)' : 'var(--blue)';
+  const band = a.basis === 'reval' ? `<rect x="${x(1)}" y="${y0 - 26}" width="${x(a.hi) - x(1)}" height="52" fill="var(--band)"/>` : `<rect x="${x(a.lo)}" y="${y0 - 26}" width="${x(a.hi) - x(a.lo)}" height="52" fill="var(--band)"/>`;
+  sv.innerHTML = `<rect x="${x(a.hi)}" y="${y0 - 26}" width="${Math.max(0, W - pad - x(a.hi))}" height="52" fill="var(--red)" opacity=".08"/>${band}
+    <line x1="${pad}" x2="${W - pad}" y1="${y0 + 26}" y2="${y0 + 26}" stroke="var(--ink)"/>
+    ${narrow ? '' : ticks.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="${y0 + 26}" y2="${y0 + 31}" stroke="var(--ink)"/><text x="${x(t)}" y="${y0 + 46}" font-size="12" text-anchor="middle" fill="var(--mute)">${Math.round(t * 100)}%</text>`).join('')}
+    <line x1="${x(a.r)}" x2="${x(a.r)}" y1="${y0 - 26}" y2="${y0 + 26}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+    <text x="${x(a.r)}" y="${y0 - 32}" font-size="12" text-anchor="middle" fill="var(--ink)">${a.basis === 'reval' ? 'standard 100%' : 'average ' + pct(a.r)}</text>
+    ${narrow ? '' : `<text x="${Math.min(x(a.hi) + 6, W - 95)}" y="${y0 + 20}" font-size="12" fill="var(--red)">over-assessed</text>`}
+    <circle cx="${x(a.ratio)}" cy="${y0}" r="9" fill="${col}" stroke="var(--bg)" stroke-width="3"/>
+    <text x="${Math.max(50, Math.min(x(a.ratio), W - 50))}" y="${Math.max(14, y0 - 54)}" font-size="15" font-weight="700" text-anchor="middle" fill="${col}">this house ${pct(a.ratio)}</text>`;
+  $('corrnote').textContent = a.basis === 'reval' ? `Assessment ÷ indicated value. The town revalued for 2026, so assessments should equal market value; flagged only when more than ${pct(a.hi - 1, 0)} above it.` :
+    `Assessment ÷ indicated value against the Chapter 123 range (${pct(a.lo)}–${pct(a.hi)}) for tax year 2026.`;
+}
+const ro = new ResizeObserver(draw); ro.observe($('corr'));
+}
+</script>
+</body>
+</html>
