@@ -29,10 +29,11 @@
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>All candidate sales</h2>
+  <details id="candbox" open><summary style="font-size:22px">All candidate sales <span id="candcount"></span></summary>
   <p class="note" id="candnote"></p>
   <div class="scroll"><table id="cands"></table></div>
   <p><button type="button" id="candmore" class="hide" style="margin-top:10px">Show all</button></p>
+  </details>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap two">
@@ -135,7 +136,7 @@ $('f').addEventListener('submit', e => {
 
 function render(a, m, dup, edited) {
   last = a; $('out').classList.remove('hide');
-  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('cands').innerHTML = ''; $('candnote').textContent = ''; $('candmore').classList.add('hide'); $('cs').innerHTML = ''; return; }
+  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('cands').innerHTML = ''; $('candnote').textContent = ''; $('candcount').textContent = ''; $('candmore').classList.add('hide'); $('cs').innerHTML = ''; return; }
   const s = a.subject;
   const head = { over: 'Over-assessed', 'high-within': 'Slightly high, within the legal range', fair: 'Fairly assessed', under: 'Under-assessed' }[a.status];
   const std = a.basis === 'reval' ? 'market value (revaluation year)' : `the ${pct(a.r)} average ratio`;
@@ -209,6 +210,7 @@ function cands(a, all) {
     + 'Order: qualifying sales first (same street within 0.8 km at the top, then by score), then the rest by score. '
     + 'Score (lower is closer): 1 point per 200 m, per ~5% living-area difference, per 10 years of age, per class level and per 12 months from 10/1/2025; 0.7 points per doubling of lot; 0.5 for each missing field. '
     + 'Qualifying sales are adjusted in this order and used until five are within the 25% gross / 15% net limits.';
+  $('candcount').textContent = `(${L.length})`;
   const b = $('candmore');
   if (L.length > 10) { b.classList.remove('hide'); b.textContent = all ? 'Show top 10' : `Show all ${L.length}`; b.onclick = () => cands(a, !all); }
   else b.classList.add('hide');
