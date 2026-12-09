@@ -2,10 +2,14 @@
 // Comp rules: 4 layers agreed with the user. Works in browser (window.PTA) and Node (module.exports).
 (function (root) {
   const VAL = '2025-10-01';
-  const WIN = { from: '2024-10-01', to: '2026-03-31', fromWide: '2023-10-01' };   // 12 months before / 6 after; relax to 24 before
+  // Comps must close in the pre-tax year, 10/1/2024 - 9/30/2025 (state and county board guidance). The window is never
+  // widened: when fewer than 3 sales qualify, only the size/age/lot/class/stories limits are relaxed.
+  const WIN = { from: '2024-10-01', to: '2025-09-30', fromWide: '2024-10-01' };
   const STRICT = { sqft: 0.25, yb: 15, lot: 0.50, cls: 1, stories: true };
   const RELAX = { sqft: 0.40, yb: 30, lot: 1.00, cls: 2, stories: false };
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
+  const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
+  const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
 
   const months = d => (Date.parse(d + 'T00:00:00Z') - Date.parse(VAL + 'T00:00:00Z')) / 864e5 / 30.44;
@@ -20,14 +24,28 @@
   const age = y => y ? Math.min(Math.max(2026 - y, 0), 150) : null;
   const both = (a, b) => a != null && b != null;
 
-  function passes(s, c, T) {
-    if (Math.abs(Math.log(c.sqft / s.sqft)) > Math.log(1 + T.sqft)) return false;
-    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > T.yb) return false;
-    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && Math.abs(Math.log(c.lot / s.lot)) > Math.log(1 + T.lot)) return false;
-    if (both(okCls(s.cls), okCls(c.cls)) && Math.abs(s.cls - c.cls) > T.cls) return false;
-    if (T.stories && both(s.stories, c.stories) && s.stories !== c.stories) return false;
-    return true;
+  // Street name without house number, unit or punctuation; suffixes and directions in one spelling (AVENUE = AVE, NORTH = N).
+  const SUF = { AVENUE: 'AVE', AV: 'AVE', STREET: 'ST', ROAD: 'RD', DRIVE: 'DR', PLACE: 'PL', COURT: 'CT', LANE: 'LN', LA: 'LN',
+    TERRACE: 'TER', TERR: 'TER', BOULEVARD: 'BLVD', PARKWAY: 'PKWY', PKY: 'PKWY', CIRCLE: 'CIR', TURNPIKE: 'TPKE', HIGHWAY: 'HWY',
+    NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W', NO: 'N', SO: 'S', MOUNT: 'MT', SAINT: 'ST' };
+  const street = a => {
+    const t = String(a || '').toUpperCase().replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+    while (t.length > 1 && /\d/.test(t[0])) t.shift();                // house number: 12, 12A, 28-06, B-8
+    while (t.length > 2 && /^(\d+X|#\S*|UNIT|APT)$/.test(t[t.length - 1])) t.pop();   // trailing unit
+    return t.map(w => SUF[w] || w).join(' ');
+  };
+
+  // Rules a sale breaks under threshold set T (empty list = qualifies).
+  function fails(s, c, T) {
+    const f = [];
+    if (Math.abs(Math.log(c.sqft / s.sqft)) > Math.log(1 + T.sqft)) f.push('living area');
+    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > T.yb) f.push('year built');
+    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && Math.abs(Math.log(c.lot / s.lot)) > Math.log(1 + T.lot)) f.push('lot');
+    if (both(okCls(s.cls), okCls(c.cls)) && Math.abs(s.cls - c.cls) > T.cls) f.push('building class');
+    if (T.stories && both(s.stories, c.stories) && s.stories !== c.stories) f.push('stories');
+    return f;
   }
+  const passes = (s, c, T) => fails(s, c, T).length === 0;
 
   function score(s, c) {
     const d = km(s, c);
@@ -65,20 +83,38 @@
     const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot; the subject's own sale is never a comp
     let relaxed = false;
     let cand = pool.filter(c => c.date >= WIN.from && passes(s, c, STRICT));
-    if (cand.length < 3) { relaxed = true; cand = pool.filter(c => c.date >= WIN.fromWide && passes(s, c, RELAX)); }
-    cand = cand.map(c => ({ c, sc: score(s, c) })).sort((a, b) => a.sc - b.sc);
-    const chosen = [], rejected = [];
+    if (cand.length < MIN_COMPS) { relaxed = true; cand = pool.filter(c => c.date >= WIN.fromWide && passes(s, c, RELAX)); }
+    // Same street within SAME_ST_KM first (by score), then everything else by score.
+    const cap = root.PTA_SAME_ST_KM !== undefined ? root.PTA_SAME_ST_KM : SAME_ST_KM;
+    const st = street(s.addr);
+    cand = cand.map(c => { const d = km(s, c); return { c, sc: score(s, c), same: !!st && street(c.addr) === st && d != null && d <= cap }; })
+      .sort((a, b) => (b.same - a.same) || (a.sc - b.sc));
+    const chosen = [], rejected = [], checked = new Map();
     for (const x of cand) {
       const a = adjust(s, x.c, m.b);
-      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc }, a);
+      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same }, a);
+      checked.set(x.c, item);
       if (a.grossPct <= GROSS_MAX && Math.abs(a.netPct) <= NET_MAX) chosen.push(item); else rejected.push(item);
-      if (chosen.length === 3) break;
+      if (chosen.length === MAX_COMPS) break;
     }
     let overLimit = 0;
-    while (chosen.length < 3 && rejected.length) {                   // fallback: least-adjusted rejects, flagged
+    while (chosen.length < MIN_COMPS && rejected.length) {                   // fallback: least-adjusted rejects, flagged
       rejected.sort((a, b) => a.grossPct - b.grossPct); chosen.push(Object.assign(rejected.shift(), { overLimit: true })); overLimit++;
     }
     if (!chosen.length) return { error: 'No comparable sales meet the rules in this municipality.', relaxed };
+    // Candidate list for review: qualifying sales in the order considered, then the rest by score, each with its status.
+    const T = relaxed ? RELAX : STRICT, inCand = new Set(cand.map(x => x.c)), used = new Set(chosen.map(c => c.row));
+    const others = pool.filter(c => c.date >= WIN.from && !inCand.has(c)).map(c => ({ c, sc: score(s, c), same: false }))
+      .sort((a, b) => a.sc - b.sc);
+    const candidates = cand.concat(others).map((x, i) => {
+      const it = checked.get(x.c), f = inCand.has(x.c) ? [] : fails(s, x.c, T);
+      const status = used.has(x.c) ? (it && it.overLimit ? 'used, over limit' : 'used')
+        : f.length ? 'fails: ' + f.join(', ')
+        : it ? (it.grossPct > GROSS_MAX ? 'skipped: gross adjustment over 25%' : 'skipped: net adjustment over 15%')
+        : 'qualifies, not needed';
+      return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same || (!!st && street(x.c.addr) === st && km(s, x.c) != null && km(s, x.c) <= cap),
+        qualifies: !f.length, status, grossPct: it ? it.grossPct : null, netPct: it ? it.netPct : null, adjusted: it ? it.adjusted : null };
+    });
     const w = chosen.map(c => 1 / (0.05 + c.grossPct)), W = w.reduce((a, b) => a + b, 0);
     const value = chosen.reduce((a, c, i) => a + c.adjusted * w[i], 0) / W;
     const adj = chosen.map(c => c.adjusted), spread = (Math.max(...adj) - Math.min(...adj)) / value;
@@ -98,12 +134,13 @@
     const rate = own != null ? own * m.g26_est / m.g25 : m.g26_est;
     const ownSale = comps.find(c => c.id === s.id) || null;              // subject's own recent usable sale: cross-check only
     const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
-    const conf = chosen.length < 3 || overLimit ? 'low' : (spread <= 0.15 && !relaxed ? 'high' : 'medium');
+    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed ? 'high' : 'medium');
     chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
     return { subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
-      overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length };
+      overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length,
+      candidates, rulesUsed: relaxed ? 'relaxed' : 'strict' };
   }
 
-  const api = { analyze, months, km, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX };
+  const api = { analyze, months, km, street, fails, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

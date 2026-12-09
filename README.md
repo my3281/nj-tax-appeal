@@ -2,7 +2,7 @@
 
 A prototype that tells whether a New Jersey single-family home is over-assessed for property tax, and by how much the owner may be overpaying.
 
-Enter a county, municipality, address and the home's living area. The tool picks three comparable sales nearby, adjusts their prices to the subject home, estimates its market value as of the valuation date, and applies New Jersey's Chapter 123 test.
+Enter a county, municipality, address and the home's living area. The tool picks three to five comparable sales nearby, adjusts their prices to the subject home, estimates its market value as of the valuation date, and applies New Jersey's Chapter 123 test.
 
 **Live site:** https://my3281.github.io/nj-tax-appeal/
 
@@ -29,13 +29,13 @@ Home features come from a 21-field dataset assembled for this project. Eleven fi
 
 ## Method
 
-1. **Comparable selection.** Same municipality; usable single-lot sale between 10/1/2024 and 3/31/2026 (relaxed to 10/1/2023). Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories; relaxed once to ±40%, ±30, ±100%, ±2, any. Ranked by distance, living area, age, lot, class and sale date.
+1. **Comparable selection.** Same municipality; usable single-lot sale in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories; if fewer than 3 qualify, these limits (not the dates) are relaxed once to ±40%, ±30, ±100%, ±2, any. Qualifying sales on the subject's street within 0.8 km come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The app lists every candidate sale with its rank, score and status.
 2. **Adjustments.** One log-price regression per municipality (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model when sales are few. Coefficients with an implausible sign are set to zero. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
-3. **Value.** Weighted average of the three adjusted prices (lower gross adjustment, higher weight).
+3. **Value.** Weighted average of the 3–5 adjusted prices (lower gross adjustment, higher weight).
 4. **Chapter 123.** Assessment ÷ value compared with the municipality's average ratio ±15% (ratios above 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value, flagged only beyond a 10% margin. Over-assessed homes get a corrected assessment (value × average ratio) and an estimated yearly overpayment.
 5. **Confidence.** Low-confidence results (fewer than three comps, or a comp over the adjustment limits) give no verdict and are marked for manual review.
 
-Leave-one-out test on 10,811 sales: median absolute error 10.8%, 47% within 10%.
+Leave-one-out test on 7,514 sales (10/1/2024 – 9/30/2025): median absolute error 10.3% (the median of |estimate ÷ price − 1|), mean absolute error 14.3%, 49% within 10%.
 
 ## Run locally
 
