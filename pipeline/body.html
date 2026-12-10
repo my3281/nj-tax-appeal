@@ -1,7 +1,7 @@
 <body>
 <section class="band"><div class="wrap">
   <h1>Is this New Jersey house over-assessed?</h1>
-  <p class="sub" id="dataline">Tax year 2026 · single-family homes · loading data…</p>
+  <p class="sub" id="dataline">Tax year 2026 · homes and condos · loading data…</p>
   <form class="look" id="f" autocomplete="off">
     <div><label for="cty">County</label><select id="cty"></select></div>
     <div><label for="mun">Municipality</label><select id="mun"></select></div>
@@ -37,10 +37,10 @@
 <section class="band" style="padding-top:0"><div class="wrap">
 <details><summary>Method</summary>
 <ol>
-<li><b>Houses.</b> The 21-field dataset of Class 2 single-family homes in Bergen, Essex and Middlesex (v2), excluding South Plainfield. Assessments and last year's tax come from the 2026 MOD-IV tax list. Coordinates from the NJ Office of GIS parcel layer are used only to measure distance between houses.</li>
-<li><b>Comparable sales.</b> SR-1A deed records for 2024–2026 that the state marked usable, single-lot, matched to a house in the dataset. Living area comes from SR-1A. Sales more than 3.5 standard deviations from the county model are removed.</li>
-<li><b>Comp rules.</b> Same municipality; sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (if fewer than 3 qualify, relaxed once to ±40%, ±30, ±100%, ±2, any stories). Sales on the subject's street within 0.8 km come first; the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5).</li>
-<li><b>Adjustments.</b> One log-price regression per municipality on its own sales (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model when sales are few. Coefficients with an impossible sign (class, garage, lot, living area, age) are set to zero. Each comp's price is adjusted to the subject and to 10/1/2025.</li>
+<li><b>Houses.</b> Class 2 residential property in Bergen, Essex and Middlesex, excluding South Plainfield: single-family homes (the 21-field v2 dataset), two- to four-family homes (MOD-IV number of dwellings) and condo units (MOD-IV qualifier C…). Assessments and last year's tax come from the 2026 MOD-IV tax list. Coordinates from the NJ Office of GIS parcel layer are used only to measure distance between houses; where a lot is missing from that layer, the centre of its block is used.</li>
+<li><b>Comparable sales.</b> SR-1A deed records for 2024–2026 that the state marked usable, single-lot, matched to a property in the dataset; a condo sale is matched to its unit by address or assessment. Living area comes from SR-1A. Sales more than 3.5 standard deviations from the county model are removed.</li>
+<li><b>Comp rules.</b> Same municipality and same property type (single-family, two-, three- or four-family, condo); sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (if fewer than 3 qualify, relaxed once to ±40%, ±30, ±100%, ±2, any stories). Sales on the subject's street within 0.8 km come first (for a condo, units in the same complex); the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5).</li>
+<li><b>Adjustments.</b> One log-price regression per municipality and property type on its own sales (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model for that type when sales are few. Condos are not adjusted for lot size or stories. Coefficients with an impossible sign (class, garage, lot, living area, age) are set to zero. Each comp's price is adjusted to the subject and to 10/1/2025.</li>
 <li><b>Indicated value.</b> Weighted average of the 3–5 adjusted prices; lower gross adjustment, higher weight.</li>
 <li><b>Confidence.</b> High: at least three comps within the adjustment limits, strict rules, adjusted prices within 15% of each other. Medium: at least three comps within the limits, but relaxed rules or a wider spread. Low: fewer than three comps, or a comp over the limits. A low-confidence result gives no over/under verdict and is sent for manual review.</li>
 <li><b>Tax rate.</b> 2026 rates are not yet published. The overpayment uses the house's own 2025 billed rate (2025 tax ÷ TY2025 assessment, which includes any fire-district tax), rescaled in towns that revalued.</li>
@@ -62,9 +62,10 @@ const sgn = v => !v ? '<span class="note">0</span>' : `<span class="${v < 0 ? 'n
 const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v * 100).toFixed(d) + '%';
 const num = v => v == null ? '—' : (+v).toLocaleString('en-US');
 const title = s => esc(String(s).toLowerCase().replace(/\b\w/g, c => c.toUpperCase()));
-const H = ['block','lotno','qual','addr','land26','impr26','net26','tax25','net25','sqftRec','lot','yb','cls','stories','gar','garType','style','lat','lon','amb'];
-const C = ['block','lotno','addr','date','price','sqft','lot','yb','cls','stories','gar','lat','lon','net26','tax25'];
-const obj = (cols, r) => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); o.id = o.block + '|' + o.lotno; return o; };
+const H = ['block','lotno','qual','addr','land26','impr26','net26','tax25','net25','sqftRec','lot','yb','cls','stories','gar','garType','style','lat','lon','amb','type'];
+const C = ['block','lotno','addr','date','price','sqft','lot','yb','cls','stories','gar','lat','lon','net26','tax25','type','qual'];
+const TYPE = { '1': 'Single-family', '2': 'Two-family', '3': 'Three-family', '4': 'Four-family', C: 'Condo unit' };
+const obj = (cols, r) => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); o.type = o.type || '1'; o.cx = o.block + '|' + o.lotno; o.id = o.cx + (o.type === 'C' ? '|' + o.qual : ''); return o; };
 const GAR = { '有（类型未注明）': 'Garage, type not stated', '附属': 'Attached', '独立': 'Detached', '内置': 'Built-in', '无': 'None' };
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 let META, D = null, CUR = null, last = null, sel = null;
@@ -72,8 +73,9 @@ let META, D = null, CUR = null, last = null, sel = null;
 fetch('data/meta.json').then(r => r.json()).then(m => {
   META = m;
   const cs = [...new Set(Object.values(m.munis).map(x => x.county))].sort();
-  const n = Object.values(m.munis).reduce((a, x) => a + x.n, 0), ns = Object.values(m.munis).reduce((a, x) => a + x.nsales, 0);
-  $('dataline').textContent = `Tax year 2026 · ${cs.join(', ')} counties · ${n.toLocaleString('en-US')} single-family homes · ${ns.toLocaleString('en-US')} comparable sales · valuation date Oct 1, 2025`;
+  const tot = (x, k) => x[k] + Object.values(x.types || {}).reduce((a, t) => a + t[k], 0);
+  const n = Object.values(m.munis).reduce((a, x) => a + tot(x, 'n'), 0), ns = Object.values(m.munis).reduce((a, x) => a + tot(x, 'nsales'), 0);
+  $('dataline').textContent = `Tax year 2026 · ${cs.join(', ')} counties · ${n.toLocaleString('en-US')} homes and condo units · ${ns.toLocaleString('en-US')} comparable sales · valuation date Oct 1, 2025`;
   $('cty').innerHTML = cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   const sc = store.get('pta2-cty'); if (sc && cs.includes(sc)) $('cty').value = sc;
   fillMun(store.get('pta2-mun'));
@@ -94,7 +96,8 @@ function loadMun() {
     const seen = new Set();
     $('addrs').innerHTML = D.h.map(h => h.addr).filter(a => a && !seen.has(a) && seen.add(a)).map(a => `<option value="${esc(a)}">`).join('');
     const m = META.munis[k];
-    $('msg').textContent = `${m.n.toLocaleString('en-US')} homes · ${m.nsales} comparable sales` + (m.reval26 ? ' · revalued for 2026' : '');
+    const tt = (k) => m[k] + Object.values(m.types || {}).reduce((a, t) => a + t[k], 0);
+    $('msg').textContent = `${tt('n').toLocaleString('en-US')} homes and units · ${tt('nsales')} comparable sales` + (m.reval26 ? ' · revalued for 2026' : '');
     $('go').disabled = false;
     const sa = store.get('pta2-addr-' + k); if (sa && !$('addr').value) { $('addr').value = sa; pick(); }
   }).catch(() => { $('msg').textContent = 'Could not load this municipality.'; });
@@ -117,13 +120,13 @@ $('f').addEventListener('submit', e => {
   e.preventDefault(); if (!D) return;
   const hits = find($('addr').value);
   if (!hits) { const q = $('addr').value.trim().toUpperCase(); const near = q ? D.h.filter(h => h.addr.includes(q)).slice(0, 4).map(h => h.addr) : [];
-    $('msg').textContent = near.length ? 'Did you mean: ' + near.join(' · ') : 'No single-family home with that address in this municipality.'; return; }
+    $('msg').textContent = near.length ? 'Did you mean: ' + near.join(' · ') : 'No home with that address in this municipality.'; return; }
   const sq = +$('sqft').value;
   if (!(sq >= 300 && sq <= 20000)) { $('msg').textContent = 'Enter the living area in square feet (300–20,000).'; $('sqft').focus(); return; }
   const s = Object.assign({}, hits[0], { sqft: sq });
   store.set('pta2-addr-' + CUR, s.addr);
-  const m = META.munis[CUR];
-  render(PTA.analyze(s, D.c, m), m, hits.length, s.sqftRec && Math.abs(s.sqftRec - sq) > 1);
+  const m0 = META.munis[CUR], m = s.type !== '1' && m0.bt && m0.bt[s.type] ? Object.assign({}, m0, { b: m0.bt[s.type] }) : m0;
+  render(PTA.analyze(s, D.c, m0), m, hits.length, s.sqftRec && Math.abs(s.sqftRec - sq) > 1);
 });
 
 function render(a, m, dup, edited) {
@@ -150,7 +153,7 @@ function render(a, m, dup, edited) {
   if (a.spread > 0.15) why.push(`The adjusted prices of the comps differ by ${pct(a.spread, 0)} (15% or less expected).`);
   if (a.relaxed) why.push('The relaxed comp rules were needed.');
   const lowLine = `On the current evidence the assessment is ${pct(a.ratio)} of a ${usd(a.value)} indicated value (range ${pct(a.lo)}–${pct(a.hi)}), but the comparable sales are too weak to conclude (insufficient evidence).`;
-  $('verdict').innerHTML = `<div class="tag">${title(s.addr)}, ${esc(m.name)} · Block ${esc(s.block)} Lot ${esc(s.lotno)}${s.qual ? ' ' + esc(s.qual) : ''}</div>
+  $('verdict').innerHTML = `<div class="tag">${title(s.addr)}, ${esc(m.name)} · ${TYPE[s.type] || ''} · Block ${esc(s.block)} Lot ${esc(s.lotno)}${s.qual ? ' ' + esc(s.qual) : ''}</div>
     <div class="big ${low ? 'ok' : (a.status === 'over' ? 'over' : 'ok')}">${low ? 'Needs manual review' : head}</div>
     <p>${low ? lowLine : lines}</p>${low ? `<ul class="note" style="margin:0 0 8px;padding-left:18px">${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
     ${a.ownSale ? `<p class="note">Cross-check: this house sold for ${usd(a.ownSale.price)} on ${esc(a.ownSale.date)}; its assessment is ${pct(s.net26 / a.ownSale.price)} of that price.</p>` : ''}
@@ -173,7 +176,7 @@ function grid(a, m) {
     const n = a.comps.findIndex(x => x.row === c.row);
     const name = c.used ? `Comp ${n + 1}${c.overLimit ? ' <span class="flag">*</span>' : ''}` : `Candidate #${c.rank}`;
     const st = c.used ? (c.overLimit ? '<span class="bad">used, over limit</span>' : '<b>used</b>') : `<span class="bad">${esc(c.status)}</span>`;
-    return `<th${c.used ? '' : ' class="cand"'}>${name}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? ' · same street' : ''}</span><br><span class="note">${st}</span></th>`;
+    return `<th${c.used ? '' : ' class="cand"'}>${name}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? (s.type === 'C' ? ' · same complex' : ' · same street') : ''}</span><br><span class="note">${st}</span></th>`;
   };
   let h = `<thead><tr><th class="lab"></th><th class="subj">Subject<br><span class="note">${title(s.addr)}</span></th>${X.map(head).join('')}</tr></thead><tbody>`;
   h += row('Distance', c => (c.km == null ? '—' : c.km.toFixed(2) + ' km') + pt(c.parts.dist), '—');
@@ -199,10 +202,10 @@ function grid(a, m) {
   $('gridcount').textContent = `· ${a.comps.length} used of ${L.length} candidates`;
   const b = m.b, r = v => pct(Math.exp(v) - 1, 2);
   $('gridnote').textContent = `Scroll right for all ${L.length} sales in this municipality that closed 10/1/2024–9/30/2025 (${q} pass the ${a.rulesUsed} rules). `
-    + 'Used comps come first, then the other candidates: qualifying sales (same street within 0.8 km first, then by score), then the rest by score. Every candidate is adjusted; red marks the rule or limit it fails. '
+    + 'Used comps come first, then the other candidates: qualifying sales (same street within 0.8 km first, or same complex for a condo, then by score), then the rest by score. Every candidate is adjusted; red marks the rule or limit it fails. '
     + 'Points in brackets are its similarity score (lower is closer): 1 per 200 m, per ~5% living-area difference, per 10 years of age, per class level and per 12 months from 10/1/2025; 0.7 per doubling of lot; 0.5 for a missing field (1 for missing location). '
     + 'Comps are used in rank order until five are within the 25% gross / 15% net limits. '
-    + `Subject column shows the indicated value. ${m.name} rates: living area ${b.ln_sqft.toFixed(2)}% per 1%, lot ${b.ln_lot.toFixed(2)}% per 1%, age ${r(b.age)} per year, class ${r(b.cls)} per level, garage ${r(b.gar)} per space, time ${pct(Math.exp(b.months * 12) - 1)} per year; from ${m.nsales} sales${m.weight < 0.5 ? ', mostly borrowed from the county model' : ''}.`
+    + `Subject column shows the indicated value. ${m.name} rates: living area ${b.ln_sqft.toFixed(2)}% per 1%, lot ${b.ln_lot.toFixed(2)}% per 1%, age ${r(b.age)} per year, class ${r(b.cls)} per level, garage ${r(b.gar)} per space, time ${pct(Math.exp(b.months * 12) - 1)} per year; ${a.subject.type === '1' ? `from ${m.nsales} sales${m.weight < 0.5 ? ', mostly borrowed from the county model' : ''}` : (m.types[a.subject.type].own ? `${TYPE[a.subject.type].toLowerCase()} rates from ${m.types[a.subject.type].nsales} sales here, shrunk toward the county` : `${TYPE[a.subject.type].toLowerCase()} rates from the county model (too few sales here)`)}.`
     + (a.comps.some(c => c.overLimit) ? ' * Exceeds the 25% gross / 15% net limit; used because fewer than three comps passed.' : '');
 }
 
@@ -219,8 +222,8 @@ function records(a, m) {
     r('General tax rate 2025', m.g25.toFixed(3) + ' per $100 of assessed value'), r('Effective tax rate 2025', m.e25.toFixed(3) + ' per $100 of market value'),
     r('General tax rate 2026 (estimated)', m.g26_est.toFixed(3) + ' per $100' + (m.reval26 ? ' (2025 rate rescaled for revaluation)' : ' (2025 rate)')),
     r('Chapter 123, TY2026', m.reval26 ? `Revaluation year: standard is 100% of market value (table shows ${ch[0].toFixed(2)}%)` : `Average ${ch[0].toFixed(2)}%${ch[0] > 100 ? ' (counted as 100%)' : ''} · range ${ch[1].toFixed(2)}%–${ch[2].toFixed(2)}%`),
-    r('Homes / comparable sales', `${m.n.toLocaleString('en-US')} / ${m.nsales}`),
-    r('Model accuracy (held-out sales)', m.acc ? `median error ${pct(m.acc.mdae)} · ${pct(m.acc.w10, 0)} within 10% (n=${m.acc.n})` : 'too few sales to test'),
+    r('Homes / comparable sales', [['1', m.n, m.nsales]].concat(Object.entries(m.types || {}).map(([k, t]) => [k, t.n, t.nsales])).map(([k, n, s]) => `${TYPE[k]} ${n.toLocaleString('en-US')} / ${s}`).join(' · ')),
+    r('Model accuracy (held-out sales)', a.subject.type !== '1' ? 'tested by county for this property type; see Method' : m.acc ? `median error ${pct(m.acc.mdae)} · ${pct(m.acc.w10, 0)} within 10% (n=${m.acc.n})` : 'too few sales to test'),
     r('Coefficients set to zero', m.signfix ? esc(m.signfix.replace('ln_sqft', 'living area').replace('ln_lot', 'lot').replace('cls', 'class').replace('gar', 'garage').replace('age', 'age')) : 'none')
   ].join('');
 }

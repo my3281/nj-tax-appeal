@@ -91,14 +91,20 @@
   // s: subject {id (block|lot), sqft, lot (acres),yb,cls,stories,gar,lat,lon,net26,...}; comps: array; m: municipal parameters
   function analyze(s, comps, m) {
     if (!(s.sqft > 0)) return { error: 'Living area is required.' };
-    const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot; the subject's own sale is never a comp
+    // Property type: '1' single-family, '2'/'3'/'4' two- to four-family, 'C' condo unit. Comps must be the same type,
+    // and each type has its own adjustment rates (m.bt). Condos: units in the same complex (block|lot) rank first.
+    const ty = s.type || '1';
+    if (ty !== '1' && m.bt && m.bt[ty]) m = Object.assign({}, m, { b: m.bt[ty] });
+    comps = comps.filter(c => (c.type || '1') === ty);
+    const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot (|qualifier for condos); the subject's own sale is never a comp
     let relaxed = false;
     let cand = pool.filter(c => c.date >= WIN.from && passes(s, c, STRICT));
     if (cand.length < MIN_COMPS) { relaxed = true; cand = pool.filter(c => c.date >= WIN.fromWide && passes(s, c, RELAX)); }
     // Same street within SAME_ST_KM first (by score), then everything else by score.
     const cap = root.PTA_SAME_ST_KM !== undefined ? root.PTA_SAME_ST_KM : SAME_ST_KM;
     const st = street(s.addr);
-    cand = cand.map(c => { const d = km(s, c); return { c, sc: score(s, c), same: !!st && street(c.addr) === st && d != null && d <= cap }; })
+    const sameOf = c => { const d = km(s, c); return ty === 'C' ? c.cx === s.cx : !!st && street(c.addr) === st && d != null && d <= cap; };
+    cand = cand.map(c => ({ c, sc: score(s, c), same: sameOf(c) }))
       .sort((a, b) => (b.same - a.same) || (a.sc - b.sc));
     const chosen = [], rejected = [], checked = new Map();
     for (const x of cand) {
@@ -125,7 +131,7 @@
         : 'qualifies, not needed';
       const ad = it || adjust(s, x.c, m.b);                                 // every candidate is adjusted, used or not
       return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, parts: parts(s, x.c), fails: f, used: used.has(x.c), overLimit: !!(it && it.overLimit),
-        sameStreet: x.same || (!!st && street(x.c.addr) === st && km(s, x.c) != null && km(s, x.c) <= cap),
+        sameStreet: x.same || sameOf(x.c),
         qualifies: !f.length, status, lines: ad.lines, grossPct: ad.grossPct, netPct: ad.netPct, adjusted: ad.adjusted,
         overGross: ad.grossPct > GROSS_MAX, overNet: Math.abs(ad.netPct) > NET_MAX };
     });
@@ -150,7 +156,7 @@
     const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
     const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed ? 'high' : 'medium');
     chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
-    return { subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
+    return { rates: m.b, subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
       overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length,
       candidates, rulesUsed: relaxed ? 'relaxed' : 'strict' };
   }

@@ -1,6 +1,6 @@
 # NJ Tax Appeal Check
 
-A prototype that tells whether a New Jersey single-family home is over-assessed for property tax, and by how much the owner may be overpaying.
+A prototype that tells whether a New Jersey home (single-family, two- to four-family, or condo unit) is over-assessed for property tax, and by how much the owner may be overpaying.
 
 Enter a county, municipality, address and the home's living area. The tool picks three to five comparable sales nearby, adjusts their prices to the subject home, estimates its market value as of the valuation date, and applies New Jersey's Chapter 123 test.
 
@@ -11,8 +11,8 @@ Enter a county, municipality, address and the home's living area. The tool picks
 | | |
 |---|---|
 | Area | Bergen, Essex and Middlesex counties (South Plainfield excluded) |
-| Homes | 426,289 Class 2 single-family homes |
-| Comparable sales | ~15,000 usable SR-1A sales, Jan 2024 – Jun 2026 |
+| Homes | 426,289 single-family homes, 79,712 two- to four-family homes, 82,358 condo units (Class 2) |
+| Comparable sales | ~15,000 single-family and ~7,700 two- to four-family and condo usable SR-1A sales, Jan 2024 – Jun 2026 |
 | Tax year | 2026 (valuation date October 1, 2025) |
 
 ## Data sources (all public)
@@ -29,13 +29,23 @@ Home features come from a 21-field dataset assembled for this project. Eleven fi
 
 ## Method
 
-1. **Comparable selection.** Same municipality; usable single-lot sale in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories; if fewer than 3 qualify, these limits (not the dates) are relaxed once to ±40%, ±30, ±100%, ±2, any. Qualifying sales on the subject's street within 0.8 km come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
-2. **Adjustments.** One log-price regression per municipality (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model when sales are few. Coefficients with an implausible sign are set to zero. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
+1. **Comparable selection.** Same municipality and same property type (single-family, two-, three- or four-family, condo); usable single-lot sale in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories; if fewer than 3 qualify, these limits (not the dates) are relaxed once to ±40%, ±30, ±100%, ±2, any. Qualifying sales on the subject's street within 0.8 km (for a condo, units in the same complex) come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
+2. **Adjustments.** One log-price regression per municipality and property type (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model for that type when sales are few; condos are not adjusted for lot or stories. Coefficients with an implausible sign are set to zero. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
 3. **Value.** Weighted average of the 3–5 adjusted prices (lower gross adjustment, higher weight).
 4. **Chapter 123.** Assessment ÷ value compared with the municipality's average ratio ±15% (ratios above 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value, flagged only beyond a 10% margin. Over-assessed homes get a corrected assessment (value × average ratio) and an estimated yearly overpayment.
 5. **Confidence.** Low-confidence results (fewer than three comps, or a comp over the adjustment limits) give no verdict and are marked for manual review.
 
-Leave-one-out test on 7,514 sales (10/1/2024 – 9/30/2025): median absolute error 10.3% (the median of |estimate ÷ price − 1|), mean absolute error 14.3%, 49% within 10%.
+Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ price − 1|):
+
+| Type | Sales tested | Median abs. error | Mean abs. error | Within 10% |
+|---|---|---|---|---|
+| Single-family | 7,514 | 10.3% | 14.3% | 49% |
+| Two-family | 1,092 | 13.3% | 18.0% | 39% |
+| Three-family | 344 | 14.9% | 19.0% | 36% |
+| Four-family | 65 | 8.6% | 13.0% | 57% |
+| Condo unit | 2,399 | 7.0% | 10.0% | 64% |
+
+Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
 
 ## Run locally
 
@@ -67,6 +77,8 @@ python build_site_v2.py      # docs/data/*.json
 python assemble_page.py      # docs/index.html
 node validate2.js            # leave-one-out accuracy
 ```
+
+Two- to four-family homes and condo units are added afterwards by the scripts in `pipeline/types/` (see its README).
 
 For a new tax year, replace the inputs (MOD-IV list, Chapter 123 table, tax rates, newer SR-1A files), update the valuation date in `fit_adjust.py` and `engine2.js`, and rerun.
 

@@ -1,0 +1,63 @@
+import pandas as pd, numpy as np, re, json
+import os; UP=os.environ.get('NJ_DATA','../../raw/')
+M=pd.read_pickle('modiv.pkl'); S=pd.read_pickle('sales_raw.pkl')
+exec(open('sales.py').read().split("print(M.groupby")[0].split("M=pd.read_pickle('modiv.pkl')")[1])   # defines ty(), sets M.type
+O=pd.read_pickle('condo_match.pkl')
+steps=[]
+S=S[S.pclass=='2'].copy(); steps.append(('三县 Class 2 过户记录', len(S)))
+n0=len(S); S=S.drop_duplicates(subset=['muni','block','lot','squal','deed_date','verified','addr']); steps.append(('去掉两份文件重复的同一笔', len(S)))
+# link to parcel
+cnt=M.groupby(['muni','block','lot']).size().rename('nrec')
+S=S.join(cnt,on=['muni','block','lot'])
+Mi=M.set_index(['muni','block','lot'])
+single=M[M.groupby(['muni','block','lot']).muni.transform('size')==1].set_index(['muni','block','lot'])
+S['midx']=None
+one=S.nrec==1
+S.loc[one,'midx']=[single.index.get_loc(k) if False else None for k in []] if False else None
+link=pd.Series(index=S.index,dtype=object)
+ss=M[M.groupby(['muni','block','lot']).muni.transform('size')==1]; sk=pd.Series(ss.index,index=pd.MultiIndex.from_frame(ss[['muni','block','lot']]))
+link.loc[one]=[sk.get(k) for k in zip(S.muni[one],S.block[one],S.lot[one])]
+om=O.dropna(subset=['m']).set_index('s')['m']
+link.loc[om.index.intersection(S.index)]=om.loc[om.index.intersection(S.index)]
+S['m']=link
+S=S[S.m.notna()].copy(); S['m']=S.m.astype(int)
+P=M.reset_index(drop=True)
+for c in ['type','qual','bdesc','acres','bcls','yb','net26','tax25','loc']: S['p_'+c]=P.loc[S.m,c].values
+steps.append(('对上 MOD-IV 地块（condo 对上到单元）', len(S)))
+S=S[S.p_type.isin(['2F','3F','4F','condo'])]; steps.append(('属于 2–4 户或 condo', len(S)))
+print(S.p_type.value_counts().to_dict())
+S['price']=S.verified.where(S.verified>0,S.reported)
+def funnel(D,lab):
+    out=[]; m=D.un=='U'; out.append(('州政府判为可用成交 (U)',int(m.sum())))
+    m&=~D.multi; out.append(('单地块（或单个 condo 单元）出售',int(m.sum())))
+    m&=D.price>=10000; m&=D.deed_date.notna(); out.append(('成交价 ≥$10k 且日期有效',int(m.sum())))
+    m&=D.living.fillna(0)>0; out.append(('有居住面积',int(m.sum())))
+    return m,out
+m,f=funnel(S,''); L=S[m].copy()
+for t in ['2F','3F','4F','condo']:
+    _,ft=funnel(S[S.p_type==t],t); print(t,len(S[S.p_type==t]),ft)
+# features
+def stories(b):
+    b=b or ''; m_=re.search(r'(\d(?:\.\d)?)\s*S(?![A-Z]{2})',b); return float(m_.group(1)) if m_ else None
+def gar(b):
+    b=b or ''; m_=re.search(r'(\d)\s*G|G\s*(\d)',b); return int(m_.group(1) or m_.group(2)) if m_ else None
+L['sqft']=L.living.astype(float)
+L['yb']=pd.to_numeric(L.p_yb,errors='coerce').where(lambda x:x.between(1700,2026)).fillna(L.yb_s.where(L.yb_s.between(1700,2026)))
+L['acres']=L.p_acres; L['clsv']=pd.to_numeric(L.p_bcls,errors='coerce'); L['sty']=L.p_bdesc.map(stories); L['garv']=L.p_bdesc.map(gar)
+L.loc[L.p_type=='condo',['acres','sty']]=np.nan            # complex acreage / building stories not unit features
+L['date']=pd.to_datetime(L.deed_date); L['cx']=L.block+'|'+L.lot
+# coordinates: parcel file (condos and any listed lot), else block centroid
+G=pd.concat([pd.read_csv(UP+f'nj_sf_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
+G=G[G.LAT.notna()].copy(); G['LAT']=G.LAT.astype(float); G['LON']=G.LON.astype(float)
+def nkc(x):
+    x=str(x or '').strip()
+    if '.' in x: b,s=x.split('.',1); b=b.lstrip('0') or '0'; s=s.strip().lstrip('0'); return b+('.'+s if s else '')
+    return x.lstrip('0') or '0'
+G['b']=G.PCLBLOCK.map(nkc); G['l']=G.PCLLOT.map(nkc)
+lotc=G.groupby(['PCL_MUN','b','l'])[['LAT','LON']].mean(); blkc=G.groupby(['PCL_MUN','b'])[['LAT','LON']].mean()
+a=L.join(lotc,on=['muni','block','lot']); L['LAT'],L['LON']=a.LAT,a.LON; L['loc_src']=np.where(a.LAT.notna(),'lot','')
+b=L.loc[L.LAT.isna(),['muni','block']].join(blkc,on=['muni','block'])
+L.loc[b.index,'LAT']=b.LAT; L.loc[b.index,'LON']=b.LON; L.loc[b.index[b.LAT.notna()],'loc_src']='block'
+print(L.groupby('p_type').loc_src.value_counts().unstack())
+L.to_pickle('lib_mt.pkl'); json.dump(steps,open('steps_mt.json','w'),ensure_ascii=False)
+print(steps)
