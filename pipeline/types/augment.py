@@ -29,7 +29,7 @@ P=M.reset_index(drop=True)
 H['sqftRec']=[last.get(i) for i in H.index]   # M index == P index (modiv.pkl saved with default RangeIndex)
 f=lambda v,t=float: None if v is None or (isinstance(v,float) and np.isnan(v)) else t(v)
 meta=json.load(open(f'{DATA}/meta.json'))
-COLS_B=['ln_sqft','ln_lot','age','cls','stories','gar','months','lot_na','cls_na','sty_na','gar_na']
+CC=json.load(open(os.environ.get('SF_COEF','../county_coef.json')))
 cnt={}
 for code,mm in meta['munis'].items():
     J=json.load(open(f'{DATA}/m{code}.json'))
@@ -48,7 +48,7 @@ for code,mm in meta['munis'].items():
     cty=mm['county']; bt={}; nt={}
     for t,c in TC.items():
         r=K['muni'].get(t,{}).get(code)
-        b=(r['b'] if r else K['county'][t][cty]); b={k:float(b[k]) for k in COLS_B}
+        b=(r['b'] if r else K['county'][t][cty]); b={k:float(v) for k,v in b.items()}; b['cls_e']=CC['cls_edges']; b['months_k']=CC['months_knots']
         if t=='condo': b['ln_lot']=0.0; b['stories']=0.0
         bt[c]=b; nt[c]=dict(n=int((hs.type==t).sum()),nsales=int((cs.type==t).sum()),own=bool(r),signfix=r['signfix'] if r else '')
     mm['bt']=bt; mm['types']=nt

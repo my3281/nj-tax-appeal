@@ -30,7 +30,7 @@ Home features come from a 21-field dataset assembled for this project. Eleven fi
 ## Method
 
 1. **Comparable selection.** Same municipality and same property type (single-family, two-, three- or four-family, condo); usable single-lot sale in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories; if fewer than 3 qualify, these limits (not the dates) are relaxed once to ±40%, ±30, ±100%, ±2, any. Qualifying sales on the subject's street within 0.8 km (for a condo, units in the same complex) come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
-2. **Adjustments.** One log-price regression per municipality and property type (living area, lot, age, building class, stories, garage spaces, sale month), shrunk toward the county model for that type when sales are few; condos are not adjusted for lot or stories. Coefficients with an implausible sign are set to zero. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
+2. **Adjustments.** One log-price regression per municipality and property type, fitted only on sales up to 9/30/2025: living area and lot (logs), age, stories, garage spaces, building class as bands (each band its own price level), and sale month as a piecewise-linear trend with knots at the quartiles of sale dates (follows seasonal swings). Shrunk toward the county model for that type when sales are few, with extra shrinkage on the class bands and the time trend; condos are not adjusted for lot or stories. Coefficients with an implausible sign are set to zero; a town whose own trend would move a sale by more than 25% uses the county trend. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
 3. **Value.** Weighted average of the 3–5 adjusted prices (lower gross adjustment, higher weight).
 4. **Chapter 123.** Assessment ÷ value compared with the municipality's average ratio ±15% (ratios above 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value, flagged only beyond a 10% margin. Over-assessed homes get a corrected assessment (value × average ratio) and an estimated yearly overpayment.
 5. **Confidence.** Low-confidence results (fewer than three comps, or a comp over the adjustment limits) give no verdict and are marked for manual review.
@@ -39,11 +39,11 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 
 | Type | Sales tested | Median abs. error | Mean abs. error | Within 10% |
 |---|---|---|---|---|
-| Single-family | 7,514 | 10.3% | 14.3% | 49% |
-| Two-family | 1,092 | 13.3% | 18.0% | 39% |
-| Three-family | 344 | 14.9% | 19.0% | 36% |
-| Four-family | 65 | 8.6% | 13.0% | 57% |
-| Condo unit | 2,399 | 7.0% | 10.0% | 64% |
+| Single-family | 7,506 | 10.1% | 14.0% | 50% |
+| Two-family | 1,088 | 12.8% | 17.4% | 41% |
+| Three-family | 342 | 14.8% | 18.3% | 39% |
+| Four-family | 65 | 8.3% | 12.6% | 52% |
+| Condo unit | 2,398 | 6.8% | 9.9% | 65% |
 
 Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
 

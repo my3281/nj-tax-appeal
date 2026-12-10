@@ -4,6 +4,9 @@ Model (per municipality, log-linear hedonic on SR1A usable sales):
   ln(price) = a + b_sqft*ln(living) + b_lot*ln(acres) + b_age*age + b_cls*class
               + b_sty*stories + b_gar*garage_spaces + b_t*months + missing-indicators
 Municipal coefficients are ridge-shrunk toward the county model; the fewer the sales, the stronger the pull.
+Building class enters as steps (one level shift per class band) and sale month as a piecewise-linear trend with
+three knots, so seasonal swings are not forced onto one straight line. Coefficients are fitted only on sales up to
+the valuation date (FIT_TO); later sales stay in the comp library but never inform the rates.
 """
 import numpy as np, pandas as pd, json
 
@@ -12,6 +15,11 @@ REF = pd.Timestamp('2025-10-01')             # TY2026 valuation date; months mea
 FEATS = ['ln_sqft', 'ln_lot', 'age', 'cls', 'stories', 'gar', 'months']
 MISS = ['lot_na', 'cls_na', 'sty_na', 'gar_na']
 SEED = 7
+# Extra shrinkage toward the county for the time trend and class bands: a town's few sales cannot pin down a
+# four-segment trend or eight class steps on their own.
+PEN = {'months': 25.0, 'cls': 5.0}
+FIT_TO = pd.Timestamp('2025-09-30')       # only pre-valuation-date sales inform the coefficients
+MIN_CLS = 20                             # class levels with fewer fitting sales merge into the neighbouring band
 
 d = pd.read_csv(SRC, dtype=str)
 d = d[d['市镇代码'] != '1222'].copy()                       # South Plainfield excluded by decision
@@ -39,6 +47,12 @@ X['months'] = (d.date - REF).dt.days / 30.44
 y = np.log(d.price)
 d['muni'] = d['市镇代码']; d['county'] = d['县']
 GMED = X.median()
+FIT = d.date <= FIT_TO
+lv = X.loc[FIT, 'cls'].round().value_counts().sort_index(); lv = [float(v) for v, k in lv.items() if k >= MIN_CLS]
+CLS_E = [(a + b) / 2 for a, b in zip(lv[:-1], lv[1:])]              # band edges between common class levels
+MK = [float(v) for v in X.loc[FIT, 'months'].quantile([.25, .5, .75])]   # knots of the time trend
+COLS = ['ln_sqft', 'ln_lot', 'age', 'stories', 'gar'] + [f'cls_s{j}' for j in range(1, len(CLS_E) + 1)] \
+       + ['months'] + [f'months_h{j}' for j in range(1, len(MK) + 1)]
 
 
 def design(Xs, med):
@@ -46,7 +60,12 @@ def design(Xs, med):
     Z = Xs[FEATS + MISS].copy()
     for c in FEATS:
         Z[c] = Z[c].fillna(med[c])          # missing filled with municipal median; indicator absorbs the level shift
-    return Z
+    band = np.searchsorted(CLS_E, Xs['cls'].values, side='right')       # 0 = lowest band (reference)
+    for j in range(1, len(CLS_E) + 1):
+        Z[f'cls_s{j}'] = ((band == j) & Xs['cls'].notna().values).astype(float)
+    for j, k in enumerate(MK, 1):
+        Z[f'months_h{j}'] = np.maximum(Z['months'] - k, 0)
+    return Z[COLS + MISS]
 
 
 def ridge(Z, yy, prior, lam):
@@ -56,8 +75,9 @@ def ridge(Z, yy, prior, lam):
     S = ((Z - mu) / sd).values
     b0 = np.array([prior.get(c, 0.0) * sd[c] for c in cols])
     yc = yy.values - yy.mean()
-    A = S.T @ S + lam * np.eye(len(cols))
-    b = np.linalg.solve(A, S.T @ yc + lam * b0)
+    L = lam * np.array([PEN.get(c.split('_h')[0] if c.startswith('months') else c.split('_s')[0], 1.0) for c in cols])
+    A = S.T @ S + np.diag(L)
+    b = np.linalg.solve(A, S.T @ yc + L * b0)
     coef = {c: float(b[i] / sd[c]) for i, c in enumerate(cols)}
     icpt = float(yy.mean() - sum(coef[c] * mu[c] for c in cols))
     return coef, icpt
@@ -79,23 +99,30 @@ for cty, g in d.groupby('county'):
         coef, icpt = ridge(ZZ, y.loc[idx], {}, 1.0)
         r = y.loc[idx] - predict(ZZ, coef, icpt)
         if it == 0:
-            s = 1.4826 * np.median(np.abs(r - np.median(r)))
-            keep = np.abs(r - np.median(r)) < 3.5 * s
+            s_ = 1.4826 * np.median(np.abs(r - np.median(r)))
+            keep = np.abs(r - np.median(r)) < 3.5 * s_
             d.loc[idx[~keep], 'outlier'] = True
             idx = idx[keep.values]
-    county_coef[cty] = {c: coef[c] for c in FEATS + MISS}
+            idx = idx[FIT.loc[idx].values]                   # county coefficients from pre-valuation-date sales
+    county_coef[cty] = {c: coef[c] for c in COLS + MISS}
 d['outlier'] = d.get('outlier', False)
 d['outlier'] = d['outlier'].fillna(False).astype(bool)
 steps.append(('剔除县模型残差 >3.5σ 的异常成交', int((~d.outlier).sum())))
-d = d[~d.outlier]; X = X.loc[d.index]; y = y.loc[d.index]
+d = d[~d.outlier]; X = X.loc[d.index]; y = y.loc[d.index]; FIT = FIT.loc[d.index]
 d.to_pickle('comps_clean.pkl')
 
 # 2) Municipal models, shrunk to county; hold-out test on a random 20%
 rng = np.random.default_rng(SEED)
 d['test'] = rng.random(len(d)) < 0.2
 out, acc = [], []
-for (cty, mun), g in d.groupby(['county', 'muni']):
+for (cty, mun), g0 in d.groupby(['county', 'muni']):
+    g = g0[FIT.loc[g0.index].values]          # fit on pre-valuation-date sales only
     n = len(g)
+    if n == 0:
+        out.append(dict(县=cty, 市镇代码=mun, 市镇名称=g0['市镇名称'].iloc[0], 成交笔数=len(g0), 拟合笔数=0, 本镇数据权重=0.0,
+                        中位成交价=int(np.exp(y.loc[g0.index].median())), 中位面积=int(d.loc[g0.index, 'sqft'].median()),
+                        **{f'b_{c}': county_coef[cty][c] for c in COLS + MISS}, intercept=float('nan')))
+        continue
     lam = max(2.0, 600.0 / n)                # few sales -> strong pull to county
     prior = county_coef[cty]
     # hold-out evaluation
@@ -108,35 +135,44 @@ for (cty, mun), g in d.groupby(['county', 'muni']):
     med = X.loc[g.index].median()
     coef, icpt = ridge(design(X.loc[g.index], med), y.loc[g.index], prior, lam)
     w = n / (n + 600.0 / 2)                  # rough share of the municipal data in the estimate, for reporting
-    out.append(dict(县=cty, 市镇代码=mun, 市镇名称=g['市镇名称'].iloc[0], 成交笔数=n, 本镇数据权重=round(w, 2),
+    out.append(dict(县=cty, 市镇代码=mun, 市镇名称=g['市镇名称'].iloc[0], 成交笔数=len(g0), 拟合笔数=n, 本镇数据权重=round(w, 2),
                     中位成交价=int(np.exp(y.loc[g.index].median())), 中位面积=int(d.loc[g.index, 'sqft'].median()),
-                    **{f'b_{c}': coef[c] for c in FEATS + MISS}, intercept=icpt,
+                    **{f'b_{c}': coef[c] for c in COLS + MISS}, intercept=icpt,
                     **{f'med_{c}': float(med[c]) for c in FEATS}))
 res = pd.DataFrame(out)
-SIGN = {'b_ln_sqft': 1, 'b_ln_lot': 1, 'b_cls': 1, 'b_gar': 1, 'b_age': -1}
+SIGN = {'b_ln_sqft': 1, 'b_ln_lot': 1, 'b_gar': 1, 'b_age': -1}
 flags = []
 for c, sg in SIGN.items():
     bad = res[c] * sg < 0
     flags.append(bad.map(lambda b, c=c: c[2:] if b else ''))
     res.loc[bad, c] = 0.0
 res['符号修正'] = pd.concat(flags, axis=1).apply(lambda r: ','.join(x for x in r if x), axis=1)
+# A town whose own time curve moves a 2024/10–2025/9 sale by more than 25% is not credible: use its county's curve.
+TCOL = ['b_months'] + [f'b_months_h{j}' for j in range(1, len(MK) + 1)]
+def tf(row, m): return row.b_months * m + sum(row[f'b_months_h{j}'] * max(m - k, 0) for j, k in enumerate(MK, 1))
+wild = res.apply(lambda row: max(abs(tf(row, 0) - tf(row, m)) for m in np.arange(-12, 0.01, 0.5)) > 0.25, axis=1)
+for i in res.index[wild]:
+    for c in TCOL: res.loc[i, c] = county_coef[res.loc[i, '县']][c[2:]]
+res.loc[wild, '符号修正'] = res.loc[wild, '符号修正'].map(lambda x: ','.join([v for v in [x, 'time→county'] if v]))
+print('time curve replaced by county:', list(res.loc[wild, '市镇名称']))
 
 # Practical rates
 res['面积每+1%'] = res.b_ln_sqft                                  # elasticity: % price per 1% more living area
 res['地块每+1%'] = res.b_ln_lot
 res['房龄每+1年'] = np.exp(res.b_age) - 1
-res['建筑等级每+1级'] = np.exp(res.b_cls) - 1
+res['最高等级档相对最低档'] = np.exp(res[f'b_cls_s{len(CLS_E)}']) - 1
 res['层数每+1层'] = np.exp(res.b_stories) - 1
 res['车位每+1个'] = np.exp(res.b_gar) - 1
-res['每月时间趋势'] = np.exp(res.b_months) - 1
-res['年化时间趋势'] = np.exp(res.b_months * 12) - 1
+seg = res.b_months + sum(res[f'b_months_h{j}'] for j, k in enumerate(MK, 1) if k < 0)   # slope of the segment holding 10/1/2025
+res['每月时间趋势'] = np.exp(seg) - 1
+res['年化时间趋势'] = np.exp(seg * 12) - 1
 
 ae = pd.DataFrame(acc, columns=['muni', 'err'])
 ae['abs'] = ae.err.abs()
 by = ae.groupby('muni').agg(检验笔数=('abs', 'size'), 中位绝对误差=('abs', 'median'), 误差10内占比=('abs', lambda s: (s < 0.1).mean()))
 res = res.join(by, on='市镇代码')
 res.to_csv('NJ_调整系数_按市镇.csv', index=False, encoding='utf-8-sig')
-json.dump({'county_coef': county_coef, 'ref_date': str(REF.date()), 'steps': steps}, open('county_coef.json', 'w'), ensure_ascii=False, indent=1)
+json.dump({'county_coef': county_coef, 'ref_date': str(REF.date()), 'fit_to': str(FIT_TO.date()), 'cls_edges': CLS_E, 'months_knots': MK, 'steps': steps}, open('county_coef.json', 'w'), ensure_ascii=False, indent=1)
 
 for s, n in steps: print(f'{s}: {n}')
 print('\nOverall hold-out: n', len(ae), 'median abs err', round(ae['abs'].median(), 3), 'within10', round((ae['abs'] < .1).mean(), 3),
@@ -147,7 +183,7 @@ for cty in ['Bergen', 'Essex', 'Middlesex']:
 print('\nCounty coefficients (practical):')
 for cty, c in county_coef.items():
     print(cty, {'sqft_elast': round(c['ln_sqft'], 3), 'lot_elast': round(c['ln_lot'], 3), 'age/yr': f"{(np.exp(c['age'])-1)*100:.2f}%",
-                'class/lvl': f"{(np.exp(c['cls'])-1)*100:.1f}%", 'story': f"{(np.exp(c['stories'])-1)*100:.1f}%",
-                'garage': f"{(np.exp(c['gar'])-1)*100:.1f}%", 'trend/yr': f"{(np.exp(c['months']*12)-1)*100:.1f}%"})
-q = res[['面积每+1%', '地块每+1%', '房龄每+1年', '建筑等级每+1级', '车位每+1个', '年化时间趋势', '中位绝对误差']].describe(percentiles=[.1, .5, .9]).round(3)
+'story': f"{(np.exp(c['stories'])-1)*100:.1f}%",
+                'garage': f"{(np.exp(c['gar'])-1)*100:.1f}%", 'trend/yr (first segment)': f"{(np.exp(c['months']*12)-1)*100:.1f}%"})
+q = res[['面积每+1%', '地块每+1%', '房龄每+1年', '最高等级档相对最低档', '车位每+1个', '年化时间趋势', '中位绝对误差']].describe(percentiles=[.1, .5, .9]).round(3)
 print('\nAcross municipalities:\n', q.loc[['count', '10%', '50%', '90%', 'min', 'max']].to_string())

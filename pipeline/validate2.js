@@ -12,7 +12,7 @@ for (const [code, m] of Object.entries(meta.munis)) {
     if (s.date < P.WIN.from || s.date > P.WIN.to) continue;
     const a = P.analyze(Object.assign({}, s), cc, m);
     if (a.error) { fail++; continue; }
-    const pred = a.value * Math.exp(m.b.months * P.months(s.date));
+    const pred = a.value * Math.exp(P.timeF(m.b, P.months(s.date)) - P.timeF(m.b, 0));
     const e = pred / s.price - 1; errs.push(e); (byC[m.county] = byC[m.county] || []).push(e);
     conf[a.conf] = (conf[a.conf] || 0) + 1; stat[a.status] = (stat[a.status] || 0) + 1;
   }

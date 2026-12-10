@@ -1,5 +1,9 @@
-import numpy as np, pandas as pd, json
-REF=pd.Timestamp('2025-10-01')
+import numpy as np, pandas as pd, json, os
+REF=pd.Timestamp('2025-10-01'); FIT_TO=pd.Timestamp('2025-09-30')
+# Same model form as single-family: class bands and time knots shared from ../county_coef.json, extra shrinkage on them.
+CC=json.load(open(os.environ.get('SF_COEF','../county_coef.json'))); CLS_E=CC['cls_edges']; MK=CC['months_knots']
+PEN={'months':25.0,'cls':5.0}
+COLS=['ln_sqft','ln_lot','age','stories','gar']+[f'cls_s{j}' for j in range(1,len(CLS_E)+1)]+['months']+[f'months_h{j}' for j in range(1,len(MK)+1)]
 FEATS=['ln_sqft','ln_lot','age','cls','stories','gar','months']; MISS=['lot_na','cls_na','sty_na','gar_na']
 L=pd.read_pickle('lib_mt.pkl')
 d=L[(L.muni!='1222')].copy(); d['type']=d.p_type
@@ -21,11 +25,15 @@ GMED=X.median()
 def design(Xs,med):
     med=med.fillna(GMED); Z=Xs[FEATS+MISS].copy()
     for c in FEATS: Z[c]=Z[c].fillna(med[c]).fillna(0)
-    return Z
+    band=np.searchsorted(CLS_E,Xs['cls'].values,side='right')
+    for j in range(1,len(CLS_E)+1): Z[f'cls_s{j}']=((band==j)&Xs['cls'].notna().values).astype(float)
+    for j,k in enumerate(MK,1): Z[f'months_h{j}']=np.maximum(Z['months']-k,0)
+    return Z[COLS+MISS]
 def ridge(Z,yy,prior,lam):
     cols=list(Z.columns); mu,sd=Z.mean(),Z.std().replace(0,1).fillna(1); S=((Z-mu)/sd).values
     b0=np.array([prior.get(c,0.0)*sd[c] for c in cols]); yc=yy.values-yy.mean()
-    b=np.linalg.solve(S.T@S+lam*np.eye(len(cols)),S.T@yc+lam*b0)
+    Lv=lam*np.array([PEN.get(c.split('_h')[0] if c.startswith('months') else c.split('_s')[0],1.0) for c in cols])
+    b=np.linalg.solve(S.T@S+np.diag(Lv),S.T@yc+Lv*b0)
     coef={c:float(b[i]/sd[c]) for i,c in enumerate(cols)}; return coef, float(yy.mean()-sum(coef[c]*mu[c] for c in cols))
 def predict(Z,coef,icpt): return icpt+sum(Z[c]*coef[c] for c in Z.columns)
 cc={}; d['outlier']=False
@@ -39,16 +47,23 @@ for (t,cty),g in d.groupby(['type','county']):
         if it==0:
             s=1.4826*np.median(np.abs(r-np.median(r))); keep=np.abs(r-np.median(r))<3.5*s
             d.loc[idx[~keep.values],'outlier']=True; idx=idx[keep.values]
-    cc[(t,cty)]={c:coef[c] for c in FEATS+MISS}
+            idx=idx[(d.loc[idx,'date']<=FIT_TO).values]          # county rates from pre-valuation-date sales
+    cc[(t,cty)]={c:coef[c] for c in COLS+MISS}
 for t,g in d.groupby('type'): st(t,'剔除残差 >3.5σ 的离群成交',int((~g.outlier).sum()))
 d=d[~d.outlier]; X=X.loc[d.index]; y=y.loc[d.index]
-SIGN={'ln_sqft':1,'ln_lot':1,'cls':1,'gar':1,'age':-1}
+SIGN={'ln_sqft':1,'ln_lot':1,'gar':1,'age':-1}
+def tf(b,m): return b['months']*m+sum(b[f'months_h{j}']*max(m-k,0) for j,k in enumerate(MK,1))
 res={}
-for (t,cty,mun),g in d.groupby(['type','county','muni']):
-    n=len(g); coef,icpt=ridge(design(X.loc[g.index],X.loc[g.index].median()),y.loc[g.index],cc[(t,cty)],max(2.0,600.0/n))
+for (t,cty,mun),g0 in d.groupby(['type','county','muni']):
+    g=g0[g0.date<=FIT_TO]; n=len(g)
+    if n<3: continue                                      # county model is used
+    coef,icpt=ridge(design(X.loc[g.index],X.loc[g.index].median()),y.loc[g.index],cc[(t,cty)],max(2.0,600.0/n))
     fix=[k for k,sg in SIGN.items() if coef[k]*sg<0]
     for k in fix: coef[k]=0.0
-    res.setdefault(t,{})[mun]=dict(b={k:coef[k] for k in FEATS+MISS},n=n,weight=round(n/(n+300),2),signfix=','.join(fix))
+    if max(abs(tf(coef,0)-tf(coef,m)) for m in np.arange(-12,0.01,0.5))>0.25:
+        for k in ['months']+[f'months_h{j}' for j in range(1,len(MK)+1)]: coef[k]=cc[(t,cty)][k]
+        fix.append('time→county')
+    res.setdefault(t,{})[mun]=dict(b={k:coef[k] for k in COLS+MISS},n=n,weight=round(n/(n+300),2),signfix=','.join(fix))
 # municipalities with no sales of a type fall back to the county model
 cty_b={t:{c:{k:v for k,v in cc[(t,c)].items()} for (tt,c) in cc if tt==t} for t in d.type.unique()}
 json.dump({'muni':res,'county':{t:{c:cc[(t,c)] for (tt,c) in cc if tt==t} for t in d.type.unique()},'steps':steps},open('coef_mt.json','w'),ensure_ascii=False,indent=1)
@@ -56,4 +71,4 @@ d.to_pickle('comps_mt.pkl')
 for t,v in steps.items(): print(t,v)
 for t in res: 
     B=pd.DataFrame({m:r['b'] for m,r in res[t].items()}).T
-    print(t,len(res[t]),'median: sqft %.2f lot %.2f age %.4f cls %.3f months %.4f'%tuple(B[c].median() for c in ['ln_sqft','ln_lot','age','cls','months']))
+    print(t,len(res[t]),'median: sqft %.2f lot %.2f age %.4f'%tuple(B[c].median() for c in ['ln_sqft','ln_lot','age']))

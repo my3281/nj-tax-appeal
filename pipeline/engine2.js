@@ -70,6 +70,9 @@
   }
 
   // Sequential multiplicative adjustments using the municipal coefficients (b_*)
+  // Time trend: piecewise linear in months from 10/1/2025 (knots b.months_k); building class: one level per band (edges b.cls_e).
+  function timeF(b, mo) { return b.months * mo + (b.months_k || []).reduce((t, k, j) => t + b['months_h' + (j + 1)] * Math.max(mo - k, 0), 0); }
+  function clsV(b, x) { if (!b.cls_e) return b.cls * x; let j = 0; while (j < b.cls_e.length && b.cls_e[j] <= x) j++; return j ? b['cls_s' + j] : 0; }
   function adjust(s, c, b) {
     const lines = []; let p = c.price;
     const add = (key, label, delta, sv, cv) => {
@@ -77,11 +80,11 @@
       const amt = ok ? p * (Math.exp(delta) - 1) : 0; if (ok) p += amt;
       lines.push({ key, label, amt, sv, cv });
     };
-    add('time', 'Time (to 10/1/2025)', b.months * (0 - months(c.date)), '10/2025', c.date.slice(0, 7));
+    add('time', 'Time (to 10/1/2025)', timeF(b, 0) - timeF(b, months(c.date)), '10/2025', c.date.slice(0, 7));
     add('sqft', 'Living area', b.ln_sqft * Math.log(s.sqft / c.sqft), s.sqft, c.sqft);
     add('lot', 'Lot size', both(lnLot(s.lot), lnLot(c.lot)) ? b.ln_lot * (lnLot(s.lot) - lnLot(c.lot)) : null, s.lot, c.lot);
     add('age', 'Age (year built)', both(age(s.yb), age(c.yb)) ? b.age * (age(s.yb) - age(c.yb)) : null, s.yb, c.yb);
-    add('cls', 'Building class', both(okCls(s.cls), okCls(c.cls)) ? b.cls * (s.cls - c.cls) : null, s.cls, c.cls);
+    add('cls', 'Building class', both(okCls(s.cls), okCls(c.cls)) ? clsV(b, s.cls) - clsV(b, c.cls) : null, s.cls, c.cls);
     add('stories', 'Stories', both(s.stories, c.stories) ? b.stories * (Math.min(Math.max(s.stories, 1), 3) - Math.min(Math.max(c.stories, 1), 3)) : null, s.stories, c.stories);
     add('gar', 'Garage spaces', both(s.gar, c.gar) ? b.gar * (Math.min(s.gar, 4) - Math.min(c.gar, 4)) : null, s.gar, c.gar);
     const gross = lines.reduce((a, l) => a + Math.abs(l.amt), 0);
@@ -161,6 +164,6 @@
       candidates, rulesUsed: relaxed ? 'relaxed' : 'strict' };
   }
 
-  const api = { analyze, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
+  const api = { analyze, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

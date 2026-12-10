@@ -6,6 +6,7 @@ H = pd.read_pickle('houses_v2.pkl')
 C = pd.read_pickle('comps_clean.pkl')
 M = pd.DataFrame(json.load(open('munis_v2.json')))
 R = pd.read_csv('NJ_调整系数_按市镇.csv', dtype={'市镇代码': str})
+CC = json.load(open('county_coef.json'))
 nf = lambda v, f=float: None if pd.isna(v) else f(v)
 H['b'] = H['④block'].fillna('').map(nk); H['l'] = H['lot'].fillna('').map(nk)
 C['b'] = C['④block'].fillna('').map(nk); C['l'] = C['lot'].fillna('').map(nk)
@@ -32,7 +33,8 @@ for _, m in M.iterrows():
               nf(t.clsv), nf(t.sty), nf(t.garv, int), nf(t.LAT), nf(t.LON), nf(t.net26, int), nf(t.tax25)]
              for t in cs.rename(columns={'房产地址': 'addr'}).itertuples()]
     json.dump({'h': houses, 'c': comps}, open(f'{OUT}/m{code}.json', 'w'), separators=(',', ':'))
-    b = {k[2:]: float(r[k]) for k in r.index if k.startswith('b_')}
+    b = {k[2:]: float(r[k]) for k in r.index if k.startswith('b_') and pd.notna(r[k])}
+    b['cls_e'] = CC['cls_edges']; b['months_k'] = CC['months_knots']
     meta['munis'][code] = dict(name=m['name'], county=m.county, n=len(houses), nsales=int(r['成交笔数']), weight=float(r['本镇数据权重']),
         b=b, ch123=m.ch123, reval26=bool(m.reval26), assess_change=m.assess_change, g25=m.g25, e25=m.e25, g26_est=m.g26_est,
         signfix='' if pd.isna(r['符号修正']) else r['符号修正'],
