@@ -47,6 +47,13 @@ tr.sec td{color:var(--ink);font-weight:600;padding-top:16px;border-bottom:1px so
 tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .neg{color:var(--red)}.pos{color:var(--blue)}
 .scroll{overflow-x:auto}
+#grid{width:auto;min-width:100%}
+#grid .lab{position:sticky;left:0;z-index:2;background:var(--bg);min-width:190px;max-width:190px;white-space:normal}
+#grid .subj{position:sticky;left:190px;z-index:2;min-width:140px;box-shadow:inset -1px 0 0 var(--rule)}
+#grid thead th{min-width:150px}
+#grid .pts{color:var(--mute);font-size:12px}
+#grid .bad{color:var(--red);font-weight:600}
+#grid tr.score td{border-top:1px solid var(--rule)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .rec td{white-space:normal}
 details{border-top:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:600}

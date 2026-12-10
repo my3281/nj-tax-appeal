@@ -47,6 +47,17 @@
   }
   const passes = (s, c, T) => fails(s, c, T).length === 0;
 
+  // Score broken into its parts (same weights as score); used to show each feature's points in the grid.
+  function parts(s, c) {
+    const d = km(s, c), W = root.PTA_W || {d: 5, s: 20};
+    return {
+      dist: d == null ? 1 : d * W.d,
+      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s,
+      yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
+      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5,
+      cls: both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5,
+      time: Math.abs(months(c.date)) / 12 };
+  }
   function score(s, c) {
     const d = km(s, c);
     const W = root.PTA_W || {d: 5, s: 20};
@@ -112,8 +123,11 @@
         : f.length ? 'fails: ' + f.join(', ')
         : it ? (it.grossPct > GROSS_MAX ? 'skipped: gross adjustment over 25%' : 'skipped: net adjustment over 15%')
         : 'qualifies, not needed';
-      return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same || (!!st && street(x.c.addr) === st && km(s, x.c) != null && km(s, x.c) <= cap),
-        qualifies: !f.length, status, grossPct: it ? it.grossPct : null, netPct: it ? it.netPct : null, adjusted: it ? it.adjusted : null };
+      const ad = it || adjust(s, x.c, m.b);                                 // every candidate is adjusted, used or not
+      return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, parts: parts(s, x.c), fails: f, used: used.has(x.c), overLimit: !!(it && it.overLimit),
+        sameStreet: x.same || (!!st && street(x.c.addr) === st && km(s, x.c) != null && km(s, x.c) <= cap),
+        qualifies: !f.length, status, lines: ad.lines, grossPct: ad.grossPct, netPct: ad.netPct, adjusted: ad.adjusted,
+        overGross: ad.grossPct > GROSS_MAX, overNet: Math.abs(ad.netPct) > NET_MAX };
     });
     const w = chosen.map(c => 1 / (0.05 + c.grossPct)), W = w.reduce((a, b) => a + b, 0);
     const value = chosen.reduce((a, c, i) => a + c.adjusted * w[i], 0) / W;
@@ -141,6 +155,6 @@
       candidates, rulesUsed: relaxed ? 'relaxed' : 'strict' };
   }
 
-  const api = { analyze, months, km, street, fails, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
+  const api = { analyze, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

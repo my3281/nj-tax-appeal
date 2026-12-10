@@ -23,17 +23,9 @@
 <section class="band" style="padding-top:0"><div class="wrap kpis" id="kpis"></div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Comparable sales and adjustments</h2>
-  <div class="scroll"><table id="grid"></table></div>
+  <h2>Comparable sales and adjustments <span class="note" id="gridcount"></span></h2>
+  <div class="scroll gridwrap"><table id="grid"></table></div>
   <p class="note" id="gridnote"></p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <details id="candbox" open><summary style="font-size:22px">All candidate sales <span id="candcount"></span></summary>
-  <p class="note" id="candnote"></p>
-  <div class="scroll"><table id="cands"></table></div>
-  <p><button type="button" id="candmore" class="hide" style="margin-top:10px">Show all</button></p>
-  </details>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap two">
@@ -136,7 +128,7 @@ $('f').addEventListener('submit', e => {
 
 function render(a, m, dup, edited) {
   last = a; $('out').classList.remove('hide');
-  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('cands').innerHTML = ''; $('candnote').textContent = ''; $('candcount').textContent = ''; $('candmore').classList.add('hide'); $('cs').innerHTML = ''; return; }
+  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('gridnote').textContent = ''; $('gridcount').textContent = ''; $('cs').innerHTML = ''; return; }
   const s = a.subject;
   const head = { over: 'Over-assessed', 'high-within': 'Slightly high, within the legal range', fair: 'Fairly assessed', under: 'Under-assessed' }[a.status];
   const std = a.basis === 'reval' ? 'market value (revaluation year)' : `the ${pct(a.r)} average ratio`;
@@ -166,54 +158,52 @@ function render(a, m, dup, edited) {
   $('kpis').innerHTML = [[usd(s.net26), 'Assessment, tax year 2026'], [usd(a.value), 'Indicated market value, 10/1/2025'],
     [pct(a.ratio), a.basis === 'reval' ? 'Assessment ÷ value (standard 100%)' : `Assessment ÷ value vs ${pct(a.r)} average`],
     [a.conf === 'low' ? '—' : (a.status === 'over' ? usd(a.overpay) : '$0'), a.conf === 'low' ? 'Overpayment not estimated (manual review)' : 'Estimated overpayment per year']].map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${esc(t)}</span></div>`).join('');
-  grid(a, m); cands(a, false); records(a, m); draw();
+  grid(a, m); records(a, m); draw();
 }
 
 function grid(a, m) {
-  const s = a.subject, X = a.comps, ac = v => v == null ? '—' : (+v).toFixed(2) + ' ac';
-  const row = (lab, f, sf, cls = '') => `<tr class="${cls}"><td>${lab}</td><td class="subj">${sf ?? ''}</td>${X.map(c => `<td>${f(c)}</td>`).join('')}</tr>`;
-  let h = `<thead><tr><th></th><th class="subj">Subject<br><span class="note">${title(s.addr)}</span></th>${X.map((c, i) => `<th>Comp ${i + 1}${c.overLimit ? ' <span class="flag">*</span>' : ''}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? ' · same street' : ''}</span></th>`).join('')}</tr></thead><tbody>`;
-  h += row('Distance', c => c.km == null ? '—' : c.km.toFixed(2) + ' km', '—');
-  h += row('Sale date', c => esc(c.row.date), '—');
+  // Columns: the comps used (Comp 1..n), then every other candidate in rank order. Every column is adjusted.
+  const s = a.subject, L = a.candidates, ac = v => v == null ? '—' : (+v).toFixed(2) + ' ac';
+  const X = a.comps.map(c => L.find(x => x.row === c.row)).concat(L.filter(x => !x.used));
+  const pt = v => ` <span class="pts">(+${v.toFixed(1)})</span>`;
+  const bad = (on, v) => on ? `<span class="bad">${v}</span>` : v;
+  const fl = (c, k) => c.fails.includes(k);
+  const row = (lab, f, sf, cls = '') => `<tr class="${cls}"><td class="lab">${lab}</td><td class="subj">${sf ?? ''}</td>${X.map(c => `<td${c.used ? '' : ' class="cand"'}>${f(c)}</td>`).join('')}</tr>`;
+  const head = c => {
+    const n = a.comps.findIndex(x => x.row === c.row);
+    const name = c.used ? `Comp ${n + 1}${c.overLimit ? ' <span class="flag">*</span>' : ''}` : `Candidate #${c.rank}`;
+    const st = c.used ? (c.overLimit ? '<span class="bad">used, over limit</span>' : '<b>used</b>') : `<span class="bad">${esc(c.status)}</span>`;
+    return `<th${c.used ? '' : ' class="cand"'}>${name}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? ' · same street' : ''}</span><br><span class="note">${st}</span></th>`;
+  };
+  let h = `<thead><tr><th class="lab"></th><th class="subj">Subject<br><span class="note">${title(s.addr)}</span></th>${X.map(head).join('')}</tr></thead><tbody>`;
+  h += row('Distance', c => (c.km == null ? '—' : c.km.toFixed(2) + ' km') + pt(c.parts.dist), '—');
+  h += row('Sale date', c => esc(c.row.date) + pt(c.parts.time), '—');
   h += row('Sale price', c => usd(c.row.price), '—');
-  h += row('Living area', c => num(c.row.sqft) + ' sf', num(s.sqft) + ' sf');
-  h += row('Lot size', c => ac(c.row.lot), ac(s.lot));
-  h += row('Year built', c => c.row.yb ?? '—', s.yb ?? '—');
-  h += row('Building class', c => c.row.cls ?? '—', s.cls ?? '—');
-  h += row('Stories / garage spaces', c => `${c.row.stories ?? '—'} / ${c.row.gar ?? '—'}`, `${s.stories ?? '—'} / ${s.gar ?? '—'}`);
-  h += `<tr class="sec"><td colspan="${X.length + 2}">Adjustments to the subject</td></tr>`;
+  h += row('Living area', c => bad(fl(c, 'living area'), num(c.row.sqft) + ' sf') + pt(c.parts.sqft), num(s.sqft) + ' sf');
+  h += row('Lot size', c => bad(fl(c, 'lot'), ac(c.row.lot)) + pt(c.parts.lot), ac(s.lot));
+  h += row('Year built', c => bad(fl(c, 'year built'), c.row.yb ?? '—') + pt(c.parts.yb), s.yb ?? '—');
+  h += row('Building class', c => bad(fl(c, 'building class'), c.row.cls ?? '—') + pt(c.parts.cls), s.cls ?? '—');
+  h += row('Stories / garage spaces', c => `${bad(fl(c, 'stories'), c.row.stories ?? '—')} / ${c.row.gar ?? '—'}`, `${s.stories ?? '—'} / ${s.gar ?? '—'}`);
+  h += row('Similarity score', c => `<b>${c.score.toFixed(1)}</b>`, '', 'score');
+  h += `<tr class="sec"><td class="lab">Adjustments to the subject</td><td class="subj"></td><td colspan="${X.length}"></td></tr>`;
   X[0].lines.forEach((l, i) => { h += row(esc(l.label), c => sgn(c.lines[i].amt), ''); });
-  h += row('Gross / net adjustment', c => `${pct(c.grossPct, 0)} / ${pct(c.netPct, 0)}`, '≤25% / ≤15%');
-  h += `<tr class="tot"><td>Adjusted price</td><td class="subj">${usd(a.value)}</td>${X.map(c => `<td>${usd(c.adjusted)}</td>`).join('')}</tr>`;
-  h += `<tr class="sec"><td colspan="${X.length + 2}">Assessment and tax</td></tr>`;
+  h += row('Gross / net adjustment', c => `${bad(c.overGross, pct(c.grossPct, 0))} / ${bad(c.overNet, pct(c.netPct, 0))}`, '≤25% / ≤15%');
+  h += `<tr class="tot"><td class="lab">Adjusted price</td><td class="subj">${usd(a.value)}</td>${X.map(c => `<td${c.used ? '' : ' class="cand"'}>${usd(c.adjusted)}</td>`).join('')}</tr>`;
+  h += `<tr class="sec"><td class="lab">Assessment and tax</td><td class="subj"></td><td colspan="${X.length}"></td></tr>`;
   h += row('Assessment, TY2026', c => usd(c.row.net26), usd(s.net26));
-  h += row('Assessment ÷ sale price', c => pct(c.asr), pct(a.ratio));
+  h += row('Assessment ÷ sale price', c => pct(c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null), pct(a.ratio));
   h += row('2025 tax billed', c => usd(c.row.tax25), usd(s.tax25));
   h += '</tbody>';
   $('grid').innerHTML = h;
+  const q = L.filter(c => c.qualifies).length;
+  $('gridcount').textContent = `· ${a.comps.length} used of ${L.length} candidates`;
   const b = m.b, r = v => pct(Math.exp(v) - 1, 2);
-  $('gridnote').textContent = `Subject column shows the indicated value. ${m.name} rates: living area ${b.ln_sqft.toFixed(2)}% per 1%, lot ${b.ln_lot.toFixed(2)}% per 1%, age ${r(b.age)} per year, class ${r(b.cls)} per level, garage ${r(b.gar)} per space, time ${pct(Math.exp(b.months * 12) - 1)} per year; from ${m.nsales} sales${m.weight < 0.5 ? ', mostly borrowed from the county model' : ''}.` + (X.some(c => c.overLimit) ? ' * Exceeds the 25% gross / 15% net limit; used because fewer than three comps passed.' : '');
-}
-
-function cands(a, all) {
-  const L = a.candidates, show = all ? L : L.slice(0, 10), q = L.filter(c => c.qualifies).length;
-  const yn = b => b ? 'Yes' : '—';
-  let h = `<thead><tr><th>#</th><th style="text-align:left">Address</th><th>Sale date</th><th>Sale price</th><th>Distance</th><th>Same street</th><th>Score</th><th style="text-align:left">Status</th><th>Gross / net adj.</th></tr></thead><tbody>`;
-  show.forEach(c => {
-    const st = c.status.startsWith('used') ? `<b>${esc(c.status)}</b>` : esc(c.status);
-    h += `<tr><td>${c.rank}</td><td style="text-align:left">${title(c.row.addr)}</td><td>${esc(c.row.date)}</td><td>${usd(c.row.price)}</td>`
-      + `<td>${c.km == null ? '—' : c.km.toFixed(2) + ' km'}</td><td>${yn(c.sameStreet)}</td><td>${c.score.toFixed(1)}</td>`
-      + `<td style="text-align:left">${st}</td><td>${c.grossPct == null ? '—' : pct(c.grossPct, 0) + ' / ' + pct(c.netPct, 0)}</td></tr>`;
-  });
-  $('cands').innerHTML = h + '</tbody>';
-  $('candnote').textContent = `${L.length} sales in this municipality closed 10/1/2024–9/30/2025; ${q} pass the ${a.rulesUsed} rules. `
-    + 'Order: qualifying sales first (same street within 0.8 km at the top, then by score), then the rest by score. '
-    + 'Score (lower is closer): 1 point per 200 m, per ~5% living-area difference, per 10 years of age, per class level and per 12 months from 10/1/2025; 0.7 points per doubling of lot; 0.5 for each missing field. '
-    + 'Qualifying sales are adjusted in this order and used until five are within the 25% gross / 15% net limits.';
-  $('candcount').textContent = `(${L.length})`;
-  const b = $('candmore');
-  if (L.length > 10) { b.classList.remove('hide'); b.textContent = all ? 'Show top 10' : `Show all ${L.length}`; b.onclick = () => cands(a, !all); }
-  else b.classList.add('hide');
+  $('gridnote').textContent = `Scroll right for all ${L.length} sales in this municipality that closed 10/1/2024–9/30/2025 (${q} pass the ${a.rulesUsed} rules). `
+    + 'Used comps come first, then the other candidates: qualifying sales (same street within 0.8 km first, then by score), then the rest by score. Every candidate is adjusted; red marks the rule or limit it fails. '
+    + 'Points in brackets are its similarity score (lower is closer): 1 per 200 m, per ~5% living-area difference, per 10 years of age, per class level and per 12 months from 10/1/2025; 0.7 per doubling of lot; 0.5 for a missing field (1 for missing location). '
+    + 'Comps are used in rank order until five are within the 25% gross / 15% net limits. '
+    + `Subject column shows the indicated value. ${m.name} rates: living area ${b.ln_sqft.toFixed(2)}% per 1%, lot ${b.ln_lot.toFixed(2)}% per 1%, age ${r(b.age)} per year, class ${r(b.cls)} per level, garage ${r(b.gar)} per space, time ${pct(Math.exp(b.months * 12) - 1)} per year; from ${m.nsales} sales${m.weight < 0.5 ? ', mostly borrowed from the county model' : ''}.`
+    + (a.comps.some(c => c.overLimit) ? ' * Exceeds the 25% gross / 15% net limit; used because fewer than three comps passed.' : '');
 }
 
 function records(a, m) {
