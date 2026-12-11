@@ -192,6 +192,7 @@ function grid(a, m) {
     return `<th${c.used ? '' : ' class="cand"'}>${name}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? (s.type === 'C' ? ' · same complex' : ' · same street') : ''}${c.otherType ? ` · <span class="bad">${esc(TYPE[c.row.type].toLowerCase())}</span>` : ''}</span><br><span class="note">${st}</span></th>`;
   };
   let h = `<thead><tr><th class="lab"></th><th class="subj">Subject<br><span class="note">${title(s.addr)}</span></th>${X.map(head).join('')}</tr></thead><tbody>`;
+  h += row('Property type', c => bad(c.otherType, esc(TYPE[c.row.type] || '—')), esc(TYPE[s.type] || '—'));
   h += row('Distance', c => (c.km == null ? '—' : c.km.toFixed(2) + ' km') + pt(c.parts.dist), '—');
   h += row('Sale date', c => esc(c.row.date) + pt(c.parts.time), '—');
   h += row('Sale price', c => usd(c.row.price), '—');
