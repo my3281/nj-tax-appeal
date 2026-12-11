@@ -11,6 +11,7 @@
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
   const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
+  const NEXT_TYPE = { '2': ['3'], '3': ['2', '4'], '4': ['3'] };      // unit counts one apart, used only as a last step
 
   const months = d => (Date.parse(d + 'T00:00:00Z') - Date.parse(VAL + 'T00:00:00Z')) / 864e5 / 30.44;
   const km = (a, b) => {
@@ -98,21 +99,30 @@
     // and each type has its own adjustment rates (m.bt). Condos: units in the same complex (block|lot) rank first.
     const ty = s.type || '1';
     if (ty !== '1' && m.bt && m.bt[ty]) m = Object.assign({}, m, { b: m.bt[ty] });
+    const allComps = comps;
     comps = comps.filter(c => (c.type || '1') === ty);
     const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot (|qualifier for condos); the subject's own sale is never a comp
-    let relaxed = false;
+    let relaxed = false, nextType = false;
     let cand = pool.filter(c => c.date >= WIN.from && passes(s, c, STRICT));
     if (cand.length < MIN_COMPS) { relaxed = true; cand = pool.filter(c => c.date >= WIN.fromWide && passes(s, c, RELAX)); }
-    // Same street within SAME_ST_KM first (by score), then everything else by score.
+    // Two- to four-family, last step: still fewer than 3 under the relaxed limits -> add sales of the next unit count
+    // (2 <-> 3, 3 <-> 2 and 4, 4 <-> 3; never single-family or condo). Adjusted with the subject type's rates, no unit-count
+    // adjustment; ranked after every same-type sale and flagged.
+    if (cand.length < MIN_COMPS && NEXT_TYPE[ty]) {
+      const extra = allComps.filter(c => NEXT_TYPE[ty].includes(c.type || '1') && c.id !== s.id && c.date >= WIN.fromWide && c.date <= WIN.to && passes(s, c, RELAX));
+      if (extra.length) { nextType = true; cand = cand.concat(extra); }
+    }
+    // Same type first, then same street within SAME_ST_KM (by score), then everything else by score.
     const cap = root.PTA_SAME_ST_KM !== undefined ? root.PTA_SAME_ST_KM : SAME_ST_KM;
     const st = street(s.addr);
     const sameOf = c => { const d = km(s, c); return ty === 'C' ? c.cx === s.cx : !!st && street(c.addr) === st && d != null && d <= cap; };
-    cand = cand.map(c => ({ c, sc: score(s, c), same: sameOf(c) }))
-      .sort((a, b) => (b.same - a.same) || (a.sc - b.sc));
+    const other = c => (c.type || '1') !== ty;
+    cand = cand.map(c => ({ c, sc: score(s, c), same: sameOf(c), xt: other(c) }))
+      .sort((a, b) => (a.xt - b.xt) || (b.same - a.same) || (a.sc - b.sc));
     const chosen = [], rejected = [], checked = new Map();
     for (const x of cand) {
       const a = adjust(s, x.c, m.b);
-      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same }, a);
+      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same, otherType: x.xt }, a);
       checked.set(x.c, item);
       if (a.grossPct <= GROSS_MAX && Math.abs(a.netPct) <= NET_MAX) chosen.push(item); else rejected.push(item);
       if (chosen.length === MAX_COMPS) break;
@@ -134,6 +144,7 @@
         : 'qualifies, not needed';
       const ad = it || adjust(s, x.c, m.b);                                 // every candidate is adjusted, used or not
       return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, parts: parts(s, x.c), fails: f, used: used.has(x.c), overLimit: !!(it && it.overLimit),
+        otherType: !!x.xt,
         sameStreet: x.same || sameOf(x.c),
         qualifies: !f.length, status, lines: ad.lines, grossPct: ad.grossPct, netPct: ad.netPct, adjusted: ad.adjusted,
         overGross: ad.grossPct > GROSS_MAX, overNet: Math.abs(ad.netPct) > NET_MAX };
@@ -157,13 +168,14 @@
     const rate = own != null ? own * m.g26_est / m.g25 : m.g26_est;
     const ownSale = comps.find(c => c.id === s.id) || null;              // subject's own recent usable sale: cross-check only
     const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
-    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed ? 'high' : 'medium');
+    const nOther = chosen.filter(c => c.otherType).length;
+    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed && !nOther ? 'high' : 'medium');
     chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
     return { rates: m.b, subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
       overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length,
-      candidates, rulesUsed: relaxed ? 'relaxed' : 'strict' };
+      candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
   }
 
-  const api = { analyze, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
+  const api = { analyze, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

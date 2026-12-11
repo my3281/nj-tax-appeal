@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Geor
 h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
 h2{font-size:22px;margin:0 0 12px;font-weight:600}
 .sub{color:var(--mute);margin:0;font-size:15px}
-.look{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.8fr) 150px auto;gap:12px;align-items:end;margin-top:22px}
+.look{display:grid;grid-template-columns:150px 140px minmax(0,1.1fr) minmax(0,1.8fr) 140px auto;gap:12px;align-items:end;margin-top:22px}
 label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 select,input,button{font:inherit;font-size:16px;height:46px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
 button{background:var(--ink);color:var(--bg);border:0;font-weight:600;cursor:pointer;padding:0 22px;width:auto}
@@ -72,6 +72,7 @@ details p,details li{max-width:80ch;font-size:15px}
   <h1>Is this New Jersey house over-assessed?</h1>
   <p class="sub" id="dataline">Tax year 2026 · homes and condos · loading data…</p>
   <form class="look" id="f" autocomplete="off">
+    <div><label for="ptype">Property type</label><select id="ptype"><option value="">All types</option><option value="1">Single-family</option><option value="2">Two-family</option><option value="3">Three-family</option><option value="4">Four-family</option><option value="C">Condo unit</option></select></div>
     <div><label for="cty">County</label><select id="cty"></select></div>
     <div><label for="mun">Municipality</label><select id="mun"></select></div>
     <div class="addr"><label for="addr">Property address</label><input id="addr" list="addrs" placeholder="e.g. 12 MAIN ST" spellcheck="false"><datalist id="addrs"></datalist></div>
@@ -108,7 +109,7 @@ details p,details li{max-width:80ch;font-size:15px}
 <ol>
 <li><b>Houses.</b> Class 2 residential property in Bergen, Essex and Middlesex, excluding South Plainfield: single-family homes (the 21-field v2 dataset), two- to four-family homes (MOD-IV number of dwellings) and condo units (MOD-IV qualifier C…). Assessments and last year's tax come from the 2026 MOD-IV tax list. Coordinates from the NJ Office of GIS parcel layer are used only to measure distance between houses; where a lot is missing from that layer, the centre of its block is used.</li>
 <li><b>Comparable sales.</b> SR-1A deed records for 2024–2026 that the state marked usable, single-lot, matched to a property in the dataset; a condo sale is matched to its unit by address or assessment. Living area comes from SR-1A. Sales more than 3.5 standard deviations from the county model are removed.</li>
-<li><b>Comp rules.</b> Same municipality and same property type (single-family, two-, three- or four-family, condo); sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (if fewer than 3 qualify, relaxed once to ±40%, ±30, ±100%, ±2, any stories). Sales on the subject's street within 0.8 km come first (for a condo, units in the same complex); the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5).</li>
+<li><b>Comp rules.</b> Same municipality and same property type (single-family, two-, three- or four-family, condo), except that a two- to four-family home with fewer than 3 qualifying sales under the relaxed limits also takes sales one unit count away (two- with three-family, three- with two- and four-family, four- with three-family), ranked after all same-type sales and adjusted at the subject type's rates with no unit-count adjustment; such a result is at most medium confidence; sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (if fewer than 3 qualify, relaxed once to ±40%, ±30, ±100%, ±2, any stories). Sales on the subject's street within 0.8 km come first (for a condo, units in the same complex); the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5).</li>
 <li><b>Adjustments.</b> One log-price regression per municipality and property type on its own sales up to 9/30/2025 (living area, lot, age, stories, garage spaces; building class as bands, each with its own price level; sale month as a trend that can change slope at three points in the year, to follow seasonal swings), shrunk toward the county model for that type when sales are few. Condos are not adjusted for lot size or stories. Coefficients with an impossible sign (garage, lot, living area, age) are set to zero; a town whose own time trend would move a sale by more than 25% uses its county's trend. Each comp's price is adjusted to the subject and to 10/1/2025.</li>
 <li><b>Indicated value.</b> Weighted average of the 3–5 adjusted prices; lower gross adjustment, higher weight.</li>
 <li><b>Confidence.</b> High: at least three comps within the adjustment limits, strict rules, adjusted prices within 15% of each other. Medium: at least three comps within the limits, but relaxed rules or a wider spread. Low: fewer than three comps, or a comp over the limits. A low-confidence result gives no over/under verdict and is sent for manual review.</li>
@@ -133,6 +134,7 @@ details p,details li{max-width:80ch;font-size:15px}
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
   const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
+  const NEXT_TYPE = { '2': ['3'], '3': ['2', '4'], '4': ['3'] };      // unit counts one apart, used only as a last step
 
   const months = d => (Date.parse(d + 'T00:00:00Z') - Date.parse(VAL + 'T00:00:00Z')) / 864e5 / 30.44;
   const km = (a, b) => {
@@ -220,21 +222,30 @@ details p,details li{max-width:80ch;font-size:15px}
     // and each type has its own adjustment rates (m.bt). Condos: units in the same complex (block|lot) rank first.
     const ty = s.type || '1';
     if (ty !== '1' && m.bt && m.bt[ty]) m = Object.assign({}, m, { b: m.bt[ty] });
+    const allComps = comps;
     comps = comps.filter(c => (c.type || '1') === ty);
     const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot (|qualifier for condos); the subject's own sale is never a comp
-    let relaxed = false;
+    let relaxed = false, nextType = false;
     let cand = pool.filter(c => c.date >= WIN.from && passes(s, c, STRICT));
     if (cand.length < MIN_COMPS) { relaxed = true; cand = pool.filter(c => c.date >= WIN.fromWide && passes(s, c, RELAX)); }
-    // Same street within SAME_ST_KM first (by score), then everything else by score.
+    // Two- to four-family, last step: still fewer than 3 under the relaxed limits -> add sales of the next unit count
+    // (2 <-> 3, 3 <-> 2 and 4, 4 <-> 3; never single-family or condo). Adjusted with the subject type's rates, no unit-count
+    // adjustment; ranked after every same-type sale and flagged.
+    if (cand.length < MIN_COMPS && NEXT_TYPE[ty]) {
+      const extra = allComps.filter(c => NEXT_TYPE[ty].includes(c.type || '1') && c.id !== s.id && c.date >= WIN.fromWide && c.date <= WIN.to && passes(s, c, RELAX));
+      if (extra.length) { nextType = true; cand = cand.concat(extra); }
+    }
+    // Same type first, then same street within SAME_ST_KM (by score), then everything else by score.
     const cap = root.PTA_SAME_ST_KM !== undefined ? root.PTA_SAME_ST_KM : SAME_ST_KM;
     const st = street(s.addr);
     const sameOf = c => { const d = km(s, c); return ty === 'C' ? c.cx === s.cx : !!st && street(c.addr) === st && d != null && d <= cap; };
-    cand = cand.map(c => ({ c, sc: score(s, c), same: sameOf(c) }))
-      .sort((a, b) => (b.same - a.same) || (a.sc - b.sc));
+    const other = c => (c.type || '1') !== ty;
+    cand = cand.map(c => ({ c, sc: score(s, c), same: sameOf(c), xt: other(c) }))
+      .sort((a, b) => (a.xt - b.xt) || (b.same - a.same) || (a.sc - b.sc));
     const chosen = [], rejected = [], checked = new Map();
     for (const x of cand) {
       const a = adjust(s, x.c, m.b);
-      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same }, a);
+      const item = Object.assign({ row: x.c, km: km(s, x.c), score: x.sc, sameStreet: x.same, otherType: x.xt }, a);
       checked.set(x.c, item);
       if (a.grossPct <= GROSS_MAX && Math.abs(a.netPct) <= NET_MAX) chosen.push(item); else rejected.push(item);
       if (chosen.length === MAX_COMPS) break;
@@ -256,6 +267,7 @@ details p,details li{max-width:80ch;font-size:15px}
         : 'qualifies, not needed';
       const ad = it || adjust(s, x.c, m.b);                                 // every candidate is adjusted, used or not
       return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, parts: parts(s, x.c), fails: f, used: used.has(x.c), overLimit: !!(it && it.overLimit),
+        otherType: !!x.xt,
         sameStreet: x.same || sameOf(x.c),
         qualifies: !f.length, status, lines: ad.lines, grossPct: ad.grossPct, netPct: ad.netPct, adjusted: ad.adjusted,
         overGross: ad.grossPct > GROSS_MAX, overNet: Math.abs(ad.netPct) > NET_MAX };
@@ -279,14 +291,15 @@ details p,details li{max-width:80ch;font-size:15px}
     const rate = own != null ? own * m.g26_est / m.g25 : m.g26_est;
     const ownSale = comps.find(c => c.id === s.id) || null;              // subject's own recent usable sale: cross-check only
     const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
-    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed ? 'high' : 'medium');
+    const nOther = chosen.filter(c => c.otherType).length;
+    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed && !nOther ? 'high' : 'medium');
     chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
     return { rates: m.b, subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
       overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length,
-      candidates, rulesUsed: relaxed ? 'relaxed' : 'strict' };
+      candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
   }
 
-  const api = { analyze, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM };
+  const api = { analyze, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -307,6 +320,7 @@ const obj = (cols, r) => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); o.
 const GAR = { '有（类型未注明）': 'Garage, type not stated', '附属': 'Attached', '独立': 'Detached', '内置': 'Built-in', '无': 'None' };
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 let META, D = null, CUR = null, last = null, sel = null;
+const SQHINT = document.getElementById('sqhint').textContent;
 
 fetch('data/meta.json').then(r => r.json()).then(m => {
   META = m;
@@ -315,6 +329,7 @@ fetch('data/meta.json').then(r => r.json()).then(m => {
   const n = Object.values(m.munis).reduce((a, x) => a + tot(x, 'n'), 0), ns = Object.values(m.munis).reduce((a, x) => a + tot(x, 'nsales'), 0);
   $('dataline').textContent = `Tax year 2026 · ${cs.join(', ')} counties · ${n.toLocaleString('en-US')} homes and condo units · ${ns.toLocaleString('en-US')} comparable sales · valuation date Oct 1, 2025`;
   $('cty').innerHTML = cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const st0 = store.get('pta2-type'); if (st0 != null && [...$('ptype').options].some(o => o.value === st0)) $('ptype').value = st0;
   const sc = store.get('pta2-cty'); if (sc && cs.includes(sc)) $('cty').value = sc;
   fillMun(store.get('pta2-mun'));
 }).catch(() => { $('msg').textContent = 'Could not load the dataset.'; });
@@ -331,19 +346,26 @@ function loadMun() {
   fetch(`data/m${k}.json`).then(r => r.json()).then(d => {
     if (CUR !== k) return;
     D = { h: d.h.map(r => obj(H, r)), c: d.c.map(r => obj(C, r)) };
-    const seen = new Set();
-    $('addrs').innerHTML = D.h.map(h => h.addr).filter(a => a && !seen.has(a) && seen.add(a)).map(a => `<option value="${esc(a)}">`).join('');
-    const m = META.munis[k];
-    const tt = (k) => m[k] + Object.values(m.types || {}).reduce((a, t) => a + t[k], 0);
-    $('msg').textContent = `${tt('n').toLocaleString('en-US')} homes and units · ${tt('nsales')} comparable sales` + (m.reval26 ? ' · revalued for 2026' : '');
+    fillAddr();
     $('go').disabled = false;
     const sa = store.get('pta2-addr-' + k); if (sa && !$('addr').value) { $('addr').value = sa; pick(); }
   }).catch(() => { $('msg').textContent = 'Could not load this municipality.'; });
 }
+const PT = () => $('ptype').value;
+function fillAddr() {
+  if (!D) return;
+  const t = PT(), seen = new Set();
+  $('addrs').innerHTML = D.h.filter(h => !t || h.type === t).map(h => h.addr).filter(a => a && !seen.has(a) && seen.add(a)).map(a => `<option value="${esc(a)}">`).join('');
+  const m = META.munis[CUR], ty = m.types || {};
+  const cnt = k => t ? (t === '1' ? m[k] : (ty[t] ? ty[t][k] : 0)) : m[k] + Object.values(ty).reduce((a, x) => a + x[k], 0);
+  const what = t ? TYPE[t].toLowerCase() + (t === 'C' ? 's' : ' homes') : 'homes and units';
+  $('msg').textContent = `${cnt('n').toLocaleString('en-US')} ${what} · ${cnt('nsales')} comparable sales` + (m.reval26 ? ' · revalued for 2026' : '')
+    + (t && !cnt('n') ? ' · none of this type here' : '');
+}
 function find(q) {
   q = q.trim().toUpperCase().replace(/\s+/g, ' ');
   if (!q || !D) return null;
-  const hits = D.h.filter(h => h.addr === q);
+  const hits = D.h.filter(h => h.addr === q && (!PT() || h.type === PT()));
   return hits.length ? hits : null;
 }
 function pick() {
@@ -352,13 +374,15 @@ function pick() {
   else if (sel) { $('sqhint').textContent = 'No recorded living area for this house. Owner enters it.'; if (!$('sqft').value) $('sqft').focus(); }
 }
 $('cty').addEventListener('change', () => fillMun());
+$('ptype').addEventListener('change', () => { store.set('pta2-type', PT()); $('addr').value = ''; $('sqft').value = ''; sel = null; last = null;
+  $('out').classList.add('hide'); $('sqhint').textContent = SQHINT; fillAddr(); });
 $('mun').addEventListener('change', () => { $('addr').value = ''; $('sqft').value = ''; loadMun(); });
 $('addr').addEventListener('change', () => { $('sqft').value = ''; pick(); });
 $('f').addEventListener('submit', e => {
   e.preventDefault(); if (!D) return;
   const hits = find($('addr').value);
-  if (!hits) { const q = $('addr').value.trim().toUpperCase(); const near = q ? D.h.filter(h => h.addr.includes(q)).slice(0, 4).map(h => h.addr) : [];
-    $('msg').textContent = near.length ? 'Did you mean: ' + near.join(' · ') : 'No home with that address in this municipality.'; return; }
+  if (!hits) { const q = $('addr').value.trim().toUpperCase(); const near = q ? D.h.filter(h => h.addr.includes(q) && (!PT() || h.type === PT())).slice(0, 4).map(h => h.addr) : [];
+    $('msg').textContent = near.length ? 'Did you mean: ' + near.join(' · ') : (PT() && D.h.some(h => h.addr === q) ? `That address is not a ${TYPE[PT()].toLowerCase()} here; choose another property type or All types.` : 'No home with that address in this municipality.'); return; }
   const sq = +$('sqft').value;
   if (!(sq >= 300 && sq <= 20000)) { $('msg').textContent = 'Enter the living area in square feet (300–20,000).'; $('sqft').focus(); return; }
   const s = Object.assign({}, hits[0], { sqft: sq });
@@ -380,7 +404,7 @@ function render(a, m, dup, edited) {
     under: `The assessment is ${pct(a.ratio)} of the ${usd(a.value)} indicated value, below the ${pct(a.lo)} lower limit. An appeal could raise it.`
   }[a.status];
   const flags = [];
-  if (a.relaxed) flags.push('comp rules relaxed'); if (a.overLimit) flags.push(`${a.overLimit} comp over the adjustment limits`);
+  if (a.relaxed) flags.push('comp rules relaxed'); if (a.nOther) flags.push(`${a.nOther} comp${a.nOther > 1 ? 's' : ''} with a different unit count`); if (a.overLimit) flags.push(`${a.overLimit} comp over the adjustment limits`);
   if (a.comps.length < 3) flags.push(`only ${a.comps.length} comp${a.comps.length > 1 ? 's' : ''}`);
   if (dup > 1) flags.push(`address shared by ${dup} lots, first shown`); if (edited) flags.push('living area edited by owner');
   if (m.reval26) flags.push('town revalued for 2026');
@@ -390,6 +414,7 @@ function render(a, m, dup, edited) {
   if (a.overLimit) why.push(`${a.overLimit} of ${a.comps.length} comps ${a.overLimit > 1 ? 'exceed' : 'exceeds'} the adjustment limits (gross over 25% or net over 15%), so ${a.overLimit > 1 ? 'they are' : 'it is'} not a close match.`);
   if (a.spread > 0.15) why.push(`The adjusted prices of the comps differ by ${pct(a.spread, 0)} (15% or less expected).`);
   if (a.relaxed) why.push('The relaxed comp rules were needed.');
+  if (a.nOther) why.push(`${a.nOther} of ${a.comps.length} comps ${a.nOther > 1 ? 'have' : 'has'} a different number of units (too few ${TYPE[s.type].toLowerCase()} sales).`);
   const lowLine = `On the current evidence the assessment is ${pct(a.ratio)} of a ${usd(a.value)} indicated value (range ${pct(a.lo)}–${pct(a.hi)}), but the comparable sales are too weak to conclude (insufficient evidence).`;
   $('verdict').innerHTML = `<div class="tag">${title(s.addr)}, ${esc(m.name)} · ${TYPE[s.type] || ''} · Block ${esc(s.block)} Lot ${esc(s.lotno)}${s.qual ? ' ' + esc(s.qual) : ''}</div>
     <div class="big ${low ? 'ok' : (a.status === 'over' ? 'over' : 'ok')}">${low ? 'Needs manual review' : head}</div>
@@ -414,7 +439,7 @@ function grid(a, m) {
     const n = a.comps.findIndex(x => x.row === c.row);
     const name = c.used ? `Comp ${n + 1}${c.overLimit ? ' <span class="flag">*</span>' : ''}` : `Candidate #${c.rank}`;
     const st = c.used ? (c.overLimit ? '<span class="bad">used, over limit</span>' : '<b>used</b>') : `<span class="bad">${esc(c.status)}</span>`;
-    return `<th${c.used ? '' : ' class="cand"'}>${name}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? (s.type === 'C' ? ' · same complex' : ' · same street') : ''}</span><br><span class="note">${st}</span></th>`;
+    return `<th${c.used ? '' : ' class="cand"'}>${name}<br><span class="note">${title(c.row.addr)}${c.sameStreet ? (s.type === 'C' ? ' · same complex' : ' · same street') : ''}${c.otherType ? ` · <span class="bad">${esc(TYPE[c.row.type].toLowerCase())}</span>` : ''}</span><br><span class="note">${st}</span></th>`;
   };
   let h = `<thead><tr><th class="lab"></th><th class="subj">Subject<br><span class="note">${title(s.addr)}</span></th>${X.map(head).join('')}</tr></thead><tbody>`;
   h += row('Distance', c => (c.km == null ? '—' : c.km.toFixed(2) + ' km') + pt(c.parts.dist), '—');
@@ -443,6 +468,7 @@ function grid(a, m) {
     + 'Used comps come first, then the other candidates: qualifying sales (same street within 0.8 km first, or same complex for a condo, then by score), then the rest by score. Every candidate is adjusted; red marks the rule or limit it fails. '
     + 'Points in brackets are its similarity score (lower is closer): 1 per 200 m, per ~5% living-area difference, per 10 years of age, per class level and per 12 months from 10/1/2025; 0.7 per doubling of lot; 0.5 for a missing field (1 for missing location). '
     + 'Comps are used in rank order until five are within the 25% gross / 15% net limits. '
+    + (a.nextType ? `Fewer than three ${TYPE[s.type].toLowerCase()} sales qualified, so sales of homes with one more or one fewer unit were added after them (marked in red under the address); they are adjusted with ${TYPE[s.type].toLowerCase()} rates and not for the unit count. ` : '')
     + `Subject column shows the indicated value. ${m.name} rates: living area ${b.ln_sqft.toFixed(2)}% per 1%, lot ${b.ln_lot.toFixed(2)}% per 1%, age ${r(b.age)} per year, garage ${r(b.gar)} per space, class by band, time trend ${pct(Math.exp((PTA.timeF(b, 0) - PTA.timeF(b, -3)) * 4) - 1)} a year over the last quarter before 10/1/2025; ${a.subject.type === '1' ? `from ${m.nsales} sales${m.weight < 0.5 ? ', mostly borrowed from the county model' : ''}` : (m.types[a.subject.type].own ? `${TYPE[a.subject.type].toLowerCase()} rates from ${m.types[a.subject.type].nsales} sales here, shrunk toward the county` : `${TYPE[a.subject.type].toLowerCase()} rates from the county model (too few sales here)`)}.`
     + (a.comps.some(c => c.overLimit) ? ' * Exceeds the 25% gross / 15% net limit; used because fewer than three comps passed.' : '');
 }
