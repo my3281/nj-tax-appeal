@@ -1,0 +1,12 @@
+# Property tax appeal action list
+
+## Short term
+
+No immediate changes requested yet.
+
+## Long term (before rollout)
+
+- [ ] **Review the 10% overassessment threshold for tax year 2027.** Verify which municipalities implemented a qualifying town-wide revaluation or reassessment for 2027. Record the source and effective tax year for each town. Use that list to decide which threshold applies.
+  - **0% above market value** for qualifying municipalities.
+  - **15% above the Director’s Ratio** as the standard upper limit elsewhere, subject to applicable Chapter 123 exceptions.
+  - Decide separately whether to keep the existing 10% margin as a confidence warning. Test both scenarios before rollout.
