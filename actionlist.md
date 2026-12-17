@@ -3,6 +3,7 @@
 ## Short term
 
 - [ ] **Confirm the arm’s-length sales filter excludes all 33 non-usable (NU) categories under N.J.A.C. 18:12-1.1.** Match the final comparable sales to raw SR1A records. Verify that every sale is marked `U` and flag any conflicting NU codes for review.
+- [ ] **Expand coverage to all New Jersey municipalities across all 21 counties.** Keep comparable sales within the subject property’s municipality, including when search criteria are relaxed.
 
 ## Long term (before rollout)
 
