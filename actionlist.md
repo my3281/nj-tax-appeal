@@ -2,7 +2,7 @@
 
 ## Short term
 
-No immediate changes requested yet.
+- [ ] **Confirm the arm’s-length sales filter excludes all 33 non-usable (NU) categories under N.J.A.C. 18:12-1.1.** Match the final comparable sales to raw SR1A records. Verify that every sale is marked `U` and flag any conflicting NU codes for review.
 
 ## Long term (before rollout)
 
