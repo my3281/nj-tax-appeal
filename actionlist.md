@@ -7,6 +7,9 @@
 - [ ] **Show straight-line distance in miles and compass direction** from the subject property to each comparable sale (e.g., “0.4 mi NW”).
 - [ ] **Investigate missing coordinates and increase the scoring penalty for unknown distances.** The current penalty treats an unlocated sale like one only 200 meters away.
 - [ ] **Explain each closer qualifying sale skipped in favor of a farther one.** Cite the deciding difference, such as a closer match in living area. The project’s research checklist calls for this so appeal reviewers can see why the farther sale is more comparable. No specific NJ authority is cited.
+- [ ] **Test a hard ±20% gross living area (GLA) limit.** Only allow comps with 80% to 120% of the subject’s GLA, even when fewer than three qualify. Apply an extra ranking penalty for differences greater than 15% in either direction. Measure the impact on comp availability and valuation accuracy.
+- [ ] **Clarify the homeowner’s living area input.** Ask for finished above-grade square footage only. Exclude all basements, even finished ones, when entering or confirming the recorded area.
+- [ ] **Verify whether SR1A living area consistently excludes finished basements.** Document any exceptions or uncertainties.
 
 ## Long term (before rollout)
 
