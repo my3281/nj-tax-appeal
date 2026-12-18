@@ -16,7 +16,11 @@
 - [ ] **Find a data source for property condition on a 1–5 scale** (Poor, Fair, Good, Very Good, Excellent).
 - [ ] **Confirm whether the model needs building class (12–25)** for comparable selection or price adjustments alongside physical condition.
 - [ ] **Use the original English names for all data sources and fields.** Replace Chinese names and labels throughout the data pipeline and app with the original English terms from each provider.
-- [ ] **Keep the year-built limit at ±15 years.** Remove the ±30-year fallback, even when fewer than three comparable sales qualify.
+- [ ] **Set the maximum year-built difference by the subject property’s age.** Keep each limit fixed even when fewer than three comparable sales qualify.
+  - Under 20 years old → ±10 years
+  - 20–49 years old → ±15 years
+  - 50–79 years old → ±20 years
+  - 80 years or older → ±30 years
 
 ## Long term (before rollout)
 
