@@ -23,6 +23,7 @@
   - 80 years or older → ±30 years
 - [ ] **Set a hard ±25% lot-size limit.** When both lot sizes are known, accept only comps with 75% to 125% of the subject’s lot size. Keep this limit even when fewer than three sales qualify.
 - [ ] **Find alternative data sources for missing tax block and lot identifiers.** Prioritize 2–4-unit homes and condos, where the gaps are concentrated.
+- [ ] **Find individual apartment sales for Class 4C properties.** Identify a source for unit-level transactions and exclude whole-building sales from unit-level comparisons.
 
 ## Long term (before rollout)
 
