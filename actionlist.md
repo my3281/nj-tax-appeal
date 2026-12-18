@@ -32,6 +32,7 @@
   - **15% above the Director’s Ratio** as the standard upper limit elsewhere, subject to applicable Chapter 123 exceptions.
   - Decide separately whether to keep the existing 10% margin as a confidence warning. Test both scenarios before rollout.
 - [ ] **Account for neighborhood boundaries, school attendance zones, flood zones and exposure to major roads** when selecting comparable sales.
+- [ ] **Find a source for basement data** covering basement type, square footage, percentage finished and walkout status for subject properties and comparable sales.
 - [ ] **Adjust for finished basement space separately from above-grade GLA.** Homes with the same GLA can differ in value because of a finished basement. Estimate its value per square foot separately.
 - [ ] **Require an exact architectural style match** between the subject property and comparable sales once style data is sufficiently available.
 - [ ] **Flag site features for the subject property and comparable sales.** Identify corner lots, cul-de-sacs, steep terrain, waterfront locations and views.
