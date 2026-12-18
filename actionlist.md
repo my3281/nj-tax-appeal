@@ -37,3 +37,4 @@
 - [ ] **Require an exact architectural style match** between the subject property and comparable sales once style data is sufficiently available.
 - [ ] **Flag site features for the subject property and comparable sales.** Identify corner lots, cul-de-sacs, steep terrain, waterfront locations and views.
 - [ ] **Find a data source to fill missing lot sizes** for single-family and multifamily homes.
+- [ ] **Find data sources for garages, HVAC and amenities** for subject properties and comparable sales. Cover garage type and stall count, heating and central A/C, porches, decks, in-ground pools and fireplaces.
