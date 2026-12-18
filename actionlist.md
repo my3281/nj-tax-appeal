@@ -11,6 +11,8 @@
 - [ ] **Clarify the homeowner’s living area input.** Ask for finished above-grade square footage only. Exclude all basements, even finished ones, when entering or confirming the recorded area.
 - [ ] **Verify whether SR1A living area consistently excludes finished basements.** Document any exceptions or uncertainties.
 - [ ] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
+- [ ] **Display architectural style** for the subject property and each comparable sale when available.
+- [ ] **Investigate sources of architectural style data**, starting with RentCast, to fill gaps in the property records.
 
 ## Long term (before rollout)
 
@@ -20,3 +22,4 @@
   - Decide separately whether to keep the existing 10% margin as a confidence warning. Test both scenarios before rollout.
 - [ ] **Account for neighborhood boundaries, school attendance zones, flood zones and exposure to major roads** when selecting comparable sales.
 - [ ] **Adjust for finished basement space separately from above-grade GLA.** Homes with the same GLA can differ in value because of a finished basement. Estimate its value per square foot separately.
+- [ ] **Require an exact architectural style match** between the subject property and comparable sales once style data is sufficiently available.
