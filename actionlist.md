@@ -10,6 +10,7 @@
 - [ ] **Test a hard ±20% gross living area (GLA) limit.** Only allow comps with 80% to 120% of the subject’s GLA, even when fewer than three qualify. Apply an extra ranking penalty for differences greater than 15% in either direction. Measure the impact on comp availability and valuation accuracy.
 - [ ] **Clarify the homeowner’s living area input.** Ask for finished above-grade square footage only. Exclude all basements, even finished ones, when entering or confirming the recorded area.
 - [ ] **Verify whether SR1A living area consistently excludes finished basements.** Document any exceptions or uncertainties.
+- [ ] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
 
 ## Long term (before rollout)
 
