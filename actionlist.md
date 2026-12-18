@@ -13,6 +13,9 @@
 - [ ] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
 - [ ] **Display architectural style** for the subject property and each comparable sale when available.
 - [ ] **Investigate sources of architectural style data**, starting with RentCast, to fill gaps in the property records.
+- [ ] **Find a data source for property condition on a 1–5 scale** (Poor, Fair, Good, Very Good, Excellent).
+- [ ] **Confirm whether the model needs building class (12–25)** for comparable selection or price adjustments alongside physical condition.
+- [ ] **Use the original English names for all data sources and fields.** Replace Chinese names and labels throughout the data pipeline and app with the original English terms from each provider.
 
 ## Long term (before rollout)
 
