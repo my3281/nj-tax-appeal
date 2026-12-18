@@ -4,6 +4,9 @@
 
 - [ ] **Confirm the arm’s-length sales filter excludes all 33 non-usable (NU) categories under N.J.A.C. 18:12-1.1.** Match the final comparable sales to raw SR1A records. Verify that every sale is marked `U` and flag any conflicting NU codes for review.
 - [ ] **Expand coverage to all New Jersey municipalities across all 21 counties.** Keep comparable sales within the subject property’s municipality, including when search criteria are relaxed.
+- [ ] **Show straight-line distance in miles and compass direction** from the subject property to each comparable sale (e.g., “0.4 mi NW”).
+- [ ] **Investigate missing coordinates and increase the scoring penalty for unknown distances.** The current penalty treats an unlocated sale like one only 200 meters away.
+- [ ] **Explain each closer qualifying sale skipped in favor of a farther one.** Cite the deciding difference, such as a closer match in living area. The project’s research checklist calls for this so appeal reviewers can see why the farther sale is more comparable. No specific NJ authority is cited.
 
 ## Long term (before rollout)
 
@@ -11,3 +14,4 @@
   - **0% above market value** for qualifying municipalities.
   - **15% above the Director’s Ratio** as the standard upper limit elsewhere, subject to applicable Chapter 123 exceptions.
   - Decide separately whether to keep the existing 10% margin as a confidence warning. Test both scenarios before rollout.
+- [ ] **Account for neighborhood boundaries, school attendance zones, flood zones and exposure to major roads** when selecting comparable sales.
