@@ -22,7 +22,6 @@
   - 50–79 years old → ±20 years
   - 80 years or older → ±30 years
 - [ ] **Set a hard ±25% lot-size limit.** When both lot sizes are known, accept only comps with 75% to 125% of the subject’s lot size. Keep this limit even when fewer than three sales qualify.
-- [ ] **Find a data source to fill missing lot sizes** for single-family and multifamily homes.
 - [ ] **Find alternative data sources for missing tax block and lot identifiers.** Prioritize 2–4-unit homes and condos, where the gaps are concentrated.
 
 ## Long term (before rollout)
@@ -35,3 +34,4 @@
 - [ ] **Adjust for finished basement space separately from above-grade GLA.** Homes with the same GLA can differ in value because of a finished basement. Estimate its value per square foot separately.
 - [ ] **Require an exact architectural style match** between the subject property and comparable sales once style data is sufficiently available.
 - [ ] **Flag site features for the subject property and comparable sales.** Identify corner lots, cul-de-sacs, steep terrain, waterfront locations and views.
+- [ ] **Find a data source to fill missing lot sizes** for single-family and multifamily homes.
