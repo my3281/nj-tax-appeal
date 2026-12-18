@@ -23,6 +23,7 @@
   - 80 years or older → ±30 years
 - [ ] **Set a hard ±25% lot-size limit.** When both lot sizes are known, accept only comps with 75% to 125% of the subject’s lot size. Keep this limit even when fewer than three sales qualify.
 - [ ] **Find a data source to fill missing lot sizes** for single-family and multifamily homes.
+- [ ] **Find alternative data sources for missing tax block and lot identifiers.** Prioritize 2–4-unit homes and condos, where the gaps are concentrated.
 
 ## Long term (before rollout)
 
