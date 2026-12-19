@@ -25,6 +25,10 @@
 - [ ] **Find alternative data sources for missing tax block and lot identifiers.** Prioritize 2–4-unit homes and condos, where the gaps are concentrated.
 - [ ] **Find individual apartment sales for Class 4C properties.** Identify a source for unit-level transactions and exclude whole-building sales from unit-level comparisons.
 - [ ] **Label each selected comp relative to the subject in the results table.** Show living area (larger, smaller or equal) separately from overall comparability (superior, inferior or similar). Mark the overall comparison as undetermined if evidence is insufficient.
+- [ ] **Add a location adjustment using grouped sales medians.**
+  - Use 18–24 months of usable SR1A sales before the valuation date in the same municipality, matched on architectural style and a narrow GLA range. Use this longer window only to estimate the location adjustment.
+  - Group sales by the subject’s location or exposure (A) and the comp’s (B), such as an arterial road versus a quiet street. Check that the groups have similar median GLA, age and condition before using the ratio.
+  - For each group, calculate the median of individual sale prices per square foot after adjusting prices to October 1. Apply `(median A / median B) − 1` to the comp’s time-adjusted sale price before other property adjustments. For example, $305/sq ft versus $325/sq ft gives −6.15%, or −$40,000 on a $650,000 comp using the unrounded ratio.
 
 ## Long term (before rollout)
 
@@ -39,3 +43,4 @@
 - [ ] **Flag site features for the subject property and comparable sales.** Identify corner lots, cul-de-sacs, steep terrain, waterfront locations and views.
 - [ ] **Find a data source to fill missing lot sizes** for single-family and multifamily homes.
 - [ ] **Find data sources for garages, HVAC and amenities** for subject properties and comparable sales. Cover garage type and stall count, heating and central A/C, porches, decks, in-ground pools and fireplaces.
+- [ ] **Investigate MLS data access through REdistribute or other providers.** Compare New Jersey coverage and pricing. Confirm commercial rights to include MLS data in paid tax appeal reports submitted to county tax boards.
