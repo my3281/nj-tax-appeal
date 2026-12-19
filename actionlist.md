@@ -29,6 +29,9 @@
   - Use 18–24 months of usable SR1A sales before the valuation date in the same municipality, matched on architectural style and a narrow GLA range. Use this longer window only to estimate the location adjustment.
   - Group sales by the subject’s location or exposure (A) and the comp’s (B), such as an arterial road versus a quiet street. Check that the groups have similar median GLA, age and condition before using the ratio.
   - For each group, calculate the median of individual sale prices per square foot after adjusting prices to October 1. Apply `(median A / median B) − 1` to the comp’s time-adjusted sale price before other property adjustments. For example, $305/sq ft versus $325/sq ft gives −6.15%, or −$40,000 on a $650,000 comp using the unrounded ratio.
+- [ ] **Find a data source for municipal market trends.** Use a municipality-level repeat-sales index or rolling median sale price per square foot to calculate time adjustments.
+- [ ] **Set a 100 sq ft minimum difference for GLA adjustments.** Apply $0 when the absolute difference is under 100 sq ft. Apply the usual adjustment at 100 sq ft or more.
+- [ ] **Apply $0 lot-size adjustment within ±10%** of the subject’s lot size, including both endpoints.
 
 ## Long term (before rollout)
 
