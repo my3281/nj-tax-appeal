@@ -9,6 +9,7 @@
   const RELAX = { sqft: 0.40, yb: 30, lot: 1.00, cls: 2, stories: false };
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
+  const NO_LOC = 10;                                                  // score for a sale with no location: like one 2 km (1.24 mi) away
   const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
   const NEXT_TYPE = { '2': ['3'], '3': ['2', '4'], '4': ['3'] };      // unit counts one apart, used only as a last step
@@ -19,6 +20,15 @@
     const t = Math.PI / 180, dl = (b.lat - a.lat) * t, dn = (b.lon - a.lon) * t;
     const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dn / 2) ** 2;
     return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const mi = k => k == null ? null : k / 1.609344;
+  // Compass direction from a to b, 8 points (N, NE, ... NW); null without both locations.
+  const bearing = (a, b) => {
+    if (a.lat == null || b.lat == null) return null;
+    const t = Math.PI / 180, dn = (b.lon - a.lon) * t;
+    const y = Math.sin(dn) * Math.cos(b.lat * t);
+    const x = Math.cos(a.lat * t) * Math.sin(b.lat * t) - Math.sin(a.lat * t) * Math.cos(b.lat * t) * Math.cos(dn);
+    return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((Math.atan2(y, x) / t + 360) % 360) / 45) % 8];
   };
   const okCls = c => c != null && c >= 12 && c <= 25 ? c : null;      // class 10 / out of R-12..R-23 range = unknown
   const lnLot = a => a > 0 ? Math.log(Math.min(Math.max(a, 0.02), 10)) : null;
@@ -52,7 +62,7 @@
   function parts(s, c) {
     const d = km(s, c), W = root.PTA_W || {d: 5, s: 20};
     return {
-      dist: d == null ? 1 : d * W.d,
+      dist: d == null ? NO_LOC : d * W.d,
       sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s,
       yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
       lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5,
@@ -62,7 +72,7 @@
   function score(s, c) {
     const d = km(s, c);
     const W = root.PTA_W || {d: 5, s: 20};
-    return (d == null ? 1 : d * W.d)
+    return (d == null ? NO_LOC : d * W.d)
       + Math.abs(Math.log(c.sqft / s.sqft)) * W.s                     // living area: 10% ≈ 2 points; distance: 1 km = 5 points
       + (both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5)
       + (both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5)
@@ -143,12 +153,14 @@
         : it ? (it.grossPct > GROSS_MAX ? 'skipped: gross adjustment over 25%' : 'skipped: net adjustment over 15%')
         : 'qualifies, not needed';
       const ad = it || adjust(s, x.c, m.b);                                 // every candidate is adjusted, used or not
-      return { rank: i + 1, row: x.c, km: km(s, x.c), score: x.sc, parts: parts(s, x.c), fails: f, used: used.has(x.c), overLimit: !!(it && it.overLimit),
+      return { rank: i + 1, row: x.c, km: km(s, x.c), mi: mi(km(s, x.c)), dir: bearing(s, x.c), subject: s, score: x.sc, parts: parts(s, x.c), fails: f, used: used.has(x.c), overLimit: !!(it && it.overLimit),
         otherType: !!x.xt,
         sameStreet: x.same || sameOf(x.c),
         qualifies: !f.length, status, lines: ad.lines, grossPct: ad.grossPct, netPct: ad.netPct, adjusted: ad.adjusted,
         overGross: ad.grossPct > GROSS_MAX, overNet: Math.abs(ad.netPct) > NET_MAX };
     });
+    // Closer qualifying sales passed over for a farther used comp, each with the deciding reason.
+    explainSkips(candidates, chosen.map(c => candidates.find(x => x.row === c.row)));
     const w = chosen.map(c => 1 / (0.05 + c.grossPct)), W = w.reduce((a, b) => a + b, 0);
     const value = chosen.reduce((a, c, i) => a + c.adjusted * w[i], 0) / W;
     const adj = chosen.map(c => c.adjusted), spread = (Math.max(...adj) - Math.min(...adj)) / value;
@@ -176,6 +188,37 @@
       candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
   }
 
-  const api = { analyze, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE };
+  const FEAT = { sqft: 'living area', yb: 'year built', lot: 'lot size', cls: 'building class', time: 'sale date' };
+  const fmt = (k, r) => k === 'sqft' ? Math.round(r.sqft).toLocaleString('en-US') + ' sf' : k === 'lot' ? (r.lot == null ? 'unknown' : (+r.lot).toFixed(2) + ' ac')
+    : k === 'time' ? r.date : (r[k] ?? 'unknown');
+  function explainSkips(L, U) {
+    U.forEach((u, i) => { u.compNo = i + 1; });
+    const located = U.filter(u => u.km != null);
+    for (const c of L) {
+      if (c.used || !c.qualifies || c.km == null) continue;
+      const farther = located.filter(u => u.km > c.km);
+      if (!farther.length) continue;
+      const u = farther.reduce((a, b) => (b.km > a.km ? b : a));         // the farthest used comp it lost to
+      const vs = `Comp ${u.compNo} (${mi(u.km).toFixed(2)} mi)`;
+      let key, text;
+      if (c.overGross || c.overNet) {
+        key = 'limit';
+        text = `Its adjustments are too large: ${c.overGross ? `gross ${Math.round(c.grossPct * 100)}% (limit 25%)` : ''}${c.overGross && c.overNet ? ', ' : ''}${c.overNet ? `net ${Math.round(c.netPct * 100)}% (limit 15%)` : ''}.`;
+      } else if (c.otherType && !u.otherType) {
+        key = 'type'; text = `It has a different number of units; ${vs} is the subject's property type, and those sales rank first.`;
+      } else if (u.sameStreet && !c.sameStreet) {
+        key = 'street'; text = `${vs} is on the subject's ${c.row.type === 'C' ? 'complex' : 'street'} and ranks first.`;
+      } else {
+        const d = Object.keys(FEAT).map(k => [k, c.parts[k] - u.parts[k]]).sort((a, b) => b[1] - a[1])[0];
+        key = d[0];
+        const sv = d[0] === 'time' ? null : fmt(d[0], c.subject || {});
+        text = `${vs} is a closer match on ${FEAT[d[0]]}: ${fmt(d[0], u.row)} against ${fmt(d[0], c.row)}`
+          + (d[0] === 'time' ? ' (more recent sale)' : `, subject ${sv}`) + `. Score ${u.score.toFixed(1)} against ${c.score.toFixed(1)}; lower ranks first.`;
+      }
+      c.skip = { key, vs: u.compNo, text };
+    }
+  }
+
+  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

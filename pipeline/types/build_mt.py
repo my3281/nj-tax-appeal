@@ -47,7 +47,7 @@ L['acres']=L.p_acres; L['clsv']=pd.to_numeric(L.p_bcls,errors='coerce'); L['sty'
 L.loc[L.p_type=='condo',['acres','sty']]=np.nan            # complex acreage / building stories not unit features
 L['date']=pd.to_datetime(L.deed_date); L['cx']=L.block+'|'+L.lot
 # coordinates: parcel file (condos and any listed lot), else block centroid
-G=pd.concat([pd.read_csv(UP+f'nj_sf_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
+G=pd.concat([pd.read_csv(UP+f'nj_c2_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
 G=G[G.LAT.notna()].copy(); G['LAT']=G.LAT.astype(float); G['LON']=G.LON.astype(float)
 def nkc(x):
     x=str(x or '').strip()

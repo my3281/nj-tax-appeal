@@ -1,7 +1,7 @@
 # Two- to four-family homes and condo units
 
 Run from this folder after the single-family build (`build_site_v2.py`), with `NJ_DATA` pointing at the raw files
-(`Bergen/Essex/Middlesex 26 RE.txt`, `Sales2025.txt`, `Sales2026.txt`, `nj_sf_*.csv`):
+(`Bergen/Essex/Middlesex 26 RE.txt`, `Sales2025.txt`, `Sales2026.txt`, `nj_c2_*.csv`):
 
 1. `modiv.py`: MOD-IV TY2026 Class 2 and 4C parcels; type from NO-OF-DWELLINGS (2–4) and the condo qualifier (C…).
 2. `sales.py`: SR-1A Class 2 and 4C sales in the three counties.

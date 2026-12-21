@@ -20,7 +20,7 @@ v['ambiguous'] = v.key.duplicated(keep=False)
 print('v2 houses excl. South Plainfield', len(v), '| ambiguous block/lot rows', int(v.ambiguous.sum()))
 
 # 1) coordinates from NJOGIS parcels (location only, not a valuation feature)
-c = pd.concat([pd.read_csv(UP + f'nj_sf_{k}.csv', dtype=str, usecols=['PCL_MUN', 'PCLBLOCK', 'PCLLOT', 'LAT', 'LON'])
+c = pd.concat([pd.read_csv(UP + f'nj_c2_{k}.csv', dtype=str, usecols=['PCL_MUN', 'PCLBLOCK', 'PCLLOT', 'LAT', 'LON'])
                for k in ['bergen', 'essex', 'middlesex']])
 c = c[c.LAT.notna()]
 c['key'] = list(zip(c.PCL_MUN, c.PCLBLOCK.map(nk_c), c.PCLLOT.map(nk_c)))

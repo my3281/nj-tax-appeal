@@ -40,9 +40,9 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 | Type | Sales tested | Median abs. error | Mean abs. error | Within 10% |
 |---|---|---|---|---|
 | Single-family | 7,506 | 10.1% | 14.0% | 50% |
-| Two-family | 1,088 | 12.8% | 17.4% | 41% |
-| Three-family | 342 | 14.8% | 18.3% | 39% |
-| Four-family | 65 | 8.3% | 12.6% | 52% |
+| Two-family | 1,095 | 12.9% | 17.1% | 41% |
+| Three-family | 376 | 12.8% | 17.0% | 40% |
+| Four-family | 78 | 10.9% | 15.0% | 47% |
 | Condo unit | 2,398 | 6.8% | 9.9% | 65% |
 
 Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
@@ -65,7 +65,7 @@ Put the raw files in `raw/` (not committed):
 - `NJ_3县_单户住宅_21字段_v2.csv` (21-field home dataset)
 - `Bergen 26 RE.txt`, `Essex 26 RE.txt`, `Middlesex 26 RE.txt` (from the 2026 MOD-IV download)
 - `Sales2025.txt`, `Sales2026.txt` (SR-1A)
-- `nj_sf_bergen.csv`, `nj_sf_essex.csv`, `nj_sf_middlesex.csv` (parcel coordinates from the NJOGIS service)
+- `nj_c2_bergen.csv`, `nj_c2_essex.csv`, `nj_c2_middlesex.csv` (centroids of all Class 2 parcels, any number of dwellings, from the NJOGIS service; `python download_parcels.py BERGEN ESSEX MIDDLESEX`)
 
 Then, from `pipeline/`:
 

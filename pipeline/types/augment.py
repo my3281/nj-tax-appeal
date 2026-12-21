@@ -4,7 +4,7 @@ M=pd.read_pickle('modiv.pkl'); exec(open('sales.py').read().split("print(M.group
 d=pd.read_pickle('comps_mt.pkl'); K=json.load(open('coef_mt.json'))
 TC={'2F':'2','3F':'3','4F':'4','condo':'C'}
 import os; UP=os.environ.get('NJ_DATA','../../raw/')
-G=pd.concat([pd.read_csv(UP+f'nj_sf_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
+G=pd.concat([pd.read_csv(UP+f'nj_c2_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
 G=G[G.LAT.notna()].copy(); G['LAT']=G.LAT.astype(float); G['LON']=G.LON.astype(float)
 def nkc(x):
     x=str(x or '').strip()
