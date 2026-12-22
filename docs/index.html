@@ -119,7 +119,7 @@ details p,details li{max-width:80ch;font-size:15px}
 <li><b>Comp rules.</b> Same municipality and same property type (single-family, two-, three- or four-family, condo), except that a two- to four-family home with fewer than 3 qualifying sales under the relaxed limits also takes sales one unit count away (two- with three-family, three- with two- and four-family, four- with three-family), ranked after all same-type sales and adjusted at the subject type's rates with no unit-count adjustment; such a result is at most medium confidence; sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (if fewer than 3 qualify, relaxed once to ±40%, ±30, ±100%, ±2, any stories). A sale more than 20% away in living area or 25% away in lot size adds 2 points to its score, so it ranks lower. Sales on the subject's street within 0.5 mi (0.8 km) come first (for a condo, units in the same complex); the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5). Distances are straight-line, in miles, with the compass direction from the subject. When a closer qualifying sale is passed over for a farther one, the results list it with the deciding reason: its adjustments exceed the limits, the farther comp is on the same street (or in the same complex) or of the same unit count, or the farther comp is a closer match on the feature that adds the most to the closer sale's score.</li>
 <li><b>Adjustments.</b> One log-price regression per municipality and property type on its own sales up to 9/30/2025 (living area, lot, age, stories, garage spaces; building class as bands, each with its own price level; sale month as a trend that can change slope at three points in the year, to follow seasonal swings), shrunk toward the county model for that type when sales are few. Condos are not adjusted for lot size or stories. Coefficients with an impossible sign (garage, lot, living area, age) are set to zero; a town whose own time trend would move a sale by more than 25% uses its county's trend. Each comp's price is adjusted to the subject and to 10/1/2025. Living area differences under 100 sq ft and lot sizes within ±10% of the subject's are not adjusted.</li>
 <li><b>Indicated value.</b> Weighted average of the 3–5 adjusted prices; lower gross adjustment, higher weight.</li>
-<li><b>Confidence.</b> High: at least three comps within the adjustment limits, strict rules, adjusted prices within 15% of each other. Medium: at least three comps within the limits, but relaxed rules or a wider spread. Low: fewer than three comps, or a comp over the limits. A low-confidence result gives no over/under verdict and is sent for manual review.</li>
+<li><b>Confidence.</b> High: at least three comps within the adjustment limits, strict rules, adjusted prices within 15% of each other. Medium: at least three comps within the limits, but relaxed rules or a wider spread. Low: fewer than three comps, or a comp over the limits. A low-confidence result gives no over/under verdict and is sent for manual review. A comp with a similarity score of 10 or less counts as high-similarity; with fewer than three such sales among the qualifying sales, the result shows “Few close matches” and is at most medium confidence.</li>
 <li><b>Tax rate.</b> 2026 rates are not yet published. The overpayment uses the house's own 2025 billed rate (2025 tax ÷ TY2025 assessment, which includes any fire-district tax), rescaled in towns that revalued.</li>
 <li><b>Chapter 123, tax year 2026.</b> Assessment ÷ indicated value is compared with the Director's average ratio and its ±15% common level range (2026 Chapter 123 table; ratios over 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value; the tool flags only assessments more than 10% above the indicated value, since that is about the model's typical error. If the ratio is above the upper limit, the assessment is reduced to value × average ratio; the yearly overpayment is the reduction × the estimated 2026 rate.</li>
 </ol>
@@ -144,6 +144,7 @@ details p,details li{max-width:80ch;font-size:15px}
   const SOFT = { sqft: 0.20, lot: 0.25, pen: (root.PTA_PEN ?? 2) };
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
   const NOADJ = { sqft: 100, lot: 0.10 };
+  const HIGH_SIM = 10;                                                // similarity score at or below this = high-similarity comp
   const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
   const NEXT_TYPE = { '2': ['3'], '3': ['2', '4'], '4': ['3'] };      // unit counts one apart, used only as a last step
@@ -312,11 +313,16 @@ details p,details li{max-width:80ch;font-size:15px}
     const ownSale = comps.find(c => c.id === s.id) || null;              // subject's own recent usable sale: cross-check only
     const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
     const nOther = chosen.filter(c => c.otherType).length;
-    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed && !nOther ? 'high' : 'medium');
+    // Comp counts before final selection; fewer than 3 high-similarity comps caps confidence at medium.
+    const nQual = candidates.filter(c => c.qualifies).length, nHigh = candidates.filter(c => c.qualifies && c.score <= HIGH_SIM).length;
+    const usedHigh = chosen.filter(c => c.score <= HIGH_SIM).length;
+    let conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed && !nOther ? 'high' : 'medium');
+    const fewClose = conf !== 'low' && nHigh < MIN_COMPS;
+    if (fewClose && conf === 'high') conf = 'medium';
     chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
     return { rates: m.b, subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
       overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length,
-      candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
+      nQual, nHigh, usedHigh, fewClose, candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
   }
 
   const FEAT = { sqft: 'living area', yb: 'year built', lot: 'lot size', cls: 'building class', time: 'sale date' };
@@ -350,7 +356,7 @@ details p,details li{max-width:80ch;font-size:15px}
     }
   }
 
-  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ };
+  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ, HIGH_SIM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -368,7 +374,6 @@ const H = ['block','lotno','qual','addr','land26','impr26','net26','tax25','net2
 const C = ['block','lotno','addr','date','price','sqft','lot','yb','cls','stories','gar','lat','lon','net26','tax25','type','qual','nu'];
 const TYPE = { '1': 'Single-family', '2': 'Two-family', '3': 'Three-family', '4': 'Four-family', C: 'Condo unit' };
 const obj = (cols, r) => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); o.type = o.type || '1'; o.cx = o.block + '|' + o.lotno; o.id = o.cx + (o.type === 'C' ? '|' + o.qual : ''); return o; };
-const GAR = { '有（类型未注明）': 'Garage, type not stated', '附属': 'Attached', '独立': 'Detached', '内置': 'Built-in', '无': 'None' };
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 let META, D = null, CUR = null, last = null, sel = null;
 const SQHINT = document.getElementById('sqhint').textContent;
@@ -471,6 +476,7 @@ function render(a, m, dup, edited) {
     <div class="big ${low ? 'ok' : (a.status === 'over' ? 'over' : 'ok')}">${low ? 'Needs manual review' : head}</div>
     <p>${low ? lowLine : lines}</p>${low ? `<ul class="note" style="margin:0 0 8px;padding-left:18px">${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
     ${a.ownSale ? `<p class="note">Cross-check: this house sold for ${usd(a.ownSale.price)} on ${esc(a.ownSale.date)}; its assessment is ${pct(s.net26 / a.ownSale.price)} of that price.</p>` : ''}
+    <p class="note">${a.nQual} qualifying sale${a.nQual === 1 ? '' : 's'} · ${a.nHigh} high-similarity (score ≤ ${PTA.HIGH_SIM})${a.fewClose ? ` · <b>Few close matches: ${a.usedHigh} of ${a.comps.length} comps score ≤ ${PTA.HIGH_SIM}</b>` : ''}</p>
     <p class="note">Confidence: ${a.conf} · adjusted prices spread ${pct(a.spread, 0)}${flags.length ? ' · ' + flags.map(esc).join(' · ') : ''}</p>`;
   $('kpis').innerHTML = [[usd(s.net26), 'Assessment, tax year 2026'], [usd(a.value), 'Indicated market value, 10/1/2025'],
     [pct(a.ratio), a.basis === 'reval' ? 'Assessment ÷ value (standard 100%)' : `Assessment ÷ value vs ${pct(a.r)} average`],
@@ -535,7 +541,7 @@ function records(a, m) {
     r('Land assessment, TY2026', usd(s.land26)), r('Improvement assessment, TY2026', usd(s.impr26)),
     r('Net taxable value (tax base), TY2026', usd(s.net26)), r('Net taxable value, TY2025', usd(s.net25)),
     r('2025 tax billed', usd(s.tax25)), r('2025 billed rate', s.tax25 && s.net25 ? (100 * s.tax25 / s.net25).toFixed(3) + ' per $100 assessed' : '—'),
-    r('2026 rate used (estimated)', a.rate.toFixed(3) + ' per $100' + (a.rateBasis === 'own' ? ' (this house’s 2025 billed rate' + (m.reval26 ? ', rescaled for revaluation)' : ')') : '')), r('2026 tax (estimated)', usd(a.tax26)), r('Garage type / style', `${esc(GAR[s.garType] ?? (s.garType || '—'))} / ${esc(s.style || '—')}`)
+    r('2026 rate used (estimated)', a.rate.toFixed(3) + ' per $100' + (a.rateBasis === 'own' ? ' (this house’s 2025 billed rate' + (m.reval26 ? ', rescaled for revaluation)' : ')') : '')), r('2026 tax (estimated)', usd(a.tax26)), r('Garage type / style', `${esc(s.garType || '—')} / ${esc(s.style || '—')}`)
   ].join('');
   const ch = m.ch123;
   $('mrec').innerHTML = [

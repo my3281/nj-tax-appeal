@@ -12,10 +12,10 @@ def nk_c(x):
     return x.lstrip('0') or '0'
 num = lambda s: int(s.strip()) if s.strip().isdigit() else None
 
-v = pd.read_csv(UP + 'NJ_3县_单户住宅_21字段_v2.csv', dtype=str)
-v = v[v['③市镇代码'] != '1222'].copy()                       # South Plainfield excluded
-v['key'] = list(zip(v['③市镇代码'], v['④block'].fillna('').map(nk_v2), v['lot'].fillna('').map(nk_v2)))
-v['qual_k'] = v['qualifier'].fillna('').str.strip()
+v = pd.read_csv(UP + 'nj_sf_homes_21fields_v2.csv', dtype=str)
+v = v[v['COUNTY-DISTRICT'] != '1222'].copy()                       # South Plainfield excluded
+v['key'] = list(zip(v['COUNTY-DISTRICT'], v['BLOCK'].fillna('').map(nk_v2), v['LOT'].fillna('').map(nk_v2)))
+v['qual_k'] = v['QUALIFIER'].fillna('').str.strip()
 v['ambiguous'] = v.key.duplicated(keep=False)
 print('v2 houses excl. South Plainfield', len(v), '| ambiguous block/lot rows', int(v.ambiguous.sum()))
 
@@ -24,7 +24,8 @@ c = pd.concat([pd.read_csv(UP + f'nj_c2_{k}.csv', dtype=str, usecols=['PCL_MUN',
                for k in ['bergen', 'essex', 'middlesex']])
 c = c[c.LAT.notna()]
 c['key'] = list(zip(c.PCL_MUN, c.PCLBLOCK.map(nk_c), c.PCLLOT.map(nk_c)))
-c = c.drop_duplicates('key', keep=False).set_index('key')
+c[['LAT', 'LON']] = c[['LAT', 'LON']].astype(float)
+c = c.groupby('key')[['LAT', 'LON']].mean()                 # several parcel rows for one block/lot: mean position
 v = v.join(c[['LAT', 'LON']], on='key')
 print('coords matched', int(v.LAT.notna().sum()), f'{v.LAT.notna().mean()*100:.1f}%')
 
@@ -54,7 +55,7 @@ ALIAS = {'Fair Lawn Boro': 'FAIRLAWN BORO', 'Ho-Ho-Kus Boro': 'HOHOKUS BORO', 'H
          'Orange City': 'ORANGE CITY TWP', 'South Orange Village': 'SOUTH ORANGE VILLAGE TWP', 'City Of Orange Twp': 'ORANGE CITY TWP', 'City of Orange Twp': 'ORANGE CITY TWP',
          'Essex Fells Boro': 'ESSEX FELLS TWP', 'Glen Ridge Boro': 'GLEN RIDGE TWP', 'North Caldwell Boro': 'NORTH CALDWELL TWP'}
 mun = []
-for (code, name), g in v.groupby(['③市镇代码', '市镇名称']):
+for (code, name), g in v.groupby(['COUNTY-DISTRICT', 'MUNICIPALITY']):
     key = ALIAS.get(name, name.upper().replace('.', ''))
     a = ch.get(key); r = r25.get(key)
     ok = g.net26.gt(0) & g.net25.gt(0)
@@ -62,7 +63,7 @@ for (code, name), g in v.groupby(['③市镇代码', '市镇名称']):
     s26, s25 = g.net26[ok].sum(), g.net25[ok].sum()
     reval = chg is not None and (chg > 1.15 or chg < 0.87)
     rate26 = r[0] * s25 / s26 if (r and reval) else (r[0] if r else None)   # levy-neutral rescale in revaluation towns
-    mun.append(dict(code=code, name=name, county=g['县'].iloc[0], key=key, ch123=a, g25=r[0] if r else None, e25=r[1] if r else None,
+    mun.append(dict(code=code, name=name, county=g['COUNTY'].iloc[0], key=key, ch123=a, g25=r[0] if r else None, e25=r[1] if r else None,
                     reval26=reval, assess_change=round(chg, 3) if chg else None, g26_est=round(rate26, 4) if rate26 else None, n=len(g)))
 M = pd.DataFrame(mun)
 print('munis', len(M), '| missing ch123', M.ch123.isna().sum(), list(M[M.ch123.isna()].name), '| missing rate', M.g25.isna().sum(), list(M[M.g25.isna()].name))

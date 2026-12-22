@@ -14,6 +14,7 @@
   const SOFT = { sqft: 0.20, lot: 0.25, pen: (root.PTA_PEN ?? 2) };
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
   const NOADJ = { sqft: 100, lot: 0.10 };
+  const HIGH_SIM = 10;                                                // similarity score at or below this = high-similarity comp
   const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
   const NEXT_TYPE = { '2': ['3'], '3': ['2', '4'], '4': ['3'] };      // unit counts one apart, used only as a last step
@@ -182,11 +183,16 @@
     const ownSale = comps.find(c => c.id === s.id) || null;              // subject's own recent usable sale: cross-check only
     const overpay = status === 'over' ? (s.net26 - corrected) * rate / 100 : 0;
     const nOther = chosen.filter(c => c.otherType).length;
-    const conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed && !nOther ? 'high' : 'medium');
+    // Comp counts before final selection; fewer than 3 high-similarity comps caps confidence at medium.
+    const nQual = candidates.filter(c => c.qualifies).length, nHigh = candidates.filter(c => c.qualifies && c.score <= HIGH_SIM).length;
+    const usedHigh = chosen.filter(c => c.score <= HIGH_SIM).length;
+    let conf = chosen.length < MIN_COMPS || overLimit ? 'low' : (spread <= 0.15 && !relaxed && !nOther ? 'high' : 'medium');
+    const fewClose = conf !== 'low' && nHigh < MIN_COMPS;
+    if (fewClose && conf === 'high') conf = 'medium';
     chosen.forEach(c => { c.asr = c.row.net26 && c.row.price ? c.row.net26 / c.row.price : null; });
     return { rates: m.b, subject: s, comps: chosen, value, spread, relaxed, overLimit, ratio, r, lo, hi, basis, status, corrected,
       overpay, rate, rateBasis: own != null ? 'own' : 'general', ownSale, tax26: s.net26 * rate / 100, equalized: s.net26 / r, conf, nCand: cand.length,
-      candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
+      nQual, nHigh, usedHigh, fewClose, candidates, rulesUsed: nextType ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', nextType, nOther };
   }
 
   const FEAT = { sqft: 'living area', yb: 'year built', lot: 'lot size', cls: 'building class', time: 'sale date' };
@@ -220,6 +226,6 @@
     }
   }
 
-  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ };
+  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ, HIGH_SIM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

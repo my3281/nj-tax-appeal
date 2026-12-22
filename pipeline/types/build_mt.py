@@ -4,8 +4,8 @@ M=pd.read_pickle('modiv.pkl'); S=pd.read_pickle('sales_raw.pkl')
 exec(open('sales.py').read().split("print(M.groupby")[0].split("M=pd.read_pickle('modiv.pkl')")[1])   # defines ty(), sets M.type
 O=pd.read_pickle('condo_match.pkl')
 steps=[]
-S=S[S.pclass=='2'].copy(); steps.append(('三县 Class 2 过户记录', len(S)))
-n0=len(S); S=S.drop_duplicates(subset=['muni','block','lot','squal','deed_date','verified','addr']); steps.append(('去掉两份文件重复的同一笔', len(S)))
+S=S[S.pclass=='2'].copy(); steps.append(('Class 2 deeds, three counties', len(S)))
+n0=len(S); S=S.drop_duplicates(subset=['muni','block','lot','squal','deed_date','verified','addr']); steps.append(('same sale in both files removed', len(S)))
 # link to parcel
 cnt=M.groupby(['muni','block','lot']).size().rename('nrec')
 S=S.join(cnt,on=['muni','block','lot'])
@@ -23,15 +23,15 @@ S['m']=link
 S=S[S.m.notna()].copy(); S['m']=S.m.astype(int)
 P=M.reset_index(drop=True)
 for c in ['type','qual','bdesc','acres','bcls','yb','net26','tax25','loc']: S['p_'+c]=P.loc[S.m,c].values
-steps.append(('对上 MOD-IV 地块（condo 对上到单元）', len(S)))
-S=S[S.p_type.isin(['2F','3F','4F','condo'])]; steps.append(('属于 2–4 户或 condo', len(S)))
+steps.append(('matched to a MOD-IV parcel (condos to the unit)', len(S)))
+S=S[S.p_type.isin(['2F','3F','4F','condo'])]; steps.append(('two- to four-family or condo', len(S)))
 print(S.p_type.value_counts().to_dict())
 S['price']=S.verified.where(S.verified>0,S.reported)
 def funnel(D,lab):
-    out=[]; m=D.un=='U'; out.append(('州政府判为可用成交 (U)',int(m.sum())))
-    m&=~D.multi; out.append(('单地块（或单个 condo 单元）出售',int(m.sum())))
-    m&=D.price>=10000; m&=D.deed_date.notna(); out.append(('成交价 ≥$10k 且日期有效',int(m.sum())))
-    m&=D.living.fillna(0)>0; out.append(('有居住面积',int(m.sum())))
+    out=[]; m=D.un=='U'; out.append(('usable per the state (U)',int(m.sum())))
+    m&=~D.multi; out.append(('single-parcel (or single condo unit) sale',int(m.sum())))
+    m&=D.price>=10000; m&=D.deed_date.notna(); out.append(('price >= $10k and valid date',int(m.sum())))
+    m&=D.living.fillna(0)>0; out.append(('living area recorded',int(m.sum())))
     return m,out
 m,f=funnel(S,''); L=S[m].copy()
 for t in ['2F','3F','4F','condo']:

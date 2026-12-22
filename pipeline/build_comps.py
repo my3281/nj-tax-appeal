@@ -2,14 +2,14 @@
 import pandas as pd, collections, datetime as dt
 import os
 UP = os.environ.get('NJ_DATA', '../raw/')
-v = pd.read_csv(UP + 'NJ_3县_单户住宅_21字段_v2.csv', dtype=str)
+v = pd.read_csv(UP + 'nj_sf_homes_21fields_v2.csv', dtype=str)
 
 def nk(x):
     x = (x or '').ljust(9)
     base = x[:5].strip().lstrip('0') or '0'; suf = x[5:].strip().lstrip('0')
     return base + ('.' + suf if suf else '')
 
-v['key'] = list(zip(v['③市镇代码'], v['④block'].fillna('').map(nk), v['lot'].fillna('').map(nk)))
+v['key'] = list(zip(v['COUNTY-DISTRICT'], v['BLOCK'].fillna('').map(nk), v['LOT'].fillna('').map(nk)))
 dup = v['key'].duplicated(keep=False)
 amb = set(v.loc[dup, 'key'])
 vu = v[~dup].set_index('key')
@@ -28,11 +28,11 @@ for f in ['Sales2025.txt', 'Sales2026.txt']:
     for line in open(UP + f, encoding='latin-1'):
         if line[0:2] not in ('02', '07', '12') or line[626:629].strip() != '2':
             continue
-        steps['1 三县 Class 2 过户记录'] += 1
+        steps['1 Class 2 deeds, three counties'] += 1
         key = (line[0:4], nk(line[350:359]), nk(line[359:368]))
-        if key in amb: steps['x 地块号重复无法区分'] += 1; continue
-        if key not in vu.index: steps['x 不在 v2 独栋清单（两户、公寓等）'] += 1; continue
-        steps['2 对上 v2 独栋房'] += 1
+        if key in amb: steps['x block/lot shared, cannot tell apart'] += 1; continue
+        if key not in vu.index: steps['x not in the v2 single-family list (two-family, condo, etc.)'] += 1; continue
+        steps['2 matched to a v2 single-family home'] += 1
         rows.append(dict(
             file=f, key=key, un=line[33], nu=line[34:37].strip(),
             reported=num(line[37:46]), verified=num(line[46:55]),
@@ -43,35 +43,35 @@ for f in ['Sales2025.txt', 'Sales2026.txt']:
 s = pd.DataFrame(rows)
 n0 = len(s)
 s = s.drop_duplicates(subset=['key', 'deed_date', 'verified'])
-steps['3 去掉两份文件重复的同一笔'] = len(s); print('dups across files removed', n0 - len(s))
+steps['3 same sale in both files removed'] = len(s); print('dups across files removed', n0 - len(s))
 s['price'] = s.verified.where(s.verified > 0, s.reported)
 st = []
-m = s.un == 'U'; st.append(('4 州政府判为可用成交 (U)', m.sum()))
-m &= s.addl_lot == ''; st.append(('5 单地块出售（非多地块合并）', m.sum()))
-m &= s.price >= 10000; st.append(('6 成交价 ≥ $10,000', m.sum()))
-m &= s.deed_date.notna(); st.append(('7 过户日期有效', m.sum()))
-m2 = m & (s.living.fillna(0) > 0); st.append(('8 有居住面积', m2.sum()))
+m = s.un == 'U'; st.append(('4 usable per the state (U)', m.sum()))
+m &= s.addl_lot == ''; st.append(('5 single-parcel sale', m.sum()))
+m &= s.price >= 10000; st.append(('6 price >= $10,000', m.sum()))
+m &= s.deed_date.notna(); st.append(('7 valid deed date', m.sum()))
+m2 = m & (s.living.fillna(0) > 0); st.append(('8 living area recorded', m2.sum()))
 for k_, val in sorted(steps.items()): print(f'{k_}: {val}')
 for k_, val in st: print(f'{k_}: {val}')
 print('NU codes among N:', s[s.un == 'N'].nu.value_counts().head(8).to_dict())
 lib = s[m].copy()
 lib = lib.join(vu, on='key')
-lib['市镇代码'] = lib.key.map(lambda k: k[0])
+lib['COUNTY-DISTRICT'] = lib.key.map(lambda k: k[0])
 d = pd.to_datetime(lib.deed_date)
 print('deed date range', d.min().date(), d.max().date())
-print(lib.groupby('县').size().to_dict())
-pm = lib.groupby('市镇代码').size()
+print(lib.groupby('COUNTY').size().to_dict())
+pm = lib.groupby('COUNTY-DISTRICT').size()
 print('munis', len(pm), 'sales per muni: min', pm.min(), 'median', int(pm.median()), 'max', pm.max())
 print('munis with <25 sales', (pm < 25).sum(), list(pm[pm < 25].index))
 print('living coverage in library', f"{(lib.living.fillna(0) > 0).mean()*100:.1f}%")
-print('v2 munis', v['③市镇代码'].nunique())
-for c in ['②地块面积(英亩)', '⑤建造年份', '⑥建筑等级', '⑮车库类型', '⑯车位数', '⑳样式', '㉑层数']:
+print('v2 munis', v['COUNTY-DISTRICT'].nunique())
+for c in ['CALCULATED-ACREAGE', 'YEAR-CONSTRUCTED', 'BUILDING-CLASS-CODE', 'GARAGE-TYPE', 'GARAGE-SPACES', 'STYLE', 'STORIES']:
     print(c, f"{lib[c].notna().mean()*100:.1f}%")
-cols = ['县', '市镇名称', '市镇代码', '④block', 'lot', 'qualifier', '房产地址', 'deed_date', 'price', 'reported', 'verified',
+cols = ['COUNTY', 'MUNICIPALITY', 'COUNTY-DISTRICT', 'BLOCK', 'LOT', 'QUALIFIER', 'PROPERTY-LOCATION', 'deed_date', 'price', 'reported', 'verified',
         'land_at_sale', 'bldg_at_sale', 'total_at_sale', 'assess_year', 'living', 'sr1a_year_built',
-        '②地块面积(英亩)', '⑤建造年份', '⑥建筑等级', '⑮车库类型', '⑯车位数', '⑳样式', '㉑层数', '核对-原始建筑描述', 'file']
-out = lib[cols].rename(columns={'deed_date': '过户日期', 'price': '成交价', 'reported': '申报成交价', 'verified': '核实成交价',
-      'land_at_sale': '成交时土地评估', 'bldg_at_sale': '成交时房屋评估', 'total_at_sale': '成交时总评估', 'assess_year': '评估年份',
-      'living': '①居住面积(sqft)', 'sr1a_year_built': 'SR1A建造年份', 'file': '来源文件'})
-out.sort_values(['市镇代码', '过户日期']).to_csv('NJ_3县_可比房库_SR1A_2024-2026.csv', index=False, encoding='utf-8-sig')
+        'CALCULATED-ACREAGE', 'YEAR-CONSTRUCTED', 'BUILDING-CLASS-CODE', 'GARAGE-TYPE', 'GARAGE-SPACES', 'STYLE', 'STORIES', 'BUILDING-DESCRIPTION', 'file']
+out = lib[cols].rename(columns={'deed_date': 'DEED-DATE', 'price': 'SALE-PRICE', 'reported': 'REPORTED-SALES-PRICE', 'verified': 'VERIFIED-SALES-PRICE',
+      'land_at_sale': 'ASSESSED-VALUE-LAND', 'bldg_at_sale': 'ASSESSED-VALUE-BLDG', 'total_at_sale': 'ASSESSED-VALUE-TOTAL', 'assess_year': 'ASSESSMENT-YEAR',
+      'living': 'LIVING-SPACE', 'sr1a_year_built': 'YEAR-BUILT', 'file': 'SOURCE-FILE'})
+out.sort_values(['COUNTY-DISTRICT', 'DEED-DATE']).to_csv('nj_sf_comps_sr1a_2024_2026.csv', index=False, encoding='utf-8')
 print('rows written', len(out))

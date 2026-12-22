@@ -9,10 +9,10 @@ L=pd.read_pickle('lib_mt.pkl')
 d=L[(L.muni!='1222')].copy(); d['type']=d.p_type
 steps={}
 def st(t,lab,n): steps.setdefault(t,[]).append((lab,int(n)))
-for t,g in d.groupby('type'): st(t,'可比房库（不含 South Plainfield）',len(g))
-d=d[d.sqft.between(300,15000)]; [st(t,'居住面积 300–15,000 sqft',len(g)) for t,g in d.groupby('type')]
-d=d[d.price.between(75000,10_000_000)]; [st(t,'成交价 $75k–$10M',len(g)) for t,g in d.groupby('type')]
-d=d[d.yb.notna()]; [st(t,'有建造年份',len(g)) for t,g in d.groupby('type')]
+for t,g in d.groupby('type'): st(t,'comp library (excluding South Plainfield)',len(g))
+d=d[d.sqft.between(300,15000)]; [st(t,'living area 300-15,000 sq ft',len(g)) for t,g in d.groupby('type')]
+d=d[d.price.between(75000,10_000_000)]; [st(t,'price $75k-$10M',len(g)) for t,g in d.groupby('type')]
+d=d[d.yb.notna()]; [st(t,'year built known',len(g)) for t,g in d.groupby('type')]
 X=pd.DataFrame(index=d.index)
 X['ln_sqft']=np.log(d.sqft); X['lot_na']=(d.acres.isna()|(d.acres<=0)).astype(float)
 X['ln_lot']=np.log(d.acres.where(d.acres>0).clip(0.02,10)); X['age']=(2026-d.yb).clip(0,150)
@@ -49,7 +49,7 @@ for (t,cty),g in d.groupby(['type','county']):
             d.loc[idx[~keep.values],'outlier']=True; idx=idx[keep.values]
             idx=idx[(d.loc[idx,'date']<=FIT_TO).values]          # county rates from pre-valuation-date sales
     cc[(t,cty)]={c:coef[c] for c in COLS+MISS}
-for t,g in d.groupby('type'): st(t,'剔除残差 >3.5σ 的离群成交',int((~g.outlier).sum()))
+for t,g in d.groupby('type'): st(t,'outliers over 3.5 sigma removed',int((~g.outlier).sum()))
 d=d[~d.outlier]; X=X.loc[d.index]; y=y.loc[d.index]
 SIGN={'ln_sqft':1,'ln_lot':1,'gar':1,'age':-1}
 def tf(b,m): return b['months']*m+sum(b[f'months_h{j}']*max(m-k,0) for j,k in enumerate(MK,1))

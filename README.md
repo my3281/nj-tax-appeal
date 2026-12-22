@@ -62,7 +62,7 @@ Then open http://localhost:8000. On Windows, double-click `docs/start.bat`.
 
 Put the raw files in `raw/` (not committed):
 
-- `NJ_3县_单户住宅_21字段_v2.csv` (21-field home dataset)
+- `nj_sf_homes_21fields_v2.csv` (21-field home dataset; column names follow the MOD-IV and SR-1A layouts, see `pipeline/names.py`). If your copy still has the earlier Chinese file name, run `python rename_local_files.py <folder>` once: it writes English-named copies with English headers and leaves the originals untouched.
 - `Bergen 26 RE.txt`, `Essex 26 RE.txt`, `Middlesex 26 RE.txt` (from the 2026 MOD-IV download)
 - `Sales2025.txt`, `Sales2026.txt` (SR-1A)
 - `nj_c2_bergen.csv`, `nj_c2_essex.csv`, `nj_c2_middlesex.csv` (centroids of all Class 2 parcels, any number of dwellings, from the NJOGIS service; `python download_parcels.py BERGEN ESSEX MIDDLESEX`)
