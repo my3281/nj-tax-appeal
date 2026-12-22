@@ -39,11 +39,11 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 
 | Type | Sales tested | Median abs. error | Mean abs. error | Within 10% |
 |---|---|---|---|---|
-| Single-family | 7,506 | 10.1% | 14.0% | 50% |
-| Two-family | 1,095 | 12.9% | 17.1% | 41% |
-| Three-family | 376 | 12.8% | 17.0% | 40% |
-| Four-family | 78 | 10.9% | 15.0% | 47% |
-| Condo unit | 2,398 | 6.8% | 9.9% | 65% |
+| Single-family | 7,548 | 10.2% | 13.9% | 49% |
+| Two-family | 1,114 | 12.7% | 17.0% | 41% |
+| Three-family | 378 | 13.2% | 16.9% | 42% |
+| Four-family | 78 | 11.5% | 14.9% | 46% |
+| Condo unit | 2,398 | 6.9% | 10.1% | 64% |
 
 Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
 
@@ -79,6 +79,8 @@ node validate2.js            # leave-one-out accuracy
 ```
 
 Two- to four-family homes and condo units are added afterwards by the scripts in `pipeline/types/` (see its README).
+
+Last, `python add_nu27.py` adds sales coded NU 27 (sold before a revaluation or reassessment took effect, no other non-usable code) as comps for non-condo homes, marked “NU 27 sale” in the app; they are not used to fit the adjustment rates. Then rerun `python assemble_page.py`.
 
 For a new tax year, replace the inputs (MOD-IV list, Chapter 123 table, tax rates, newer SR-1A files), update the valuation date in `fit_adjust.py` and `engine2.js`, and rerun.
 

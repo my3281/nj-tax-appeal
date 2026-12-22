@@ -10,6 +10,10 @@
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
   const NO_LOC = 10;                                                  // score for a sale with no location: like one 2 km (1.24 mi) away
+  // Soft limits: a sale outside ±20% living area or ±25% lot stays eligible but ranks lower.
+  const SOFT = { sqft: 0.20, lot: 0.25, pen: (root.PTA_PEN ?? 2) };
+  // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
+  const NOADJ = { sqft: 100, lot: 0.10 };
   const SAME_ST_KM = 0.8;                                             // same-street comps within this distance rank first
   const REVAL_MARGIN = 0.10;                                          // revaluation towns: materiality margin over 100%
   const NEXT_TYPE = { '2': ['3'], '3': ['2', '4'], '4': ['3'] };      // unit counts one apart, used only as a last step
@@ -63,21 +67,17 @@
     const d = km(s, c), W = root.PTA_W || {d: 5, s: 20};
     return {
       dist: d == null ? NO_LOC : d * W.d,
-      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s,
+      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s + (c.sqft < s.sqft * (1 - SOFT.sqft) - 1e-9 || c.sqft > s.sqft * (1 + SOFT.sqft) + 1e-9 ? SOFT.pen : 0),
       yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
-      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5,
+      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot))
+        + (s.lot > 0 && c.lot > 0 && (c.lot < s.lot * (1 - SOFT.lot) - 1e-9 || c.lot > s.lot * (1 + SOFT.lot) + 1e-9) ? SOFT.pen : 0) : 0.5,
       cls: both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5,
       time: Math.abs(months(c.date)) / 12 };
   }
+  // Similarity score: the sum of the parts above (lower = more similar).
   function score(s, c) {
-    const d = km(s, c);
-    const W = root.PTA_W || {d: 5, s: 20};
-    return (d == null ? NO_LOC : d * W.d)
-      + Math.abs(Math.log(c.sqft / s.sqft)) * W.s                     // living area: 10% ≈ 2 points; distance: 1 km = 5 points
-      + (both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5)
-      + (both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5)
-      + (both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5)
-      + Math.abs(months(c.date)) / 12;                               // recency
+    const p = parts(s, c);
+    return p.dist + p.sqft + p.yb + p.lot + p.cls + p.time;
   }
 
   // Sequential multiplicative adjustments using the municipal coefficients (b_*)
@@ -92,8 +92,9 @@
       lines.push({ key, label, amt, sv, cv });
     };
     add('time', 'Time (to 10/1/2025)', timeF(b, 0) - timeF(b, months(c.date)), '10/2025', c.date.slice(0, 7));
-    add('sqft', 'Living area', b.ln_sqft * Math.log(s.sqft / c.sqft), s.sqft, c.sqft);
-    add('lot', 'Lot size', both(lnLot(s.lot), lnLot(c.lot)) ? b.ln_lot * (lnLot(s.lot) - lnLot(c.lot)) : null, s.lot, c.lot);
+    add('sqft', 'Living area', Math.abs(s.sqft - c.sqft) < NOADJ.sqft ? 0 : b.ln_sqft * Math.log(s.sqft / c.sqft), s.sqft, c.sqft);
+    const lotNear = s.lot > 0 && c.lot > 0 && c.lot >= s.lot * (1 - NOADJ.lot) - 1e-9 && c.lot <= s.lot * (1 + NOADJ.lot) + 1e-9;
+    add('lot', 'Lot size', both(lnLot(s.lot), lnLot(c.lot)) ? (lotNear ? 0 : b.ln_lot * (lnLot(s.lot) - lnLot(c.lot))) : null, s.lot, c.lot);
     add('age', 'Age (year built)', both(age(s.yb), age(c.yb)) ? b.age * (age(s.yb) - age(c.yb)) : null, s.yb, c.yb);
     add('cls', 'Building class', both(okCls(s.cls), okCls(c.cls)) ? clsV(b, s.cls) - clsV(b, c.cls) : null, s.cls, c.cls);
     add('stories', 'Stories', both(s.stories, c.stories) ? b.stories * (Math.min(Math.max(s.stories, 1), 3) - Math.min(Math.max(c.stories, 1), 3)) : null, s.stories, c.stories);
@@ -219,6 +220,6 @@
     }
   }
 
-  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE };
+  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

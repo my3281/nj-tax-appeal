@@ -1,7 +1,7 @@
 const P = require('../engine2.js'), fs = require('fs');
 const D = process.argv[2];
 const meta = JSON.parse(fs.readFileSync(D + '/meta.json'));
-const C = ['block','lotno','addr','date','price','sqft','lot','yb','cls','stories','gar','lat','lon','net26','tax25','type','qual'];
+const C = ['block','lotno','addr','date','price','sqft','lot','yb','cls','stories','gar','lat','lon','net26','tax25','type','qual','nu'];
 const q = (a, p) => { a = [...a].sort((x, y) => x - y); return a[Math.floor(p * (a.length - 1))]; };
 const R = {};
 for (const [code, m] of Object.entries(meta.munis)) {
