@@ -67,7 +67,7 @@ COMP_COLS = {
 }
 
 # Values
-GARAGE = {'有（类型未注明）': 'Garage, type not stated', '附属': 'Attached', '独立': 'Detached', '内置': 'Built-in', '无': 'None'}
+GARAGE = {'有（类型未注明）': 'Garage, type not stated', '附属': 'Attached', '独立': 'Detached', '内置': 'Built-in', '无': 'No garage'}
 CLASS_NOTE = {
     '等级 10：手册 R-12–R-23 范围外，需向镇确认': 'Class 10: outside the manual range R-12 to R-23, confirm with the town',
     '小数等级：镇内两级之间的细分': 'Decimal class: a town subdivision between two classes',
