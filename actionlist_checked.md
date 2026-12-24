@@ -46,12 +46,12 @@
   > | Condo | 2,453 | 2,453 | 30.8 | 12.9 | 55 | 606 |
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
-- [x] **Display architectural style** for the subject property and each comparable sale when available.
-  > **Comment: Checked.**
+- [ ] **Display architectural style** for the subject property and each comparable sale when available.
+  > **Comment: Checked. Not feasible yet.**
   >
-  > Style is known for 12% of single-family homes and none of the other types. The app shows it for the subject only; showing it for comps needs a data-build change.
+  > Style is known for 12% of single-family homes (parsed from MOD-IV building descriptions, mostly in 11 of 117 towns) and for none of the other types.
 - [ ] **Investigate sources of architectural style data**, starting with RentCast, to fill gaps in the property records.
-- [x] **Find a data source for property condition on a 1–5 scale** (Poor, Fair, Good, Very Good, Excellent).
+- [ ] **Find a data source for property condition on a 1–5 scale** (Poor, Fair, Good, Very Good, Excellent).
   > **Comment: Checked.**
   >
   > No bulk source: ATTOM returned condition for 0 of 136 sample homes; RentCast has no condition field. Options: assessor property record cards (rated Excellent to Unsound, needs mapping to 1–5), MLS, or owner input with photos.
