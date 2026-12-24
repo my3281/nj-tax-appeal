@@ -77,7 +77,7 @@
   > **Comment: Checked.**
   >
   > Block and lot are complete in MOD-IV; nothing was missing. The gaps were in coordinates (fixed, see the coordinates item) and in condo matching: 190 of 2,795 usable in-window condo sales (7%) are not tied to a unit, not yet fixed.
-- [x] **Find individual apartment sales for Class 4C properties.** Identify a source for unit-level transactions and exclude whole-building sales from unit-level comparisons.
+- [ ] **Find individual apartment sales for Class 4C properties.** Identify a source for unit-level transactions and exclude whole-building sales from unit-level comparisons.
   > **Comment: Checked.**
   >
   > Unit-level 4C sales essentially do not exist: 9 of 1,904 statewide 4C sales carry a unit code. Value 4C buildings separately, by income or whole-building sales.
