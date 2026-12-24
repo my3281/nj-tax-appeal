@@ -36,6 +36,16 @@
   > Per the state appraisal manual, living area is finished, heated space above ground; basements are priced separately. SR1A does not say.
 - [x] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
   > **Comment: Done.**
+  >
+  > | Type | Recorded sales in window | Test subjects (homes sold in the window) | Avg. qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
+  > | --- | --- | --- | --- | --- | --- | --- |
+  > | Single-family | 9,250 | 7,706 | 18.0 | 4.6 | 158 | 3,332 |
+  > | Two-family | 1,348 | 1,183 | 13.6 | 2.9 | 69 | 728 |
+  > | Three-family | 403 | 385 | 28.7 | 6.5 | 7 | 175 |
+  > | Four-family | 102 | 92 | 10.3 | 1.4 | 14 | 71 |
+  > | Condo | 2,453 | 2,453 | 30.8 | 12.9 | 55 | 606 |
+  >
+  > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
 - [x] **Display architectural style** for the subject property and each comparable sale when available.
   > **Comment: Checked.**
   >
