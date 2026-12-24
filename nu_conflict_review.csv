@@ -1,0 +1,959 @@
+muni_code,municipality,block,lot,qual,address,type,deed_date,price,state_status,assessor_nu_code,in_window
+0202,Alpine Boro,41,12,,9 HARING LANE,single-family,2024-12-10,1160000,U,07,True
+0203,Bergenfield Boro,270,15,,112 PORTER AVENUE,single-family,2025-06-06,751000,U,07,True
+0204,Bogota Boro,29,4,,436 ELM AVE,single-family,2024-09-06,559999,U,07,False
+0204,Bogota Boro,82,8,,110 QUEEN ANNE RD,two-family,2024-10-31,695000,U,07,True
+0204,Bogota Boro,9,11,,335 ORCHARD TERR,single-family,2025-11-03,775000,U,07,False
+0207,Closter Boro,2211,22,,61 MACARTHUR AVE,single-family,2025-04-25,1321000,U,26,True
+0209,Demarest Boro,157,17.2,,15 LOIS AVE,single-family,2025-12-12,1495000,U,27,False
+0210,Dumont Boro,514,4,,51 WOOD PL,single-family,2026-01-14,439000,U,01,False
+0211,Elmwood Park Boro,114,7,,39 ROSEDALE AVENUE,single-family,2024-07-18,675000,U,07,False
+0211,Elmwood Park Boro,1302,19,,91 TUELLA AVENUE,single-family,2024-10-17,800000,U,07,True
+0211,Elmwood Park Boro,706,13,,75 MILLER AVENUE,two-family,2024-11-18,930000,U,07,True
+0211,Elmwood Park Boro,506,7,,230 LINCOLN AVENUE,single-family,2024-11-22,460000,U,07,True
+0211,Elmwood Park Boro,208,38,,91 ELMWOOD DRIVE,single-family,2024-12-05,710000,U,07,True
+0212,East Rutherford Boro,6.1,4,C0A04,104 RIVER RENAISSANCE,condo,2025-05-15,450000,U,26,True
+0213,Edgewater Boro,55,1,C002R,426 UNDERCLIFF AVE #2R,condo,2025-04-24,340000,U,13,True
+0213,Edgewater Boro,78,9.1,,108 UNDERCLIFF AVE,three-family,2026-04-15,1900000,U,24,False
+0214,Emerson Boro,304,17,,236 EAGLE DR,single-family,2024-10-07,400000,U,26,True
+0214,Emerson Boro,511,7,,12 HOLLYWOOD AVE,single-family,2026-03-21,500000,U,26,False
+0215,Englewood City,3803,3,C0025,40 HIDDEN LEDGE RD,condo,2024-07-31,1399000,U,10,False
+0215,Englewood City,409,56,,205 EVERETT PL,two-family,2024-10-18,700000,U,10,True
+0215,Englewood City,601,44.2,,87 KNICKERBOCKER RD,single-family,2024-10-21,675000,U,30,True
+0215,Englewood City,2301,10,,172 W PALISADE AVE,two-family,2025-05-16,910000,U,10,True
+0215,Englewood City,304,41,,355 LIBERTY RD,single-family,2025-06-16,842000,U,07,True
+0216,Englewood Cliffs Boro,503,14,,59 JOHN STREET,single-family,2024-07-23,1199880,U,29,False
+0216,Englewood Cliffs Boro,309,6,,312 CENTER ST.,single-family,2024-08-30,2450000,U,29,False
+0216,Englewood Cliffs Boro,111,4,,55 ELM ST,single-family,2024-11-27,2175000,U,29,True
+0216,Englewood Cliffs Boro,1001,28,,44 ROBERTS RD,single-family,2024-12-03,2880000,U,29,True
+0216,Englewood Cliffs Boro,706,3,,35 EGAN PL,single-family,2025-02-07,2100000,U,29,True
+0216,Englewood Cliffs Boro,306,7,,154 CHARLOTTE PL,single-family,2025-04-30,2700000,U,29,True
+0216,Englewood Cliffs Boro,616,3,,551 FLOYD ST,single-family,2025-06-23,2075000,U,10,True
+0216,Englewood Cliffs Boro,1105,2,,5 BARBARA DR,single-family,2025-06-26,1800000,U,10,True
+0217,Fair Lawn Boro,4406,5,,13-20 IVY LN 1X,single-family,2024-12-16,720000,"U, later record N",04,True
+0217,Fair Lawn Boro,1502,2,,11-01 SADDLE RIVER RD,two-family,2025-10-21,925000,U,17,False
+0219,Fort Lee Boro,3352,3,C1616,100 OLD PALISADE RD.#1616,condo,2025-05-29,390000,U,33,True
+0219,Fort Lee Boro,3560,2,,1640 MAPLE ST.,single-family,2025-12-02,532500,U,32,False
+0219,Fort Lee Boro,3652,1,C1431,1431 JOHN ST. BLDG. #12,condo,2026-06-12,646000,U,04,False
+0219,Fort Lee Boro,4453,1,,502 LEWIS ST.,single-family,2026-06-25,999995,U,36,False
+0220,Franklin Lakes Boro,2513,3,,795 OLD MILL ROAD,two-family,2025-07-15,998000,U,05,True
+0220,Franklin Lakes Boro,1607.5,2,,408 SADDLE BACK TRAIL,single-family,2026-04-29,2750000,U,29,False
+0221,Garfield City,210,5,,436 VAN BUSSUM AVE,two-family,2025-01-08,400000,U,10,True
+0221,Garfield City,125,1,,395 MAC ARTHUR AVE,two-family,2025-03-26,560000,U,10,True
+0221,Garfield City,119.3,293,,17 GARDEN CT N,single-family,2025-06-18,780000,U,07,True
+0221,Garfield City,98,83,,162 GASTON AVE,two-family,2026-02-09,750000,U,04,False
+0222,Glen Rock Boro,26,4,,20 LEHIGH PL.,single-family,2025-05-23,1440000,U,36,True
+0222,Glen Rock Boro,94,10,,56 ROXBURY PL.,single-family,2025-06-16,1335000,U,36,True
+0223,Hackensack City,71,3,,76 CAMPBELL AVE,single-family,2024-06-12,500000,U,10,False
+0223,Hackensack City,540,8,C00G7,20 JEFFERSON ST.,condo,2024-12-10,225000,U,06,True
+0223,Hackensack City,603,3,,122 DAVIS AVE,single-family,2025-07-09,610000,U,36,True
+0223,Hackensack City,139,1,,55 ROWLAND AVE,single-family,2025-09-19,599900,U,36,True
+0223,Hackensack City,50,18,,99 TROAST ST,two-family,2025-10-01,630000,U,36,False
+0223,Hackensack City,615,26,,131 ALLEN ST,single-family,2025-10-10,875000,U,36,False
+0223,Hackensack City,77,11.1,,123 KANSAS ST,two-family,2025-10-22,700000,U,36,False
+0223,Hackensack City,577,35,,189 HERMAN ST,single-family,2025-10-27,705000,U,36,False
+0223,Hackensack City,439,6,,383 HAYNES ST,two-family,2025-10-30,790000,U,36,False
+0224,Harrington Park Boro,706,9,,33 GUY ST,single-family,2024-06-14,780000,U,07,False
+0224,Harrington Park Boro,406,7,,355 LYNN ST,single-family,2024-07-08,1235000,U,07,False
+0224,Harrington Park Boro,726,4,,68 BLAUVELT DR,single-family,2025-01-31,1049000,U,10,True
+0224,Harrington Park Boro,501.3,8,CE209,"20 BLANCH AVE, UNIT 209",condo,2025-03-12,389000,U,10,True
+0224,Harrington Park Boro,406,18,,242 BROOK ST,single-family,2025-10-07,995000,U,31,False
+0225,Hasbrouck Heights Boro,83,30,,210 BELL AVE,single-family,2024-08-21,575000,U,31,False
+0227,Hillsdale Boro,1114,4.3,,32 SUMMIT AVE,single-family,2024-07-01,1300000,U,33,False
+0227,Hillsdale Boro,1614,7,,33 DWIGHT AVE,single-family,2024-08-12,700000,U,10,False
+0227,Hillsdale Boro,1116,6,,23 CEDAR ST,single-family,2024-10-08,655000,U,07,True
+0227,Hillsdale Boro,1524,2,,168 KNICKERBOCKER AV,single-family,2025-05-27,720000,U,10,True
+0227,Hillsdale Boro,1416,6,,7 CONKLIN AVE,single-family,2025-08-14,1221000,U,36,True
+0227,Hillsdale Boro,720,19,,17 CHERRY PLACE,single-family,2026-05-28,1215000,U,10,False
+0229,Leonia Boro,501,22,C0006,537 GRAND AVE,condo,2025-02-27,370000,U,17,True
+0231,Lodi Boro,143,24,,46 MITCHELL ST,single-family,2024-06-25,515000,U,10,False
+0231,Lodi Boro,125.1,2,,3 BARBARA CT,single-family,2024-06-26,560900,U,10,False
+0231,Lodi Boro,137,4,C0003,266 GARIBALDI AVE,condo,2024-07-01,415000,U,10,False
+0231,Lodi Boro,6,59,,141 WESTERVELT PL,three-family,2024-07-08,870000,U,10,False
+0231,Lodi Boro,121,47,,249 PATERSON AVE,single-family,2024-08-21,350000,U,26,False
+0231,Lodi Boro,119,15,,286 UNION ST,two-family,2025-04-04,563000,U,04,True
+0231,Lodi Boro,68,42.1,,216 CORABELLE AVE,two-family,2025-09-16,510000,U,26,True
+0232,Lyndhurst Twp,4,2,,112 RUTHERFORD AVENUE,single-family,2026-04-03,535000,U,07,False
+0236,Montvale Boro,202,5,,3 LARK LANE,single-family,2024-08-08,1310000,U,07,False
+0236,Montvale Boro,702,37.5,C118D,118D NO.KINDERKAMACK RD.,condo,2024-08-13,581000,U,10,False
+0236,Montvale Boro,1702,5,,17 HILLCREST AVE,single-family,2024-12-13,550000,U,10,True
+0236,Montvale Boro,2601,32.1,C0045,45 BOXWOOD LANE,condo,2025-09-30,1250000,U,26,True
+0238,New Milford Boro,1507,7,,253 GRAND ST,single-family,2025-06-10,670000,U,33,True
+0238,New Milford Boro,411,18,,352 BIRCHWOOD RD,single-family,2025-12-10,535000,U,33,False
+0238,New Milford Boro,202,29,,1093 SHERIDAN ST,single-family,2026-01-02,1363000,U,36,False
+0238,New Milford Boro,202,2,,362 FLORAL CT,single-family,2026-03-10,1187500,U,36,False
+0238,New Milford Boro,704,13,,478 LUHMANN DR,single-family,2026-04-23,1460000,U,36,False
+0238,New Milford Boro,205,13,,1122 KORFITSEN RD,single-family,2026-05-08,790000,U,10,False
+0240,Northvale Boro,411,30,,433 WEST AVE.,single-family,2024-12-02,650000,U,10,True
+0240,Northvale Boro,101,14,,449 ANDRE AVE,single-family,2024-12-16,705000,U,10,True
+0242,Oakland Boro,4901,8,,11 LOYOLA PL,single-family,2026-01-16,730000,U,17,False
+0243,Old Tappan Boro,2708,6.4,,10 HOVERMAN ROAD,single-family,2024-07-24,2199000,U,07,False
+0244,Oradell Boro,505,1,,862 BATTEL PLACE,single-family,2025-03-05,1325000,U,07,True
+0245,Palisades Park Boro,301,19,,465 1ST ST,single-family,2025-04-22,999000,U,26,True
+0246,Paramus Boro,4701,9.1,C0015,20 SKYE DRIVE,condo,2025-01-16,1100000,U,07,True
+0246,Paramus Boro,6603,9,,424 RIDGEWOOD AVE,single-family,2025-02-27,2050000,U,07,True
+0246,Paramus Boro,3814,9,,275 ADDISON PL,single-family,2025-03-19,2000000,U,07,True
+0246,Paramus Boro,5608,23,,488 WILSON AVENUE,single-family,2025-03-31,2150000,U,07,True
+0246,Paramus Boro,7202,9,,681 TERRACE DR,single-family,2025-04-03,2200000,U,07,True
+0246,Paramus Boro,2603,3,,158 LAWRENCE DR,single-family,2025-04-16,2200000,U,07,True
+0246,Paramus Boro,4606,22,,229 DIANE PLACE,single-family,2025-04-17,2550000,U,07,True
+0246,Paramus Boro,3707,12,,295 HAYWOOD DR,single-family,2025-04-28,2200000,U,07,True
+0246,Paramus Boro,6508,8,,259 DREW AVENUE,single-family,2025-05-01,2300000,U,07,True
+0246,Paramus Boro,5508,10.5,,391 HARRISON STREET,single-family,2026-01-02,2600000,U,07,False
+0247,Park Ridge Boro,902,4,,2 DENA COURT,single-family,2024-09-26,999000,U,07,False
+0249,Ridgefield Boro,106,2,,554 ELM AVE,single-family,2025-01-21,765000,U,32,True
+0249,Ridgefield Boro,109,4,,795 KINGSLAND A,single-family,2026-04-27,775000,U,25,False
+0250,Ridgefield Park Village,134.1,11,C0205,89-93 TEANECK RD UNIT B5,condo,2024-07-11,255000,U,10,False
+0250,Ridgefield Park Village,49,4,,328 MAIN ST,single-family,2024-09-24,650000,U,07,False
+0250,Ridgefield Park Village,45,20,,45 HACKENSACK AVE,single-family,2024-10-10,800000,U,07,True
+0250,Ridgefield Park Village,38,19,,124 GRAND AVE,single-family,2025-01-28,710000,U,07,True
+0250,Ridgefield Park Village,124,11,,188 TEANECK ROAD,single-family,2025-02-06,350000,U,31,True
+0250,Ridgefield Park Village,137,18,,10 SOUTH ST,single-family,2025-02-28,530000,U,07,True
+0250,Ridgefield Park Village,104,8,,120 MAIN ST,single-family,2025-07-10,600000,U,07,True
+0251,Ridgewood Village,1405,1,,775 UPPER BLVD,single-family,2024-05-10,1075000,U,07,False
+0251,Ridgewood Village,2907,13,,494 NORTHERN PKWY.,single-family,2024-05-22,895000,U,26,False
+0251,Ridgewood Village,1503,4,,68 FAIRMOUNT RD,single-family,2024-06-12,1100000,U,07,False
+0251,Ridgewood Village,2905,21,,224 MULBERRY PL,single-family,2024-06-21,1250000,U,07,False
+0251,Ridgewood Village,4007,18,,166 HOPE ST,single-family,2024-06-21,850000,U,26,False
+0251,Ridgewood Village,4008,1,,348 EVERGREEN PL,two-family,2024-06-21,1115000,U,07,False
+0251,Ridgewood Village,1305,3,,224 HAMILTON ROAD,single-family,2024-06-25,1725000,U,07,False
+0251,Ridgewood Village,2402,1,,338 W RIDGEWOOD AVE,single-family,2024-06-26,1625000,U,07,False
+0251,Ridgewood Village,3003,63,,416 OXFORD CT.,single-family,2024-06-26,1074000,U,26,False
+0251,Ridgewood Village,2204,17,,71 WASHINGTON PL,two-family,2024-06-26,1255000,U,07,False
+0251,Ridgewood Village,2501,4,,396 GODWIN AVE,single-family,2024-07-11,1268000,U,07,False
+0251,Ridgewood Village,2503,8,,148 CLAREMONT RD,single-family,2024-07-11,1652000,U,07,False
+0251,Ridgewood Village,3402,13,,565 FAIRWAY RD,single-family,2024-07-15,2000000,U,07,False
+0251,Ridgewood Village,4401,25,,478 S PLEASANT AVE,single-family,2024-07-17,650000,U,26,False
+0251,Ridgewood Village,2317,9,,282 CEDARCROFT RD,single-family,2024-07-25,765000,U,07,False
+0251,Ridgewood Village,4904,4,,450 VAN EMBURGH AVE,single-family,2024-08-05,1250000,U,07,False
+0251,Ridgewood Village,2707,9,,216 HEMPSTEAD RD,single-family,2024-08-10,1510000,U,07,False
+0251,Ridgewood Village,1812,8,,314 N MONROE ST,single-family,2024-08-14,1325700,U,07,False
+0251,Ridgewood Village,4707,23,,481 W SADDLE RIVER RD,single-family,2024-08-16,730000,U,07,False
+0251,Ridgewood Village,4315,4,,333 JAMES ST,single-family,2024-08-19,1275000,U,07,False
+0251,Ridgewood Village,3105,29,,445 VAN BUREN ST,single-family,2024-08-28,980000,U,07,False
+0251,Ridgewood Village,5001,19,,914 ELAINE TERR,single-family,2024-09-05,1400000,U,07,False
+0251,Ridgewood Village,4404,4,,521 AMSTERDAM AVE,single-family,2024-09-12,1110000,U,07,False
+0251,Ridgewood Village,5001,4,,356 JEFFERSON ST,single-family,2024-09-17,1350000,U,07,False
+0251,Ridgewood Village,4013,6,,441 HAWTHORNE PL.,single-family,2024-09-18,2125000,U,07,False
+0251,Ridgewood Village,3403,23,,625 WALL ST.,single-family,2024-09-25,1399000,U,07,False
+0251,Ridgewood Village,1411,1,,94 SHERWOOD RD,single-family,2024-09-25,1170000,U,07,False
+0251,Ridgewood Village,1906,7,,414 N MAPLE AVE,single-family,2024-09-30,700000,U,07,False
+0251,Ridgewood Village,3505,29,,85 PERSHING AVE,single-family,2024-10-25,1510000,U,07,True
+0251,Ridgewood Village,1302,10,,377 BEVERIDGE RD.,single-family,2024-10-28,1750000,U,07,True
+0251,Ridgewood Village,1302,4,,392 HAMILTON RD,single-family,2024-10-30,1572000,U,07,True
+0251,Ridgewood Village,4103,16.1,,329 S MAPLE AVE,single-family,2024-11-18,1275000,U,07,True
+0251,Ridgewood Village,4311,5,,624 ALBERT PL,single-family,2024-12-02,946000,U,07,True
+0251,Ridgewood Village,4003,25,,19 LIBERTY ST,single-family,2025-04-30,950000,U,26,True
+0251,Ridgewood Village,2606,3,,286 MOUNTAIN AVE,single-family,2025-05-20,3490000,U,05,True
+0251,Ridgewood Village,4007,35,,65 S MAPLE AVE,single-family,2026-01-28,881000,U,32,False
+0253,River Vale Twp,1402,15,,613 BRIAN CT,single-family,2024-09-17,900000,U,10,False
+0253,River Vale Twp,1902.3,14,,875 WESTWOOD AVE,single-family,2025-07-08,999999,U,25,True
+0261,Tenafly Boro,2304,18,,203 LEROY ST,single-family,2024-06-24,2000000,U,07,False
+0261,Tenafly Boro,603,15,,122 PALMER AVE,single-family,2024-07-12,920000,U,10,False
+0261,Tenafly Boro,3101,2,,96  BUCKINGHAM RD,single-family,2024-10-11,4672000,U,29,True
+0261,Tenafly Boro,1001,1,,454 TENAFLY RD,single-family,2025-01-09,680000,"U, later record N",04,True
+0261,Tenafly Boro,2002,19,,125 OAK ST,single-family,2025-07-23,2000000,U,26,True
+0261,Tenafly Boro,1901,9,,24 WESTERVELT AVE,single-family,2026-03-04,1700000,U,26,False
+0263,Upper Saddle River Boro,509,3,,18 ACKERSON ST,single-family,2024-12-12,1100000,U,26,True
+0264,Waldwick Boro,163.8,15.18,,4 KING STREET,single-family,2025-05-01,750000,U,04,True
+0269,Wood-Ridge Boro,276,7,,157 MADISON ST,single-family,2024-09-12,440000,U,10,False
+0270,Wyckoff Twp,377,63.1,,546 LONG DRIVE,single-family,2024-06-12,1653000,U,07,False
+0270,Wyckoff Twp,234,1,,440 CLINTON AVE,single-family,2024-06-13,1081000,U,07,False
+0270,Wyckoff Twp,430,19,,810 HIGHVIEW DR,single-family,2024-06-25,1450000,U,07,False
+0270,Wyckoff Twp,208,84.1,,8 EDGEWOOD AVE,single-family,2024-07-09,650000,U,07,False
+0270,Wyckoff Twp,430,13,,747 FREDERICK CT,single-family,2024-07-10,1225000,U,07,False
+0270,Wyckoff Twp,247,9,,586 OVERLOOK DR,single-family,2024-07-17,777000,U,07,False
+0270,Wyckoff Twp,511,13,,532 SPENCER DR,single-family,2024-07-25,807000,U,07,False
+0701,Belleville Twp,1305,7,,120 HECKEL STREET,single-family,2024-06-21,350000,U,24,False
+0701,Belleville Twp,8901,10,,90 JORALEMON STREET,single-family,2024-07-16,670000,U,26,False
+0701,Belleville Twp,506,7,C0003,"64 WATSESSING AVE,#3",condo,2024-07-31,400000,U,05,False
+0701,Belleville Twp,3801,3,,11 HICKORY COURT,single-family,2024-08-22,460000,"U, later record N",05,False
+0701,Belleville Twp,7105,6,,418 DE WITT AVENUE,single-family,2024-09-30,465000,U,07,False
+0701,Belleville Twp,4703,18,,40 DAWSON STREET,single-family,2024-10-07,605000,U,07,True
+0701,Belleville Twp,6902,23,,225 JORALEMON STREET,two-family,2024-10-15,835000,U,07,True
+0701,Belleville Twp,7402,16,,19 CHURCH TERRACE,single-family,2024-11-12,390000,U,07,True
+0701,Belleville Twp,1305,41,,370 NO. TENTH STREET,three-family,2024-11-25,700000,U,07,True
+0701,Belleville Twp,6905,2,,212 DE WITT AVENUE,single-family,2024-11-26,525000,U,10,True
+0701,Belleville Twp,5902,51,,41 NEW STREET,single-family,2024-11-26,560000,U,07,True
+0701,Belleville Twp,2102,11,,302 BELMONT AVENUE,three-family,2024-12-06,860000,U,07,True
+0701,Belleville Twp,8404,5,,61-63 CARMER AVENUE,four-family,2024-12-12,1166000,U,07,True
+0701,Belleville Twp,1405,8,,84 MAGNOLIA STREET,four-family,2024-12-16,728000,U,07,True
+0701,Belleville Twp,701,7,C0074,730 MILL STREET UNIT F-8,condo,2024-12-17,350000,U,07,True
+0701,Belleville Twp,5903,25,,157 UNION AVENUE,two-family,2024-12-26,520000,U,07,True
+0701,Belleville Twp,7907,1,,19 MALONE AVENUE,single-family,2024-12-30,469000,U,07,True
+0701,Belleville Twp,5903,26,,155 UNION AVENUE,single-family,2024-12-30,400000,U,07,True
+0701,Belleville Twp,2106,3,,10-12 NO. EIGHTH STREET,two-family,2025-01-08,745000,U,07,True
+0701,Belleville Twp,701,7,C0045,750 MILL STREET UNIT D-3,condo,2025-01-09,375000,U,07,True
+0701,Belleville Twp,5503,16,,47 ADELAIDE STREET,single-family,2025-01-15,481000,U,07,True
+0701,Belleville Twp,2102,18,,95 WATCHUNG AVENUE,single-family,2025-01-16,470000,U,07,True
+0701,Belleville Twp,7202,18,,123 CREST DRIVE,single-family,2025-01-28,580000,U,07,True
+0701,Belleville Twp,2105,4,,14 NO. NINTH STREET,two-family,2025-01-30,810000,U,07,True
+0701,Belleville Twp,4901,5,,503 GREYLOCK PARKWAY,single-family,2025-02-03,625000,U,07,True
+0701,Belleville Twp,7202,34,,280 GREYLOCK PARKWAY,single-family,2025-02-13,360000,U,07,True
+0701,Belleville Twp,602,10,,91 HARRISON STREET,two-family,2025-02-16,790000,U,07,True
+0701,Belleville Twp,1501,37,,13-15 CUOZZO STREET,two-family,2025-02-18,759100,U,07,True
+0701,Belleville Twp,6404,32,,86 ADELAIDE STREET,single-family,2025-02-24,500000,U,07,True
+0701,Belleville Twp,6501,23,,374 GREYLOCK PARKWAY,three-family,2025-03-11,885000,U,07,True
+0701,Belleville Twp,2601,21,,313 FRANKLIN AVENUE,single-family,2025-03-14,476000,U,07,True
+0701,Belleville Twp,7902,9,,39 DIVISION AVENUE,single-family,2025-03-23,592000,U,07,True
+0701,Belleville Twp,2802,38,,146 LIBERTY AVENUE,single-family,2025-03-24,455000,U,07,True
+0701,Belleville Twp,5006,2,C0006,204 PASSAIC AVENUE UNIT-6,condo,2025-03-25,500000,U,07,True
+0701,Belleville Twp,3503,20,,3 MELWEX STREET,single-family,2025-03-26,580000,U,07,True
+0701,Belleville Twp,106,7,C0004,52 HECKEL STREET UNIT 201,condo,2025-03-26,345000,U,07,True
+0701,Belleville Twp,1403,33,,61 MAGNOLIA STREET,two-family,2025-03-27,600000,U,07,True
+0701,Belleville Twp,8103,29,,131 BEECH STREET,single-family,2025-03-28,540000,U,07,True
+0701,Belleville Twp,2405,5,,22 SMALLWOOD AVENUE,single-family,2025-03-28,499000,U,07,True
+0701,Belleville Twp,5204,39,,298 BELLEVILLE AVENUE,two-family,2025-04-01,660000,U,07,True
+0701,Belleville Twp,1605,7,,657 MILL STREET,single-family,2025-04-03,465000,U,07,True
+0701,Belleville Twp,3504,59,,63 MELWEX STREET,single-family,2025-04-10,625000,U,07,True
+0701,Belleville Twp,604,6,,66 HARRISON STREET,single-family,2025-04-11,460000,U,07,True
+0701,Belleville Twp,5204,37,,1 CEDAR HILL AVENUE,three-family,2025-04-17,620000,U,07,True
+0701,Belleville Twp,7003,31,,19 LINDEN AVENUE,two-family,2025-04-22,651000,U,07,True
+0701,Belleville Twp,7302,5,,152 WHITE OAK TERRACE,single-family,2025-05-02,620000,U,07,True
+0701,Belleville Twp,4301,47,,544 JORALEMON STREET,three-family,2025-05-02,790000,U,07,True
+0701,Belleville Twp,2802,12,,52 DOROTHEA TERRACE,single-family,2025-05-14,587920,U,10,True
+0701,Belleville Twp,8001,21,,15 BREMOND STREET,single-family,2025-05-27,600000,U,06,True
+0701,Belleville Twp,1002,18,C0167,725 JORALEMON ST UNIT 167,condo,2025-05-28,235000,U,05,True
+0701,Belleville Twp,5301,22,,33 MAIER STREET,single-family,2025-05-29,555000,U,07,True
+0701,Belleville Twp,6904,9,,182 DE WITT AVENUE,single-family,2025-06-06,543000,U,07,True
+0701,Belleville Twp,2602,11,,51-53 BERKELEY AVENUE,single-family,2025-06-06,550000,"U, later record N",05,True
+0701,Belleville Twp,5902,23,,76-78 MT. PROSPECT AVENUE,two-family,2025-06-10,750000,U,07,True
+0701,Belleville Twp,8803,12,,334 CORTLANDT STREET,single-family,2025-06-11,560000,U,07,True
+0701,Belleville Twp,3602,21,C0015,511 FRANKLIN AVENUE U-C4,condo,2025-06-18,230000,U,05,True
+0701,Belleville Twp,9601,29,,105 RALPH STREET,single-family,2025-06-26,499000,U,07,True
+0701,Belleville Twp,6201,6,,183 CEDAR HILL AVENUE,single-family,2025-06-27,650000,U,07,True
+0701,Belleville Twp,7601,1,,132 WILLIAM STREET,three-family,2025-07-04,849000,U,07,True
+0701,Belleville Twp,6402,1,,365 LITTLE STREET,single-family,2025-07-07,565000,U,07,True
+0701,Belleville Twp,6002,11,,98 CEDAR HILL AVENUE,two-family,2025-07-08,805000,U,07,True
+0701,Belleville Twp,7103,20,,20 AGNES STREET,single-family,2025-07-09,530000,U,07,True
+0701,Belleville Twp,2004,7,,52 EUGENE PLACE,single-family,2025-07-10,469000,U,07,True
+0701,Belleville Twp,7402,3,,10 BRIDGE STREET,single-family,2025-07-18,495000,U,07,True
+0701,Belleville Twp,3402,11,,68 CHARLES STREET,single-family,2025-07-18,480000,U,07,True
+0701,Belleville Twp,506,9,,74-76 WATSESSING AVENUE,single-family,2025-07-22,568000,U,07,True
+0701,Belleville Twp,1301,16,,71 HONISS STREET,two-family,2025-07-29,660000,U,07,True
+0701,Belleville Twp,4402,5.1,,70 GLESS AVENUE,single-family,2025-07-31,700000,U,07,True
+0701,Belleville Twp,1701,2,,692 MILL STREET,three-family,2025-08-04,850000,U,07,True
+0701,Belleville Twp,7404,12,,111 DOW STREET,single-family,2025-08-14,399000,U,07,True
+0701,Belleville Twp,403,22,,62 NAPLES AVENUE,two-family,2025-08-14,540000,U,07,True
+0701,Belleville Twp,106,3,,38 HECKEL STREET,single-family,2025-08-15,480000,U,07,True
+0701,Belleville Twp,5601,31,,115 BELMOHR STREET,single-family,2025-08-15,615000,U,07,True
+0701,Belleville Twp,107,6,,84 HECKEL STREET,single-family,2025-08-15,310000,U,07,True
+0701,Belleville Twp,8004,30,,167 LINDEN AVENUE,two-family,2025-08-18,850000,U,07,True
+0701,Belleville Twp,8703,24,,127 STEPHENS STREET,single-family,2025-08-22,670000,U,07,True
+0701,Belleville Twp,102,16,,61 HECKEL STREET,three-family,2025-08-25,670000,U,07,True
+0701,Belleville Twp,1902,13,,233 FAIRWAY AVENUE,single-family,2025-09-03,550000,U,07,True
+0701,Belleville Twp,2602,23,,17 BERKELEY AVENUE,single-family,2025-09-11,543500,U,07,True
+0701,Belleville Twp,4406,26,,3 MEMPHIS AVENUE,two-family,2025-09-16,460000,U,07,True
+0701,Belleville Twp,7005,13,,79 MALONE AVENUE,single-family,2025-09-18,530000,U,07,True
+0701,Belleville Twp,7904,1,,59 MALONE AVENUE,two-family,2025-09-25,795000,U,07,True
+0701,Belleville Twp,4602,26,,17 GARDEN AVENUE,single-family,2025-10-08,565000,U,07,False
+0701,Belleville Twp,6502,2,,114 ADELAIDE STREET,single-family,2025-10-09,615000,U,07,False
+0701,Belleville Twp,8101,46,,137 BREMOND STREET,single-family,2025-10-21,600000,U,07,False
+0701,Belleville Twp,5204,37,,1 CEDAR HILL AVENUE,three-family,2025-11-17,800000,U,07,False
+0701,Belleville Twp,1903,23,,149 CARPENTER STREET,single-family,2025-11-25,600000,U,07,False
+0701,Belleville Twp,8204,7,,128 FLOYD STREET,two-family,2025-12-01,750000,U,07,False
+0701,Belleville Twp,2802,39,,150 LIBERTY AVENUE,single-family,2025-12-02,560000,U,07,False
+0701,Belleville Twp,504,16,,81 WATSESSING AVENUE,single-family,2025-12-05,580000,U,07,False
+0701,Belleville Twp,107,15,,17 JERALDO STREET,two-family,2025-12-05,810000,U,07,False
+0701,Belleville Twp,3402,27,,55 CENTER STREET,single-family,2025-12-08,350000,U,07,False
+0701,Belleville Twp,5901,35,,31 MT. PROSPECT AVENUE,single-family,2025-12-12,463500,U,07,False
+0701,Belleville Twp,7105,13,,436 DE WITT AVENUE,single-family,2025-12-12,540000,U,07,False
+0701,Belleville Twp,8302,36,,192 BEECH STREET,single-family,2025-12-16,635000,U,07,False
+0701,Belleville Twp,5504,3,,6 BELMOHR STREET,single-family,2025-12-17,649000,U,07,False
+0701,Belleville Twp,6802,10,,32 DE WITT AVENUE,three-family,2025-12-18,515000,U,07,False
+0702,Bloomfield Twp,731,27,,130 NORTH SPRING STREET,four-family,2024-06-27,705000,U,10,False
+0702,Bloomfield Twp,827,8,,18 BARBARA STREET,single-family,2024-09-19,500000,U,10,False
+0702,Bloomfield Twp,1111,37,,126 BYRD AVENUE,single-family,2024-10-25,615000,U,10,True
+0702,Bloomfield Twp,427,39,,139 WEAVER AVENUE,single-family,2024-11-12,390000,U,08,True
+0702,Bloomfield Twp,9,5,,155 AMPERE PARKWAY,single-family,2024-11-15,520000,U,10,True
+0702,Bloomfield Twp,1173,61,,60 MOUNTAIN AVENUE,single-family,2024-11-27,620000,U,10,True
+0702,Bloomfield Twp,1086,36,,13 MORLEY LANE,single-family,2024-12-12,730000,U,10,True
+0702,Bloomfield Twp,194,9,,11 EVERGREEN AVENUE,three-family,2025-11-20,987500,U,36,False
+0702,Bloomfield Twp,38,40,,42 LA FRANCE AVENUE,two-family,2025-12-09,565000,U,36,False
+0702,Bloomfield Twp,1263,16,,96 WEST PASSAIC AVENUE,single-family,2025-12-22,861000,U,36,False
+0702,Bloomfield Twp,1293,137,,41 BRYANT AVENUE,single-family,2026-01-05,615000,U,36,False
+0702,Bloomfield Twp,6,28,,159 NORTH FIFTEENTH ST,two-family,2026-01-06,765000,U,36,False
+0702,Bloomfield Twp,825,32,,47 ELSTON STREET,single-family,2026-01-09,640018,U,36,False
+0702,Bloomfield Twp,156,48,,106 ORANGE STREET,two-family,2026-01-12,715000,U,36,False
+0702,Bloomfield Twp,1204,100,,15 CAROL PLACE,single-family,2026-01-22,735000,U,07,False
+0702,Bloomfield Twp,11,1,,5 GROVE STREET,single-family,2026-04-23,600000,U,07,False
+0703,Caldwell Boro,57.1,1.11,,8 PARKWAY WEST,single-family,2025-04-11,428000,U,32,True
+0704,Cedar Grove Twp,150,45,,424 RIDGE ROAD,single-family,2024-07-23,620000,U,07,False
+0704,Cedar Grove Twp,311,16,,45 VINCENT ROAD,single-family,2024-08-01,1350000,U,07,False
+0704,Cedar Grove Twp,27,42,,63 OVERLOOK ROAD,single-family,2024-12-05,820000,U,07,True
+0705,East Orange City,210,7,,8 HAWTHORNE PL.,single-family,2024-07-10,225000,U,19,False
+0705,East Orange City,260,14,,257 NO. GROVE ST.,three-family,2024-07-18,810000,U,07,False
+0705,East Orange City,880,40,,188 BRIGHTON AVE.,single-family,2024-07-26,520000,U,07,False
+0705,East Orange City,410,41,,112 SO. ARLINGTON AVE.,three-family,2024-07-29,310000,U,19,False
+0705,East Orange City,761,7.2,,32 LINDSLEY PL.,single-family,2024-08-01,335000,U,07,False
+0705,East Orange City,804,17,,75 WASHINGTON ST.,single-family,2024-08-19,365000,U,19,False
+0705,East Orange City,93,6,,65 ELLINGTON ST.,three-family,2024-08-19,700000,U,07,False
+0705,East Orange City,752,3.5,,362 ELMWOOD AVE.,single-family,2024-09-06,320000,U,19,False
+0705,East Orange City,752,3,,346 ELMWOOD AVE,single-family,2024-09-18,306000,U,07,False
+0705,East Orange City,772,19,,78 CRAWFORD ST.,two-family,2024-09-19,550000,U,07,False
+0705,East Orange City,250,20,,78 NO. ARLINGTON AVE.,four-family,2024-10-08,725500,U,07,True
+0705,East Orange City,491,9,,291 SO. CLINTON ST.,three-family,2024-10-08,507000,U,07,True
+0705,East Orange City,891,2,,633 THOMAS BLVD,two-family,2024-10-21,560000,U,16,True
+0705,East Orange City,292,5,,287 NO. MAPLE AVE.,two-family,2024-10-24,580000,U,07,True
+0705,East Orange City,901,31,C002,13 HAYWARD STREET,condo,2024-11-05,270000,U,07,True
+0705,East Orange City,752,29.1,,57 WAYNE AVE.,single-family,2024-12-09,425000,U,19,True
+0705,East Orange City,736,23,,40 IRVING ST,single-family,2024-12-18,330000,U,07,True
+0705,East Orange City,561,16,,62 MORRIS ST.,two-family,2024-12-19,240000,U,24,True
+0705,East Orange City,217,45,,95 WATSON AVE.,single-family,2024-12-20,510000,U,07,True
+0705,East Orange City,280,2,C169,"60 PKWY DR., E. APT 2DD",condo,2024-12-20,125000,U,07,True
+0705,East Orange City,533,3,,67 AMHERST ST.,three-family,2024-12-23,582500,"U, later record N",04|19,True
+0705,East Orange City,563,17,C035,276 PROSPECT ST. UNIT 5E,condo,2025-01-21,146500,U,07,True
+0705,East Orange City,671,6,,53 WASHINGTON TERR.,single-family,2025-01-31,485000,U,32,True
+0705,East Orange City,570,30.1,,448 SPRINGDALE AVE,three-family,2025-03-17,520000,U,04,True
+0705,East Orange City,55,9,,29 NO. 17TH ST.,two-family,2025-04-04,438000,U,10,True
+0705,East Orange City,442,4.1,,53 RHODE ISLAND AVE.,single-family,2025-04-11,500000,U,32,True
+0705,East Orange City,774,3,,107 BEDFORD ST.,single-family,2025-04-21,390000,U,07,True
+0705,East Orange City,56,5,,19 NO. 18TH ST.,three-family,2025-04-30,545000,U,19,True
+0705,East Orange City,462,21,,516 NORWOOD ST.,two-family,2025-05-12,495000,U,32,True
+0705,East Orange City,146,16,,43 NO. 22ND ST.,two-family,2025-05-20,654000,U,32,True
+0705,East Orange City,71,40,,158 NO. 18TH ST.,three-family,2025-05-23,599000,U,33,True
+0705,East Orange City,54,30,,34 NO. 17TH ST.,three-family,2025-06-10,675000,U,32,True
+0705,East Orange City,56,30.2,,91 WILLIAM ST.,two-family,2025-06-12,750000,U,32,True
+0705,East Orange City,490,42,,260 SO. CLINTON ST,single-family,2025-06-27,480000,U,33,True
+0705,East Orange City,261,19,,197 NO. MAPLE AVE,two-family,2025-06-30,820000,"U, later record N",04,True
+0705,East Orange City,442,3.2,,139 FREEMAN AVE.,single-family,2025-07-15,435000,U,19,True
+0705,East Orange City,761,4.4,,54-56 LINDSLEY PL.,four-family,2025-09-12,960000,U,26,True
+0705,East Orange City,54,31,,32 NO. 17TH ST.,three-family,2025-10-11,625000,U,07,False
+0705,East Orange City,260,34,,182 NO. MAPLE AVE.,single-family,2025-12-05,390000,U,26,False
+0705,East Orange City,455,1,,38 MOUNTAINVIEW AVE.,single-family,2026-01-23,390000,U,26,False
+0705,East Orange City,471,28,,441 SO. CLINTON ST,two-family,2026-04-24,620000,U,26,False
+0706,Essex Fells Boro,6.3,22,,274 FELLS RD,single-family,2024-07-19,1430000,U,07,False
+0706,Essex Fells Boro,3.2,2,,75 DEVON ROAD,single-family,2025-03-14,3350000,U,07,True
+0706,Essex Fells Boro,7.1,1,,51 FOREST WAY,single-family,2025-04-25,2100000,U,32,True
+0706,Essex Fells Boro,8.2,1,,57 OVAL ROAD,single-family,2025-04-28,2100000,U,32,True
+0706,Essex Fells Boro,11.2,6,,24 MAPLE LANE,single-family,2025-06-16,950000,U,32,True
+0707,Fairfield Twp,4801,9,,111-113 ROUTE 46,single-family,2024-06-05,520000,U,24,False
+0707,Fairfield Twp,4101,11,,241 HOLLYWOOD AVENUE,single-family,2024-07-01,650000,U,10,False
+0707,Fairfield Twp,4006,19,,24 BIRCHTREE DR,single-family,2024-10-04,700000,U,10,True
+0707,Fairfield Twp,4608,31,,28 HENNING DRIVE,single-family,2024-10-24,650000,U,10,True
+0707,Fairfield Twp,3005,3,,9 CLEARY PLACE,single-family,2024-11-18,590000,U,07,True
+0707,Fairfield Twp,3503,15,,26 STAG TRAIL,single-family,2025-03-21,950000,U,07,True
+0707,Fairfield Twp,903,10,,11 LAUREL PLACE,single-family,2025-05-27,480000,U,10,True
+0708,Glen Ridge Boro,27,11,,23 MIDLAND AVENUE,single-family,2024-09-26,470000,U,26,False
+0708,Glen Ridge Boro,103,24,C0001,"64 ESSEX STREET,UNIT 2",condo,2025-04-02,975000,U,26,True
+0708,Glen Ridge Boro,35,1,,1 HAMILTON ROAD,single-family,2025-05-12,999000,U,32,True
+0709,Irvington Twp,378,1,,113 LAUREL AVE.,three-family,2025-01-03,500000,U,19,True
+0709,Irvington Twp,76,40,,389 VERMONT AVE.,single-family,2025-01-31,420000,U,07,True
+0709,Irvington Twp,351,46,,40 HARDING TERR.,single-family,2025-02-05,420000,U,10,True
+0709,Irvington Twp,343,9,,21 38TH STREET,three-family,2025-02-06,410000,U,10,True
+0709,Irvington Twp,16,84,,185 HILLSIDE TERR.,single-family,2025-03-07,290000,U,26,True
+0709,Irvington Twp,240,80,,125 WEBSTER ST.,two-family,2025-04-10,430000,U,19,True
+0709,Irvington Twp,301,5,,26 UNION PL.,two-family,2025-04-24,650000,U,10,True
+0709,Irvington Twp,210,21,,32 MAPLE AVE.,single-family,2025-05-22,390000,U,10,True
+0709,Irvington Twp,70,8,,106 MELROSE AVE.,two-family,2025-05-30,650000,U,07,True
+0709,Irvington Twp,123,23,,16 HIGHLAND TERR.,two-family,2025-06-10,390000,U,19,True
+0709,Irvington Twp,282,7,,70-72 LINCOLN PL.,single-family,2025-06-12,380000,U,19,True
+0709,Irvington Twp,240,68,,93 WEBSTER ST.,single-family,2025-06-17,483000,U,26,True
+0709,Irvington Twp,91,5,,184 LINDEN AVE.,two-family,2025-06-18,530000,U,13,True
+0709,Irvington Twp,196,12,,29-31 BERKSHIRE PL.,single-family,2025-06-30,410000,U,01,True
+0709,Irvington Twp,9,16,,977 SANFORD AVE.,three-family,2025-07-17,395000,U,10,True
+0709,Irvington Twp,49,28,,16 ALLEN ST.,three-family,2025-07-18,580000,U,10,True
+0709,Irvington Twp,356,36,,81 COOLIDGE ST.,single-family,2025-07-24,450000,U,26,True
+0709,Irvington Twp,217,10,,1105 GROVE ST.,two-family,2025-08-01,650000,U,03,True
+0709,Irvington Twp,44,22,,37-39 LENOX AVE.,three-family,2025-09-15,750000,U,29,True
+0709,Irvington Twp,318,26,,324 PARK PL.,single-family,2025-10-02,490000,U,26,False
+0709,Irvington Twp,117,9,,38 ARVERNE TERR.,two-family,2025-10-09,480000,U,29,False
+0709,Irvington Twp,267,14,,109 WELLAND AVE.,single-family,2025-10-17,320000,U,26,False
+0709,Irvington Twp,151,26,,209 21ST ST.,two-family,2025-11-10,645000,U,32,False
+0709,Irvington Twp,38,5,,39-41 RICH ST.,single-family,2025-12-19,510000,U,29,False
+0709,Irvington Twp,222,17,,1154 GROVE ST.,single-family,2026-01-09,305000,U,26,False
+0709,Irvington Twp,209,5.1,C0001,54 BRUEN AVENUE C0001,condo,2026-01-27,286000,U,26,False
+0709,Irvington Twp,163,33,,85-87 MONTGOMERY AVE,three-family,2026-02-24,715000,U,09,False
+0709,Irvington Twp,274,27,,81 AUGUSTA ST.,three-family,2026-02-26,598000,U,30,False
+0709,Irvington Twp,246,21,,25 WOLF PL.,two-family,2026-02-26,385000,U,26,False
+0709,Irvington Twp,333,14,,108 PARK PL.,single-family,2026-03-12,380000,U,10,False
+0709,Irvington Twp,49,22,,215-217 ORANGE AVE,four-family,2026-03-18,900000,U,32,False
+0709,Irvington Twp,343,11,,25 38TH ST.,three-family,2026-03-23,550000,U,19,False
+0709,Irvington Twp,94,3,,65 DELMAR PL.,two-family,2026-05-13,620000,U,13,False
+0710,Livingston Twp,700,10,,19 STONEWALL DRIVE,single-family,2024-05-17,1750000,U,29,False
+0710,Livingston Twp,4701,64,,88 W NORTHFIELD ROAD,single-family,2024-05-31,1555000,U,29,False
+0710,Livingston Twp,4601,14,,28 HAZELWOOD AVENUE,single-family,2024-06-24,810000,U,29,False
+0710,Livingston Twp,3602,9,,286 E MT PLEASANT AVENUE,single-family,2024-06-25,1075000,U,29,False
+0710,Livingston Twp,1101,34,,14 BRYANT DR,single-family,2024-06-26,1900000,U,07,False
+0710,Livingston Twp,4602,28,,22 WELLINGTON ROAD,single-family,2024-06-27,1075000,U,07,False
+0710,Livingston Twp,500,38.1,,3 MELLON PLACE,single-family,2024-07-17,2350000,U,29,False
+0710,Livingston Twp,7500,16,,67 CHESTNUT STREET,single-family,2024-07-22,2067882,U,29,False
+0710,Livingston Twp,4505,43,,132 W NORTHFIELD ROAD,single-family,2024-07-23,1100000,U,26,False
+0710,Livingston Twp,4400,7,,49 AMHERST PL,single-family,2024-07-25,750000,U,24,False
+0710,Livingston Twp,2902,5,,43 OAKWOOD AVE,single-family,2024-07-29,685000,U,10,False
+0710,Livingston Twp,7400,11,,12 CANOE BROOK DRIVE,single-family,2024-07-31,1780000,U,10,False
+0710,Livingston Twp,2100,68.4,,40 OVERLOOK ROAD,single-family,2024-08-12,2993000,U,07,False
+0710,Livingston Twp,5300,24,,10 DELLMEAD DRIVE,single-family,2024-08-17,900000,U,10,False
+0710,Livingston Twp,1800,4,,37 SCARSDALE DRIVE,single-family,2024-08-19,1399000,U,29,False
+0710,Livingston Twp,2401,7,,14 CHELSEA DRIVE,single-family,2024-08-27,2550000,U,29,False
+0710,Livingston Twp,3601,22,,11 RIDGEWOOD DR,single-family,2024-08-28,995000,U,10,False
+0710,Livingston Twp,6400,4,,19 NOTTINGHAM RD,single-family,2024-09-03,2750000,U,07,False
+0710,Livingston Twp,6001,8.2,C087,69 WINGED FOOT DRIVE,condo,2024-09-06,925000,U,10,False
+0710,Livingston Twp,2301,50,,6 BROWN COURT,single-family,2024-09-10,1800000,U,26,False
+0710,Livingston Twp,1301,4,,37 CONGRESSIONAL PKWY,single-family,2024-10-10,550000,U,26,True
+0710,Livingston Twp,107,7.1,C3412,3412 POINTE GATE DRIVE,condo,2024-10-16,610000,U,10,True
+0710,Livingston Twp,5900,23,,35 WALNUT ST,single-family,2024-10-25,925000,U,10,True
+0710,Livingston Twp,4006,5,,84 MOUNTHAVEN DR,single-family,2024-11-04,575000,U,26,True
+0710,Livingston Twp,6400,25,,3 GOODHART DRIVE,single-family,2024-11-06,1750000,U,10,True
+0710,Livingston Twp,4300,2,,53 W CEDAR ST,single-family,2024-11-19,1825000,U,07,True
+0710,Livingston Twp,3603,16,,17 BELVEDERE DR,single-family,2024-12-02,1300000,U,10,True
+0710,Livingston Twp,7100,15,,669 SO ORANGE AVE,single-family,2024-12-04,1435000,U,29,True
+0710,Livingston Twp,2907,9,,280 E CEDAR ST,single-family,2024-12-04,690000,U,26,True
+0710,Livingston Twp,6601,13,,3 ETON RD,single-family,2024-12-06,2555000,U,26,True
+0710,Livingston Twp,601,10,,14 BLACKSTONE DR,single-family,2024-12-12,1180000,U,10,True
+0710,Livingston Twp,2301,49,,8 BROWN COURT,single-family,2024-12-20,1900000,U,29,True
+0710,Livingston Twp,6101,47,C214,204 TURLINGTON COURT,condo,2024-12-31,625000,U,26,True
+0710,Livingston Twp,6602,1,,14 IROQUOIS DR,single-family,2025-01-06,1420000,U,26,True
+0710,Livingston Twp,2903,5,,35 LEE RD,single-family,2025-01-10,1575000,U,07,True
+0710,Livingston Twp,7104,3,,24 VANDERBILT DRIVE,single-family,2025-01-21,3800000,U,29,True
+0710,Livingston Twp,3203,3,,94 E CEDAR ST,single-family,2025-01-28,635000,U,26,True
+0710,Livingston Twp,5601,38,,14 LONGVIEW ROAD,single-family,2025-01-31,976000,U,07,True
+0710,Livingston Twp,2004,55,,19 TILDEN COURT,single-family,2025-02-03,750000,U,10,True
+0710,Livingston Twp,4702,11,,25 MIDWAY DR,single-family,2025-02-12,775000,U,26,True
+0710,Livingston Twp,4900,51,,81 RIDGE DRIVE,single-family,2025-02-12,905000,U,10,True
+0710,Livingston Twp,2902,20,,9 OAKWOOD AVE,single-family,2025-02-18,1125000,U,07,True
+0710,Livingston Twp,3302,16,,14 CONSUL ROAD,single-family,2025-03-03,1750000,U,26,True
+0710,Livingston Twp,1506,47,,36 CREST VIEW HILL RD,single-family,2025-03-21,800000,U,26,True
+0710,Livingston Twp,5401,9,,8 TORRANCE DR,single-family,2025-04-01,1050000,U,26,True
+0710,Livingston Twp,1501.11,4,C316,1309 TOWN CENTER WAY,condo,2025-04-17,550000,U,10,True
+0710,Livingston Twp,2400,49,,16 GRASMERE COURT,single-family,2025-04-25,3300000,U,29,True
+0710,Livingston Twp,107,7.1,C5206,5206 POINTE GATE DRIVE,condo,2025-04-25,410000,U,26,True
+0710,Livingston Twp,107,7.1,C3404,3404 POINTE GATE DRIVE,condo,2025-04-29,405000,U,26,True
+0710,Livingston Twp,2503,13,,8 WEST LAWN ROAD,single-family,2025-05-14,800000,U,26,True
+0710,Livingston Twp,6800,28,,27 COVENTRY ROAD,single-family,2025-06-04,2500000,U,10,True
+0710,Livingston Twp,204,28,,2 RAINBOW RIDGE DRIVE,single-family,2025-06-12,1810000,U,10,True
+0710,Livingston Twp,7401,17,,3 VANDERBILT DRIVE,single-family,2025-07-03,2015500,U,29,True
+0710,Livingston Twp,1505,1,,71 GLENDALE AVE,single-family,2025-07-30,1200000,U,32,True
+0710,Livingston Twp,201,2,,15 RAINBOW RIDGE DRIVE,single-family,2025-08-18,2475000,U,07,True
+0710,Livingston Twp,4100,5,,29 SPIER DR,single-family,2025-08-18,851000,U,26,True
+0710,Livingston Twp,5900,14,,3 COUNTRY CLUB ROAD,single-family,2025-09-08,705000,U,29,True
+0710,Livingston Twp,6500,1,,4 CREIGHTON DRIVE,single-family,2025-09-09,2300000,U,29,True
+0710,Livingston Twp,2104,10,,38 LAFAYETTE DRIVE,single-family,2025-10-08,2625000,U,29,False
+0710,Livingston Twp,1511,13,,8 MAPLEWOOD DR,single-family,2025-10-20,800000,U,29,False
+0710,Livingston Twp,3812,22,,51 S ASHBY AVENUE,single-family,2025-10-31,1710000,U,26,False
+0710,Livingston Twp,5301,45,,27 WINGATE DRIVE,single-family,2025-11-14,1325000,"U, later record N",04,False
+0710,Livingston Twp,3303,12,,32 KEARNEY TER,single-family,2025-11-21,999000,U,29,False
+0710,Livingston Twp,6101,24,,21 VOLKER LANE,single-family,2025-12-01,1325000,U,26,False
+0710,Livingston Twp,600,33,,19 HEARTHSTONE TER,single-family,2025-12-12,2999000,U,26,False
+0710,Livingston Twp,1704,27,,6 ELKIN DRIVE,single-family,2026-01-07,1650000,U,29,False
+0710,Livingston Twp,6800,38,,7 COVENTRY ROAD,single-family,2026-01-08,2600000,U,29,False
+0710,Livingston Twp,2602,32,,29 SYCAMORE AVE,two-family,2026-02-18,900000,U,29,False
+0710,Livingston Twp,4602,44,,54 WELLINGTON ROAD,single-family,2026-02-19,700000,U,26,False
+0710,Livingston Twp,5602,14,,19 DOGWOOD TERR,single-family,2026-02-27,575000,U,26,False
+0710,Livingston Twp,3402,23,,44 RUMSON RD,single-family,2026-04-21,1440000,U,29,False
+0710,Livingston Twp,3603,13,,21 TREMONT TERRACE,single-family,2026-06-17,1360000,U,29,False
+0710,Livingston Twp,2400,99,,26 MOUNTAIN RIDGE DRIVE,single-family,2026-06-23,2855000,U,29,False
+0711,Maplewood Twp,12.4,203,C0008,14 HIGHLAND PLACE   C000H,condo,2024-09-03,665000,U,26,False
+0711,Maplewood Twp,14.1,173,,12 BUCKINGHAM GDN PKWY,single-family,2024-11-27,877188,U,10,True
+0711,Maplewood Twp,28.2,61.1,,666 PROSPECT STREET,single-family,2025-05-16,1170000,U,26,True
+0711,Maplewood Twp,23.3,197,,596 VALLEY STREET,single-family,2025-05-17,1417500,U,10,True
+0711,Maplewood Twp,9.1,136,,52 SAGAMORE ROAD,single-family,2025-05-22,2050000,U,30,True
+0711,Maplewood Twp,43.42,267,,50 BOYDEN AVENUE,single-family,2025-08-29,920000,U,26,True
+0711,Maplewood Twp,48.47,63,,20 TARANTO COURT,two-family,2026-04-24,941000,U,26,False
+0712,Millburn Twp,2305,2,,2 JEFFERSON AVENUE,single-family,2024-06-20,5400000,U,29,False
+0712,Millburn Twp,504,20,,21 GREENWOOD DRIVE,single-family,2024-06-27,1277777,U,29,False
+0712,Millburn Twp,2603,14,,139 FAIRFIELD DRIVE,single-family,2024-06-28,2795000,U,29,False
+0712,Millburn Twp,2602,20,,28 MARTINDALE ROAD,single-family,2024-07-03,2400000,U,29,False
+0712,Millburn Twp,3704,36,,37 SLAYTON DRIVE,single-family,2024-07-08,2655000,U,29,False
+0712,Millburn Twp,2101,8,,25 TWIN OAK ROAD,single-family,2024-07-11,2900000,U,29,False
+0712,Millburn Twp,3503,20,,18 COLONIAL WAY,single-family,2024-07-11,2505000,U,29,False
+0712,Millburn Twp,2306,1,,43 JEFFERSON AVENUE,single-family,2024-07-15,5250000,U,29,False
+0712,Millburn Twp,2601,6,,49 MARTINDALE RD.,single-family,2024-07-26,1635000,U,29,False
+0712,Millburn Twp,2204,3,,77 KNOLLWOOD ROAD,single-family,2024-07-31,2925000,U,29,False
+0712,Millburn Twp,3403,6,,45 LAKEVIEW AVENUE,single-family,2024-08-01,2175000,U,29,False
+0712,Millburn Twp,3304,13,,21 SLOPE DRIVE,single-family,2024-08-07,3200000,U,29,False
+0712,Millburn Twp,2405,9,,34 DELBARTON DRIVE,single-family,2024-08-07,2800000,U,29,False
+0712,Millburn Twp,2103,10,,24 TAYLOR ROAD NORTH,single-family,2024-09-17,3600000,U,29,False
+0712,Millburn Twp,1506,10,,33 HOBART AVENUE,single-family,2024-09-18,2500000,U,29,False
+0712,Millburn Twp,3103,15,,253 HARTSHORN DRIVE,single-family,2024-10-15,6800000,U,29,True
+0712,Millburn Twp,4206,4,,470 OLD SHORT HILLS ROAD,single-family,2024-10-25,2440000,U,29,True
+0712,Millburn Twp,4204,14,,106 SILVER SPRING ROAD,single-family,2024-11-01,1440000,U,29,True
+0712,Millburn Twp,4901,19,,423 WHITE OAK RIDGE ROAD,single-family,2024-11-21,2745000,U,29,True
+0712,Millburn Twp,2604,4,,25 SINCLAIR TERRACE,single-family,2024-12-06,2510000,U,29,True
+0712,Millburn Twp,3004,3,,141 FOREST DRIVE NORTH,single-family,2025-01-13,2695000,U,29,True
+0712,Millburn Twp,1801,76,,23 CANTERBURY LANE,single-family,2025-01-17,2320000,U,29,True
+0712,Millburn Twp,1604,26,,114 HOBART AVENUE,single-family,2025-01-17,1430000,U,29,True
+0712,Millburn Twp,2111,14,,11 WYNDHAM ROAD,single-family,2025-02-28,1752500,U,29,True
+0712,Millburn Twp,2803,2,,9 EAST BEECHCROFT ROAD,single-family,2025-03-21,2300000,U,29,True
+0712,Millburn Twp,1502,39,,10 GAP VIEW ROAD,single-family,2025-03-25,2300000,U,29,True
+0712,Millburn Twp,1503,12,,54 BARNSDALE ROAD,single-family,2025-04-01,3125000,U,29,True
+0712,Millburn Twp,1805,4,,15 CLAREMONT DRIVE,single-family,2025-04-11,1460000,U,29,True
+0712,Millburn Twp,403,9,,16 OAKDALE AVENUE,single-family,2025-04-17,937000,U,29,True
+0712,Millburn Twp,1505,25,,8 SHERWOOD ROAD,single-family,2025-04-28,4288000,U,29,True
+0712,Millburn Twp,4601,1,,1 CLIVE HILLS ROAD,single-family,2025-06-11,1600000,U,29,True
+0712,Millburn Twp,1806,14,,31 WOODLAND ROAD,single-family,2025-06-17,1437500,U,29,True
+0712,Millburn Twp,4702,11,,139 GREAT HILLS ROAD,single-family,2025-06-20,2060000,U,29,True
+0712,Millburn Twp,3803,21,,221 PARSONAGE HILL ROAD,single-family,2025-12-10,1695000,"U, later record N",26,False
+0713,Montclair Twp,603,48,,277 UP. MOUNTAIN AVENUE,single-family,2024-06-14,1805000,U,10,False
+0713,Montclair Twp,3107,8,,49 UNION STREET,two-family,2024-06-17,903750,U,07,False
+0713,Montclair Twp,1207,12,,112 LLEWELLYN ROAD,single-family,2024-06-26,2075000,U,33,False
+0713,Montclair Twp,2311,5,,153 WALNUT STREET,two-family,2024-10-29,550000,U,26,True
+0713,Montclair Twp,3107,6,,43 UNION STREET,single-family,2024-12-03,1100000,U,07,True
+0713,Montclair Twp,2501,6,,21 VERA PLACE,single-family,2024-12-13,2001100,U,26,True
+0713,Montclair Twp,1711,18,C7.24,530 VALLEY ROAD C007X,condo,2025-01-10,415000,U,10,True
+0713,Montclair Twp,3111,14,,53 MISSION STREET,two-family,2025-01-13,647000,U,26,True
+0713,Montclair Twp,2214,22,,53 PORTLAND PLACE,two-family,2025-01-15,960000,U,26,True
+0713,Montclair Twp,2302,20,,11 VINCENT PLACE,single-family,2025-03-06,1177000,U,26,True
+0713,Montclair Twp,4513,28,,171 CHRISTOPHER STREET,single-family,2025-05-15,2025000,"U, later record N",29,True
+0713,Montclair Twp,1912,8,,7 FRANKLIN AVENUE,single-family,2025-05-30,500000,U,26,True
+0713,Montclair Twp,701,19,,30 EDGECLIFF ROAD,single-family,2025-06-03,905000,U,36,True
+0713,Montclair Twp,3411,16,,210 MONTCLAIR AVENUE,single-family,2025-06-10,1134000,U,36,True
+0713,Montclair Twp,2805,22,,18 PARK TERRACE,single-family,2025-08-22,975000,"U, later record N",26,True
+0714,Newark City,2647,57,,801 S 14TH ST,single-family,2024-06-24,275000,U,31,False
+0714,Newark City,1801,12.3,,142 S 6TH ST,three-family,2024-06-24,790000,U,10,False
+0714,Newark City,1917,49,,181 N 7TH ST,two-family,2024-07-01,445000,U,31,False
+0714,Newark City,406,1,C2107,50 CORNERSTONE LN,condo,2024-07-02,410000,U,31,False
+0714,Newark City,3011,42,,885-887 S 15TH,three-family,2024-07-16,767000,U,31,False
+0714,Newark City,3607,16,,279-281 RENNER AVE,three-family,2024-07-18,615000,U,31,False
+0714,Newark City,3048.1,42,,20- WILLOUGHBY ST,two-family,2024-07-31,360000,U,31,False
+0714,Newark City,3617,25,,15 GOODWIN AVE,three-family,2024-08-15,780000,U,07,False
+0714,Newark City,483,84,,16 ML KING BLVD,two-family,2024-08-19,410000,U,10,False
+0714,Newark City,483,83.1,,16- ML KING BLVD,two-family,2024-09-09,425000,U,10,False
+0714,Newark City,3665,75,,167 SHEPHARD AVE,three-family,2024-10-15,700000,"U, later record N",31,True
+0714,Newark City,3723,16,,312 WEEQUAHIC AVE,two-family,2024-10-24,623000,U,10,True
+0714,Newark City,3733,35,,265 WAINWRIGHT ST,two-family,2024-10-31,630000,U,07,True
+0714,Newark City,406,1,C2306,80 CALLAHAN CT,condo,2024-11-19,390000,U,27,True
+0714,Newark City,739,48,,653-655 PARKER ST,single-family,2024-12-02,550000,U,07,True
+0714,Newark City,2814,32,,72 MURRAY ST,two-family,2024-12-09,800000,U,07,True
+0714,Newark City,1794,6,,299 S 19TH ST,two-family,2024-12-10,610000,U,07,True
+0714,Newark City,4006,9,,72-76 SPEEDWAY AVE,four-family,2024-12-10,800000,U,07,True
+0714,Newark City,4139,36,,181 KERRIGAN BLVD,single-family,2024-12-11,400000,U,31,True
+0714,Newark City,3650,8,,54-56 SHEPHARD AVE,single-family,2024-12-12,555000,U,31,True
+0714,Newark City,924,17.8,,47 JOHNSON ST,three-family,2024-12-13,1050000,U,07,True
+0714,Newark City,2675,35,,101 HILLSIDE AVE,two-family,2024-12-18,780000,U,07,True
+0714,Newark City,339,31,,613 S 19TH ST,two-family,2024-12-20,822500,U,07,True
+0714,Newark City,4173,45,,19-21 OAKLAND TERR,single-family,2024-12-30,715000,U,07,True
+0714,Newark City,115,19,,453-455 WASHINGTON ST,three-family,2024-12-31,890000,U,07,True
+0714,Newark City,3076,24,,73-75 LESLIE ST,single-family,2025-01-02,550000,U,31,True
+0714,Newark City,320,42,,440 S 17TH ST,three-family,2025-01-06,735000,U,07,True
+0714,Newark City,763,62,,261-263 WOODSIDE AVE,two-family,2025-01-08,585000,U,31,True
+0714,Newark City,267,7,,382 S 10TH ST,two-family,2025-01-09,520000,"U, later record N",26,True
+0714,Newark City,4089,12,,333 CHAPMAN ST,single-family,2025-01-10,425000,U,10,True
+0714,Newark City,623,23,,431 SUMMER AVE,three-family,2025-01-10,615000,U,07,True
+0714,Newark City,3597,21,,260-262 SEYMOUR AVE,three-family,2025-01-16,770000,U,07,True
+0714,Newark City,4109,79,,275 SMITH ST,two-family,2025-01-20,525000,U,07,True
+0714,Newark City,3047,9,,43 BRAGAW AVE,two-family,2025-01-21,646000,U,07,True
+0714,Newark City,2828,27,,295- ML KING BLVD,two-family,2025-01-22,450000,U,07,True
+0714,Newark City,3699,44,,185 GOLDSMITH AVE,three-family,2025-01-22,700000,U,07,True
+0714,Newark City,1927,50,,125 N 11TH ST,two-family,2025-01-23,610000,U,31,True
+0714,Newark City,2611,64,,87- WINANS AVE,single-family,2025-01-24,300000,U,07,True
+0714,Newark City,4053,47,,95-97 PINE GROVE TERR,single-family,2025-01-24,450000,U,31,True
+0714,Newark City,2620,34,,40 PIERCE ST,two-family,2025-01-27,655000,U,07,True
+0714,Newark City,3028,36,,128 OSBORNE TERR,three-family,2025-01-29,800000,U,07,True
+0714,Newark City,489,22.1,,86 CUTLER ST,two-family,2025-01-30,610000,U,07,True
+0714,Newark City,2617,30,,637 S 10TH ST,two-family,2025-01-31,505000,U,07,True
+0714,Newark City,1955,26,,430 N 7TH ST,two-family,2025-01-31,750000,U,07,True
+0714,Newark City,956,34,,302 CHESTNUT ST,two-family,2025-02-03,750000,U,07,True
+0714,Newark City,761,1,,59-61 HELLER PKWY,single-family,2025-02-06,625000,U,07,True
+0714,Newark City,999,13,,23-25 GOTTHART ST,three-family,2025-02-07,630000,U,07,True
+0714,Newark City,1884,42,,85 3RD ST,three-family,2025-02-11,790000,U,07,True
+0714,Newark City,3562.1,15,,612-614 IRVINE TURNER BLV,single-family,2025-02-13,397000,U,07,True
+0714,Newark City,3009,58,,869-871 S 13TH,single-family,2025-02-13,575000,U,07,True
+0714,Newark City,287,35,,500 S 12TH ST,single-family,2025-02-21,410000,U,07,True
+0714,Newark City,4202,11,,57 HALSTEAD ST,single-family,2025-02-25,490000,U,14,True
+0714,Newark City,3048,35,,30 ALDINE ST,two-family,2025-02-25,630000,U,30,True
+0714,Newark City,1912.1,41,,223 2ND ST,two-family,2025-03-04,565000,U,07,True
+0714,Newark City,3646,18,C1111,19-31 LYONS AVE,condo,2025-03-05,160000,U,31,True
+0714,Newark City,764,24,,44 ELLIOTT ST,two-family,2025-03-12,675000,U,31,True
+0714,Newark City,3067,19.5,,18--20 WAINWRIGHT ST,three-family,2025-03-25,750000,U,31,True
+0714,Newark City,356,21,,697 S 18TH ST,two-family,2025-03-27,610000,U,07,True
+0714,Newark City,4052,56,,113-115 WEST END AVE,four-family,2025-03-28,645000,U,07,True
+0714,Newark City,762,37,,290 WOODSIDE AVE,three-family,2025-04-01,707000,U,07,True
+0714,Newark City,3011,81,,858-862 S 16TH,three-family,2025-04-02,825000,U,07,True
+0714,Newark City,2638,46,,772-774 S 19TH,four-family,2025-04-14,800000,U,07,True
+0714,Newark City,3062,38,,191 DEWEY ST,two-family,2025-04-14,700000,U,07,True
+0714,Newark City,2635,22.3,,433-435 AVON AVE,two-family,2025-04-25,640000,U,07,True
+0714,Newark City,3721.1,62,,424-426 LESLIE ST,four-family,2025-05-09,870000,U,31,True
+0714,Newark City,848,7,,10 RUBY PL,two-family,2025-05-19,950000,U,07,True
+0714,Newark City,3695,52,,101-103 POMONA AVE,single-family,2025-05-27,465000,U,10,True
+0714,Newark City,3724.2,82,,392-394 LESLIE ST,four-family,2025-06-10,940000,U,07,True
+0714,Newark City,677,63,,115 ORATON ST,three-family,2025-06-12,635000,U,10,True
+0714,Newark City,3052,21,,50 WILLOUGHBY ST,two-family,2025-07-21,670000,U,07,True
+0714,Newark City,2612,35,,271 ROSE ST,single-family,2025-07-23,440000,U,07,True
+0714,Newark City,1858,4,,58 9TH AVE,two-family,2025-08-01,625000,U,07,True
+0714,Newark City,516,29,,96 4TH AVE,four-family,2025-08-26,540000,U,14,True
+0714,Newark City,4200,4,,80 SMITH ST,two-family,2025-08-26,710000,U,07,True
+0714,Newark City,4050,24,,245-249 ALEXANDER ST,two-family,2025-08-28,600000,U,07,True
+0714,Newark City,308,47,,536 S 11TH ST,two-family,2025-09-03,755000,U,07,True
+0714,Newark City,2615,10,,38 KENT ST,two-family,2025-09-03,635000,U,31,True
+0714,Newark City,3709,37,,220-222 VASSAR AVE,single-family,2025-09-04,535000,U,07,True
+0714,Newark City,2612,1.1,,397-399 18TH AVE,two-family,2025-09-04,715000,U,07,True
+0714,Newark City,4140.1,6,,242-244 EASTERN PKWAY,two-family,2025-09-09,800000,U,07,True
+0714,Newark City,713,1,,240-246 ELWOOD AVE E,single-family,2025-09-11,799900,U,07,True
+0714,Newark City,3709,15,,205-207 CHANCELLOR AVE,three-family,2025-09-15,775000,U,31,True
+0714,Newark City,1868,48,,60 S 12TH ST,three-family,2025-09-17,750000,U,07,True
+0714,Newark City,872,36,,5 ELM ST,three-family,2025-09-23,900000,U,07,True
+0714,Newark City,1929,8,,268 N 7TH ST,two-family,2025-09-24,620000,U,07,True
+0714,Newark City,3711,5,,210-212 GOLDSMITH AVE,three-family,2025-09-25,755000,U,07,True
+0714,Newark City,325,39,,488 S 19TH ST,two-family,2025-09-26,765000,U,07,True
+0714,Newark City,114,89,,42 CRAWFORD ST,two-family,2025-09-26,510000,U,31,True
+0714,Newark City,2486,31.8,,127 BRILL ST,three-family,2025-09-29,1050000,U,07,True
+0714,Newark City,924,17.8,,47 JOHNSON ST,three-family,2025-10-08,1170000,U,14,False
+0714,Newark City,1908,14,,168 5TH ST,two-family,2025-10-14,610000,U,31,False
+0714,Newark City,2852,27.5,,38-40 NORFOLK ST,three-family,2025-10-14,975000,U,07,False
+0714,Newark City,1912.1,30.2,,232-234 1ST ST,three-family,2025-10-17,875000,U,07,False
+0714,Newark City,4139,25,,215 KERRIGAN BLVD,single-family,2025-10-22,500000,U,07,False
+0714,Newark City,810,8,,270 VERONA AVE,single-family,2025-10-23,395000,U,31,False
+0714,Newark City,4214,24,,70 CEDAR AVE,three-family,2025-10-23,695000,U,07,False
+0714,Newark City,3044.2,55,,467 HAWTHORNE AVE,two-family,2025-10-23,670000,U,31,False
+0714,Newark City,4036.1,50,,160 VERMONT AVE,single-family,2025-10-24,435000,U,31,False
+0714,Newark City,575,66,,59 WAKEMAN AVE,two-family,2025-10-28,600000,U,31,False
+0714,Newark City,3076,36,,18-20 BEVERLY ST,two-family,2025-10-29,515000,U,07,False
+0714,Newark City,340,48.1,,586 S 19TH ST,three-family,2025-10-30,910000,U,31,False
+0714,Newark City,4051.1,1,,190 ALEXANDER ST,single-family,2025-10-31,470000,U,07,False
+0714,Newark City,683,17,,554-558 MT PROSPECT AVE,three-family,2025-11-04,890000,U,07,False
+0714,Newark City,359,17,,663 S 15TH ST,two-family,2025-11-06,710000,U,07,False
+0714,Newark City,3684,9,,9-11 KEER AVE,single-family,2025-11-13,525000,U,07,False
+0714,Newark City,3075,44,,34 VOORHEES ST,two-family,2025-11-14,495000,U,31,False
+0714,Newark City,2803,27,,83 SHERMAN AVE,three-family,2025-11-18,435000,U,30,False
+0714,Newark City,610,53,C1703,363-377 MT PROSPECT AVE,condo,2025-11-21,350000,U,07,False
+0714,Newark City,3031,24,,85-87 OSBORNE TERR,two-family,2025-11-26,505000,"U, later record N",34,False
+0714,Newark City,2050,1.5,,22 ST FRANCIS ST,three-family,2025-11-26,1175000,U,07,False
+0714,Newark City,776,25,,124 MONTCLAIR AVE,two-family,2025-11-26,850000,U,07,False
+0714,Newark City,3733,29,,251-253 WAINWRIGHT ST,three-family,2025-11-28,740000,U,31,False
+0714,Newark City,3615,18,,64 GOODWIN AVE,single-family,2025-12-01,555000,U,07,False
+0714,Newark City,4035,31,,54-56 VERMONT AVE,four-family,2025-12-03,930000,U,07,False
+0714,Newark City,1818,48,,262 S 19TH ST,two-family,2025-12-05,635000,U,14,False
+0714,Newark City,1866,37,,102 S 14TH ST,two-family,2025-12-08,320000,U,07,False
+0714,Newark City,368,16,,755 S 20TH,single-family,2025-12-10,250000,U,07,False
+0714,Newark City,4052,40,,81-83 WEST END AVE,single-family,2025-12-12,450000,U,07,False
+0714,Newark City,3602,10,,12-14 BOCK AVE,two-family,2025-12-12,730000,U,07,False
+0714,Newark City,2668,23.3,,22-24 AVON AVE,two-family,2025-12-22,910000,U,31,False
+0714,Newark City,4198,97,,362 SANDFORD AVE,single-family,2025-12-23,440000,U,07,False
+0714,Newark City,355,45,,676 S 20TH ST,two-family,2025-12-31,770000,U,07,False
+0714,Newark City,3664,42,,198-200 SHEPHARD AVE,three-family,2026-01-02,810000,U,07,False
+0714,Newark City,1929,73,,248- N 7TH ST,two-family,2026-01-08,407500,U,01,False
+0714,Newark City,1980,70,,367-369 ELM ST,two-family,2026-01-08,1200000,U,07,False
+0714,Newark City,2648,21,,811 S 13TH ST,three-family,2026-01-30,830000,U,26,False
+0714,Newark City,1789.1,3,,359-361 S 20TH ST,two-family,2026-02-02,665000,U,07,False
+0714,Newark City,773,17.3,,64-66 MONTCLAIR AVE,three-family,2026-02-03,900000,U,31,False
+0714,Newark City,1924,22,,118 N 13TH ST,two-family,2026-02-11,325000,U,31,False
+0714,Newark City,1858,54,,102 S 12TH ST,three-family,2026-02-24,650000,U,31,False
+0714,Newark City,2699,45,,170 JOHNSON AVE,two-family,2026-02-24,800000,U,07,False
+0714,Newark City,4065,61,,67 BROOKDALE AVE,two-family,2026-02-26,715000,U,07,False
+0714,Newark City,4066,14,,20 STUYVESANT AVE,three-family,2026-02-26,650000,U,31,False
+0714,Newark City,3029,21,,10 TILLINGHAST ST,two-family,2026-03-02,630000,U,31,False
+0714,Newark City,3666,104,,111 SCHEERER AVE,two-family,2026-03-05,630000,U,31,False
+0714,Newark City,3624,5,,300-302 RENNER AVE,three-family,2026-03-12,863000,U,10,False
+0714,Newark City,2383,24,,65 HAWKINS ST,three-family,2026-03-12,860000,U,31,False
+0714,Newark City,3041,112,,29 WHITE TER,single-family,2026-03-17,590000,U,26,False
+0714,Newark City,2625,52,,40 ROSE TERR,two-family,2026-03-20,550000,U,31,False
+0714,Newark City,677,14,,106 PEABODY PL,two-family,2026-03-25,520000,U,10,False
+0714,Newark City,4063,40,,54 BROOKDALE AVE,two-family,2026-03-30,610000,U,07,False
+0714,Newark City,1914,25,,245-247 4TH ST,two-family,2026-03-31,650000,U,31,False
+0714,Newark City,3633,27,,167 GOODWIN AVE,three-family,2026-04-01,520000,U,07,False
+0714,Newark City,557,30,,322 CLIFTON AVE,three-family,2026-04-07,750000,U,07,False
+0714,Newark City,321,62,,459 S 17TH ST,single-family,2026-04-09,467000,U,31,False
+0714,Newark City,2636,23,,779 S 16TH ST,two-family,2026-04-09,556000,U,14,False
+0714,Newark City,3758,1.4,,15-17 WHARTON ST,three-family,2026-04-13,915000,U,07,False
+0714,Newark City,1988,9,,31 DOWNING ST,three-family,2026-04-21,925000,U,23,False
+0714,Newark City,561,8,,245 1/2 SUMMER AVE,two-family,2026-04-30,350000,U,31,False
+0714,Newark City,962,55,,267 WALNUT ST,four-family,2026-05-11,960000,U,07,False
+0714,Newark City,2612,58,,289 ROSE ST,single-family,2026-05-12,388000,U,07,False
+0714,Newark City,288,26.3,,503-505 15TH AVE,three-family,2026-05-14,900000,U,07,False
+0714,Newark City,2624,29,,59 ROSE TERR,three-family,2026-05-14,737000,U,07,False
+0714,Newark City,490,38,,49 1/2 VICTORIA AVE,two-family,2026-05-15,295000,U,14,False
+0714,Newark City,3048.1,23,,53 ALDINE ST,two-family,2026-05-18,651000,U,25,False
+0714,Newark City,321,22,,435 S 17TH ST,two-family,2026-06-12,555000,U,07,False
+0715,North Caldwell Boro,2111,3,,56 STANLEY ROAD,single-family,2024-11-11,300000,U,26,True
+0715,North Caldwell Boro,1900,3,,16 SQUIRE HILL ROAD,single-family,2025-02-03,1025000,U,01,True
+0715,North Caldwell Boro,203,6,,116 MOUNTAIN AVENUE,single-family,2025-06-18,850000,U,33,True
+0715,North Caldwell Boro,1905,11,,19 SQUIRE HILL ROAD,single-family,2025-10-03,999500,U,26,False
+0715,North Caldwell Boro,2102,6,C0211,211 STEPHANIE DRIVE,condo,2025-12-14,599000,U,26,False
+0716,Nutley Twp,3103,4,,2 VAIL STREET,single-family,2024-11-19,927000,U,26,True
+0716,Nutley Twp,9301,1,,205 CONOVER AVENUE,two-family,2025-02-14,770000,U,31,True
+0716,Nutley Twp,5601,1,,2 POVERSHON ROAD,single-family,2025-05-27,715000,U,26,True
+0716,Nutley Twp,3603,1,,97 SATTERTHWAITE AVENUE,single-family,2025-10-09,710000,"U, later record N",04,False
+0716,Nutley Twp,4801,16,,33 RAYMOND AVENUE,single-family,2026-05-27,885000,U,26,False
+0717,City of Orange Twp,7005,6,C0306,55 RANDOLPH PLACE,condo,2024-07-10,250000,U,10,False
+0717,City of Orange Twp,3301,3,,210 HICKORY STREET,two-family,2024-08-28,980000,U,29,False
+0717,City of Orange Twp,4201,33,,336 CENTRAL AVENUE,three-family,2024-09-02,640000,U,10,False
+0717,City of Orange Twp,2503,30,,493 MONROE STREET,two-family,2024-12-17,750000,U,07,True
+0717,City of Orange Twp,3501,21,,303 MECHANIC STREET,four-family,2025-01-31,850000,U,19,True
+0717,City of Orange Twp,1102,28,,237 CLEVELAND STREET,single-family,2026-02-06,564000,U,31,False
+0717,City of Orange Twp,1402,24,,146 SPRING STREET,single-family,2026-03-12,455000,U,32,False
+0718,Roseland Boro,12,20,C0157,50 KENT DRIVE       C0157,condo,2024-11-05,670000,U,10,True
+0718,Roseland Boro,7,16,,34 COOPER AVENUE,single-family,2026-03-20,715000,U,07,False
+0719,South Orange Village Twp,1009,29,,7 FIELDING COURT,single-family,2024-04-09,1200000,U,05,False
+0719,South Orange Village Twp,803,18,,141 KINGMAN ROAD SOUTH,single-family,2025-01-09,1014000,U,07,True
+0719,South Orange Village Twp,2103,4,,88 RIGGS PLACE,two-family,2025-01-15,1220000,U,10,True
+0719,South Orange Village Twp,206,1,C0007,321 WYOMING AVENUE C2C,condo,2025-04-15,930000,U,10,True
+0720,Verona Twp,802,45,,9 NEWMAN AVENUE,single-family,2024-06-14,811000,U,02,False
+0720,Verona Twp,101,1,C0112,1 CLARIDGE DRIVE     #112,condo,2024-10-11,335000,U,07,True
+0720,Verona Twp,1801,3,,10 MORNINGSIDE ROAD,single-family,2024-11-08,450000,U,26,True
+0720,Verona Twp,1302,8,,28 VALLEY VIEW ROAD,single-family,2024-12-11,425000,U,10,True
+0720,Verona Twp,1102,39,,36 ANN STREET,single-family,2024-12-20,650000,U,10,True
+0720,Verona Twp,1305,12,,16 HEMLOCK DRIVE,single-family,2025-01-24,915000,U,33,True
+0721,West Caldwell Twp,308,13,,58 FRANCISCO AVENUE,single-family,2024-07-22,965000,U,07,False
+0721,West Caldwell Twp,305,23,,19 MC KINLEY AVENUE,single-family,2024-09-06,1405000,U,07,False
+0721,West Caldwell Twp,506,33,,38 LAUREL PLACE,single-family,2024-11-08,821018,U,07,True
+0722,West Orange Twp,153.12,4,,38 THORN TERRACE,single-family,2025-02-25,565000,"U, later record N",04,True
+0722,West Orange Twp,152.11,598,,45 NICHOLAS AVENUE,single-family,2025-03-20,902000,U,10,True
+0722,West Orange Twp,114,64,,25 ERWIN PLACE,single-family,2025-03-26,535000,U,10,True
+0722,West Orange Twp,14,8,,46 KINGSLEY STREET,two-family,2025-04-10,850000,U,32,True
+0722,West Orange Twp,166.15,11.4,C0307,307 METZGER DRIVE,condo,2025-04-17,999000,U,26,True
+0722,West Orange Twp,148,79,,7 CALVIN TERRACE,single-family,2025-04-29,675000,U,26,True
+0722,West Orange Twp,153.17,11,,20 HARRINGTON TERRACE,single-family,2025-04-30,650000,U,10,True
+0722,West Orange Twp,59,15,,49 ROLLINSON STREET,single-family,2025-05-22,415000,U,26,True
+0722,West Orange Twp,155.1,46,,25 WEDGEWOOD DRIVE,single-family,2025-05-22,875000,U,17,True
+0722,West Orange Twp,140.3,21,,44 VIRGINIA AVENUE,single-family,2025-06-26,560000,U,26,True
+0722,West Orange Twp,152.22,1424.14,,23 KENZ TERRACE,single-family,2025-07-16,735000,U,26,True
+0722,West Orange Twp,50,1.3,,59 WINDING WAY,single-family,2025-07-17,901000,U,26,True
+0722,West Orange Twp,158,28.1,,15 RIDGEWAY AVENUE,single-family,2025-09-26,960000,U,29,True
+0722,West Orange Twp,140.4,7,,3 WINFIELD STREET,single-family,2025-12-15,475000,U,31,False
+0722,West Orange Twp,155.5,12,,7 CHESHIRE TERRACE,single-family,2025-12-15,800000,U,31,False
+0722,West Orange Twp,114,22,,12 GLENNON PLACE,two-family,2026-02-25,365000,U,26,False
+0722,West Orange Twp,42.1,27,,346 GREGORY AVENUE,single-family,2026-03-20,755000,U,32,False
+0722,West Orange Twp,175.23,5.24,,13 SUNNYSIDE ROAD,single-family,2026-03-25,320000,U,26,False
+0722,West Orange Twp,130,27,,63 HIGH STREET,single-family,2026-04-10,495000,U,32,False
+0722,West Orange Twp,166.15,5,C0050,50 GLEN VIEW DRIVE,condo,2026-04-21,550000,U,32,False
+0722,West Orange Twp,158.5,13,,27 FAIRVIEW AVENUE,single-family,2026-04-27,879000,U,32,False
+0722,West Orange Twp,154.21,13,,21 HOOPER AVENUE,single-family,2026-05-18,710000,U,32,False
+0722,West Orange Twp,114,21,,10 GLENNON PLACE,two-family,2026-05-18,772000,U,26,False
+0722,West Orange Twp,58.1,25,,181 MITCHELL STREET,single-family,2026-05-28,905000,U,26,False
+1201,Carteret Boro,5206,21,,16 HOLMES ST,single-family,2025-06-27,600000,U,32,True
+1201,Carteret Boro,6208,16,,16 WHEELER AVE,two-family,2025-07-01,555000,U,32,True
+1201,Carteret Boro,1104,11,,39 DELAWARE AVE,single-family,2025-07-03,600000,U,32,True
+1201,Carteret Boro,5201,10.2,,7  TENNYSON ST,single-family,2025-07-09,865000,U,32,True
+1201,Carteret Boro,7801,5,,27 EDWIN STREET,two-family,2025-07-30,530400,U,32,True
+1201,Carteret Boro,5502,9,,74 CHARLES STREET,single-family,2025-09-05,520000,U,32,True
+1201,Carteret Boro,1502,4,,56 FREDERICK ST,single-family,2025-09-15,580000,U,32,True
+1201,Carteret Boro,7001,14,,33 CYPRESS ST,single-family,2025-10-07,580000,U,32,False
+1201,Carteret Boro,5505,11,,22 JOHN STREET,single-family,2025-10-22,515000,U,32,False
+1201,Carteret Boro,3901,13,,63 JACKSON AVE,single-family,2025-11-10,650000,U,36,False
+1201,Carteret Boro,3506,9,,34 TAYLOR AVE,two-family,2026-01-27,585000,U,32,False
+1204,East Brunswick Twp,88.50,4,C0085,85 LA RUE LN,condo,2024-06-11,480000,U,26,False
+1204,East Brunswick Twp,132.11,11,,7 BURNHAM RD,single-family,2024-06-12,550000,U,07,False
+1204,East Brunswick Twp,755,14,,30 WINTON RD,single-family,2024-06-24,683112,U,07,False
+1204,East Brunswick Twp,706,9,,35 MANSFIELD AVE,single-family,2024-06-24,695000,U,26,False
+1204,East Brunswick Twp,147,17,,176 MAIN ST,two-family,2024-06-27,690000,U,29,False
+1204,East Brunswick Twp,175.26,4,,13 BARTMAN RD,single-family,2024-08-07,544200,U,26,False
+1204,East Brunswick Twp,133.35,24,,111 BUTTONWOOD DR,single-family,2024-08-07,430000,"U, later record N",26,False
+1204,East Brunswick Twp,317.10,19,,4 PUTNAM RD,single-family,2024-08-27,775000,U,07,False
+1204,East Brunswick Twp,701,10,,133 MILLTOWN RD,single-family,2024-10-04,300000,U,26,True
+1204,East Brunswick Twp,827,13,,15 MITCHELL AVE,single-family,2024-10-25,505000,U,10,True
+1204,East Brunswick Twp,24,4.1,,8 EGGERS ST,single-family,2024-11-08,375000,U,26,True
+1204,East Brunswick Twp,175.14,51,,20 OXFORD RD,single-family,2024-11-26,450000,U,31,True
+1204,East Brunswick Twp,319.6,11,,6 DARBY RD,single-family,2024-12-11,761000,U,10,True
+1204,East Brunswick Twp,784,11,,29 BOSKO DR,single-family,2024-12-30,660000,U,10,True
+1204,East Brunswick Twp,624,20,,32 N NELSON CIR,single-family,2025-01-17,312500,U,26,True
+1204,East Brunswick Twp,321.2,23,C0005,2305 COMMONS DR,condo,2025-01-27,325000,U,10,True
+1204,East Brunswick Twp,175.26,4,,13 BARTMAN RD,single-family,2025-02-06,645000,U,10,True
+1204,East Brunswick Twp,320.14,24,,19 LANTERN LN,single-family,2025-03-03,975000,U,10,True
+1204,East Brunswick Twp,743,14,,14 STERLING CT,single-family,2025-07-17,715000,U,33,True
+1204,East Brunswick Twp,703,4,,12 NORTHFIELD AVE,single-family,2025-08-18,340000,"U, later record N",10,True
+1205,Edison Twp,265.19,7,,14 MEYER RD,single-family,2024-06-15,640000,U,07,False
+1205,Edison Twp,415,4.1,C0061,61 GIGGLESWICK WAY,condo,2024-06-27,825000,U,26,False
+1205,Edison Twp,1213,12,,21 O'HARA ST,single-family,2024-07-01,710000,U,07,False
+1205,Edison Twp,546.26,2,,123 LIVINGSTON AVE,single-family,2024-07-15,835000,U,07,False
+1205,Edison Twp,557.21,2,,4 CHANDLER RD,single-family,2024-07-23,1245000,U,07,False
+1205,Edison Twp,337.6,18.18,,236 WELLINGTON PL,single-family,2024-08-09,365000,U,07,False
+1205,Edison Twp,1142,13,,111 OVINGTON AVE,single-family,2024-08-24,510000,U,07,False
+1205,Edison Twp,160.6,1,,228 PENN AVE,single-family,2024-11-07,500000,U,07,True
+1205,Edison Twp,546.3,84,,41 MIDWOOD AVE,single-family,2024-12-16,725000,U,07,True
+1205,Edison Twp,104.5,26,,150 PROSPECT AVE,single-family,2025-01-08,436000,U,07,True
+1205,Edison Twp,816,32,,39 DALTON PL,single-family,2025-01-21,484000,"U, later record N",04,True
+1205,Edison Twp,557.19,10,,24 HUNTINGTON RD,single-family,2025-01-22,990000,U,07,True
+1205,Edison Twp,459,2.2,C0204,204 MAPLECREST RD,condo,2025-01-31,612000,U,10,True
+1205,Edison Twp,375.32,25,C0280,280 COLLEGE DRIVE,condo,2025-05-29,239900,U,26,True
+1205,Edison Twp,58.3,5,,17 PERRY RD,single-family,2025-06-30,935000,"U, later record N",04,True
+1205,Edison Twp,496,37.1,,35 REVERE BLVD,single-family,2025-12-17,1100006,U,26,False
+1205,Edison Twp,160.7,12,,206 PLAINFIELD AVE,single-family,2025-12-18,430000,U,32,False
+1206,Helmetta Boro,20,20.2,,16 LAKE AVE,single-family,2024-12-20,475000,U,10,True
+1206,Helmetta Boro,20,34,,10 ERICKSON AVE,single-family,2026-04-01,330000,U,26,False
+1207,Highland Park Boro,503,43,C1002,1002 SHEP DR,condo,2024-06-18,675000,U,07,False
+1207,Highland Park Boro,2302,1,C0049,201 SO. 2ND AVE UNIT 37,condo,2025-02-27,440000,U,07,True
+1207,Highland Park Boro,1903,10,C0510,123 SO. ADELAIDE AVE #5J,condo,2025-09-16,215000,"U, later record N",04,True
+1209,Metuchen Boro,131,4.1,C5004,70-4 PROSPECT ST.,condo,2025-03-06,379000,U,07,True
+1209,Metuchen Boro,126,28,,51 BEACON HILL DR.,single-family,2025-05-30,1600000,U,10,True
+1209,Metuchen Boro,51.7,32,,305 MIDLAND AVE.,single-family,2025-06-04,425000,U,10,True
+1210,Middlesex Boro,12,17,,232 STEPHENSON AVE,single-family,2025-03-26,420000,U,10,True
+1210,Middlesex Boro,180,13,,225 HARRIS AVE,single-family,2025-05-05,436000,U,10,True
+1210,Middlesex Boro,71,1.1,,57 GREENBROOK RD,single-family,2026-03-25,575000,"U, later record N",26,False
+1211,Milltown Boro,52,7,,60 CLAY ST,single-family,2024-08-28,460000,U,07,False
+1211,Milltown Boro,57,3,,73 FORD AVE,two-family,2025-01-16,330000,U,07,True
+1211,Milltown Boro,86,9,,60 SO MAIN ST,single-family,2025-01-29,410000,U,07,True
+1211,Milltown Boro,108,1.2,,331 SO MAIN ST,single-family,2025-01-29,465000,U,07,True
+1211,Milltown Boro,69,2.1,,12 CENTRE ST,single-family,2025-03-04,755000,U,07,True
+1211,Milltown Boro,81,20.1,,1 WILLIAM ST,single-family,2025-08-20,650000,U,32,True
+1212,Monroe Twp,48.35,36.53,C027B,27B RUTLAND LANE,condo,2024-09-05,390000,U,26,False
+1212,Monroe Twp,26,51.7,C250A,250A DOREMUS DRIVE,condo,2024-10-29,549900,"U, later record N",04,True
+1212,Monroe Twp,77,15.16,,14 WOODMERE ROAD,single-family,2024-12-09,1115000,U,26,True
+1212,Monroe Twp,56,57,C409A,409A OXFORD LANE,condo,2025-01-25,330000,U,07,True
+1212,Monroe Twp,27.3,30.131,C013C,13C ETHAN ALLEN DRIVE,condo,2025-03-10,340000,U,07,True
+1212,Monroe Twp,56,71,C482B,482B REVERE WAY,condo,2025-04-23,350000,"U, later record N",04,True
+1212,Monroe Twp,26,82,C437B,437B BELFORD ROAD,condo,2025-07-10,290000,U,07,True
+1212,Monroe Twp,14,10.35,,29 LINWOOD DRIVE,single-family,2025-12-09,1500000,U,31,False
+1212,Monroe Twp,56,48.2,C355C,355C NEW HAVEN WAY,condo,2025-12-09,310000,U,26,False
+1213,New Brunswick City,21,17,,108 PATERSON ST,three-family,2024-07-11,670000,U,26,False
+1213,New Brunswick City,149,32,,208 REDMOND ST,single-family,2024-08-13,411000,U,07,False
+1213,New Brunswick City,596.3,1.6,C0120,120 EDPAS RD,condo,2024-08-28,290000,U,07,False
+1213,New Brunswick City,237,2.6,C0049,96 RENAISSANCE LN,condo,2024-09-04,342000,U,07,False
+1213,New Brunswick City,231,1,C0015,15 DELAVAN CT,condo,2024-09-09,240000,U,07,False
+1213,New Brunswick City,176,35.1,,50 SEAMAN ST,single-family,2024-09-20,515000,U,07,False
+1213,New Brunswick City,596.3,1.6,C0812,812 EDPAS RD,condo,2024-10-07,370000,U,07,True
+1213,New Brunswick City,172,19,,109 SEAMAN ST,single-family,2024-10-15,274000,U,33,True
+1213,New Brunswick City,100,14.2,,24 COGSWELL PL,single-family,2024-10-17,420000,U,07,True
+1213,New Brunswick City,716,3,,62 PENNINGTON RD,single-family,2024-10-18,689900,U,07,True
+1213,New Brunswick City,237,2.9,C0034,140 LAWRENCE ST,condo,2024-10-18,360000,U,07,True
+1213,New Brunswick City,237,2.6,C0031,121 FULTON CT,condo,2024-10-22,360000,U,07,True
+1213,New Brunswick City,717,13,,15 VOORHEES RD,single-family,2024-10-24,605000,U,07,True
+1213,New Brunswick City,504,13,,3 MITCHELL AVE,two-family,2024-10-25,325000,U,07,True
+1213,New Brunswick City,596.3,1.6,C0113,113 EDPAS RD,condo,2024-10-30,305000,U,07,True
+1213,New Brunswick City,199,6,,221 HALE ST,single-family,2024-11-20,380000,U,33,True
+1213,New Brunswick City,214,1.1,,153 NICHOL AVE,single-family,2024-12-03,645000,U,07,True
+1213,New Brunswick City,740,9,,15 HALSTEAD RD,single-family,2024-12-16,620000,U,32,True
+1213,New Brunswick City,173,17,,65 SEAMAN ST,two-family,2024-12-16,450000,U,07,True
+1213,New Brunswick City,418,1,,95 HARVEY ST,two-family,2024-12-20,599000,U,07,True
+1213,New Brunswick City,415,23,,330 SOMERSET ST,two-family,2024-12-31,575000,U,07,True
+1213,New Brunswick City,176,6,,95 JONES AVE,single-family,2025-01-10,560000,U,07,True
+1213,New Brunswick City,596.3,1.6,C0414,414 EDPAS RD,condo,2025-01-23,212000,U,07,True
+1213,New Brunswick City,233,15.1,,11 SANDFORD ST,single-family,2025-01-29,675000,U,07,True
+1213,New Brunswick City,596.3,1.6,C0130,130 EDPAS RD,condo,2025-01-31,280000,U,07,True
+1213,New Brunswick City,723,25,,11 CLIFTON AVE,single-family,2025-02-07,855000,U,07,True
+1213,New Brunswick City,59,27,,121 LOUIS ST,two-family,2025-02-07,738000,U,07,True
+1213,New Brunswick City,741,17,,69 TUNISON RD,single-family,2025-02-10,549000,U,07,True
+1213,New Brunswick City,237,2.6,C0011,4 RENAISSANCE LN,condo,2025-02-14,350000,U,07,True
+1213,New Brunswick City,736,2,,44 TUNISON RD,single-family,2025-02-24,420000,U,07,True
+1213,New Brunswick City,596.3,1.6,C0724,724 EDPAS RD,condo,2025-02-27,351000,U,07,True
+1213,New Brunswick City,231,1,C0037,37 DELAVAN CT,condo,2025-03-07,285000,U,07,True
+1213,New Brunswick City,718,22,,127 TUNISON RD,single-family,2025-03-12,495000,U,07,True
+1213,New Brunswick City,199,1.1,,172 BALDWIN ST,two-family,2025-03-13,600000,U,07,True
+1213,New Brunswick City,153,31.1,,48 REDMOND ST,single-family,2025-03-19,520000,U,07,True
+1213,New Brunswick City,179,26,,70 LEE AVE,two-family,2025-04-10,460000,U,07,True
+1213,New Brunswick City,147,11,,36 JOYCE KILMER AVE,two-family,2025-04-11,350000,U,07,True
+1213,New Brunswick City,169,26,,208 SUYDAM ST,two-family,2025-04-14,385000,U,07,True
+1213,New Brunswick City,739,4,,25 WILCOX RD,single-family,2025-04-15,435000,U,07,True
+1213,New Brunswick City,62,40,,47 DUKE ST,single-family,2025-04-16,560000,U,07,True
+1213,New Brunswick City,596.3,1.6,C0622,622 EDPAS RD,condo,2025-05-04,375000,U,07,True
+1213,New Brunswick City,171,15.1,,141 SEAMAN ST,single-family,2025-05-08,389000,U,32,True
+1213,New Brunswick City,413,7.1,,351 SOMERSET ST,two-family,2025-05-12,885000,U,07,True
+1213,New Brunswick City,260,7,,5 LLEWELLYN PL,single-family,2025-05-30,575000,U,32,True
+1214,North Brunswick Twp,3,21.2,,1515 THOMAS AVENUE,single-family,2025-06-24,450000,U,10,True
+1214,North Brunswick Twp,143,272,,706 WOOD AVENUE,single-family,2025-08-28,550000,U,10,True
+1214,North Brunswick Twp,262,9,,1056 KEARNEY DRIVE,single-family,2025-09-24,612500,U,26,True
+1214,North Brunswick Twp,29,10,,1365 SIOUX ROAD,single-family,2025-09-27,600000,U,10,True
+1214,North Brunswick Twp,148.6,44,,1309 JUNIPER COURT,single-family,2025-10-20,725000,U,36,False
+1215,Old Bridge Twp,18057,9,,7 LOCUST CT,single-family,2024-06-13,520000,"U, later record N",04,False
+1215,Old Bridge Twp,3500,13,C0851,4-A ALABAMA CT,condo,2024-11-25,220000,U,10,True
+1215,Old Bridge Twp,26031,9,,312 SUNSET AVE,single-family,2025-04-21,460000,"U, later record N",04,True
+1216,Perth Amboy City,335,22,,297 PADEREWSKI AVE.,single-family,2024-05-31,365000,U,26,False
+1216,Perth Amboy City,353.4,2,C0776,776 HARBORTOWN BLVD.,condo,2024-06-12,380000,U,07,False
+1216,Perth Amboy City,207,32,,381 BARCLAY ST.,two-family,2024-06-27,620000,U,26,False
+1216,Perth Amboy City,181,20,,451 BAKER PL.,single-family,2024-06-29,300000,"U, later record N",07|26,False
+1216,Perth Amboy City,249,23.2,,542 MILLER ST.,two-family,2024-07-03,435000,U,26,False
+1216,Perth Amboy City,215,3,,500 JOHNSTONE ST.,single-family,2024-08-29,490000,U,07,False
+1216,Perth Amboy City,139,12,,397 RECTOR ST.,two-family,2024-09-01,520000,"U, later record N",04,False
+1216,Perth Amboy City,279,5,,448 BRACE AVE.,single-family,2024-11-04,317000,U,26,True
+1216,Perth Amboy City,439,7,,358 WAGNER AVE.,two-family,2024-12-05,585000,U,26,True
+1216,Perth Amboy City,400,7,,863 HICKORY ST.,two-family,2024-12-17,351000,U,26,True
+1216,Perth Amboy City,399.27,16,,507 S. PARK DR.,single-family,2025-01-22,305000,U,26,True
+1216,Perth Amboy City,207,3,,404 WASHINGTON ST.,single-family,2025-02-12,295000,U,26,True
+1216,Perth Amboy City,257,3,,589 ELIZABETH ST.,single-family,2025-02-20,225000,U,24,True
+1216,Perth Amboy City,74,23,,281 BERTRAND AVE.,two-family,2025-02-27,485000,U,26,True
+1216,Perth Amboy City,22,3,,98 LEWIS ST.,single-family,2025-03-13,440000,U,26,True
+1216,Perth Amboy City,43,40,,210 FIRST ST.,two-family,2025-04-09,438600,U,26,True
+1216,Perth Amboy City,115,20,,339 WATSON AVE.,single-family,2025-05-03,265500,U,26,True
+1216,Perth Amboy City,301,6,,678 BINGLE ST.,single-family,2025-05-14,265000,U,26,True
+1216,Perth Amboy City,252,2.2,,188 WILLIAM ST.,two-family,2025-05-19,405000,U,26,True
+1216,Perth Amboy City,397.1,4,,682 HUNTER AVE.,single-family,2025-05-30,560000,U,10,True
+1216,Perth Amboy City,35,10.2,,153-155 FIRST ST,two-family,2025-06-28,425000,U,26,True
+1216,Perth Amboy City,233,25,,109 WASHINGTON ST.,two-family,2025-07-10,487100,U,24,True
+1216,Perth Amboy City,149,36,,391 DIVISION ST.,two-family,2025-07-17,550000,U,26,True
+1216,Perth Amboy City,230,14,,137 WILLIAM ST.,single-family,2025-07-23,265000,U,24,True
+1216,Perth Amboy City,334,12,,296 ARNOLD AVE.,two-family,2025-07-25,256000,U,26,True
+1216,Perth Amboy City,105.2,54,,340 WILSON ST.,single-family,2025-08-01,525000,U,26,True
+1216,Perth Amboy City,352,33,,699 STATE ST.,two-family,2025-08-05,565242,U,26,True
+1216,Perth Amboy City,334,12,,296 ARNOLD AVE.,two-family,2025-08-18,315000,U,26,True
+1216,Perth Amboy City,379.6,13,,537 HARDING AVE.,single-family,2025-08-20,565000,U,26,True
+1216,Perth Amboy City,372,14,,354 ALPINE ST.,single-family,2025-08-25,535000,U,26,True
+1216,Perth Amboy City,371,23,,364 MYRTLE ST.,single-family,2025-08-25,445000,U,31,True
+1216,Perth Amboy City,139,5,,46 COMMERCE ST.,single-family,2025-08-27,420000,U,26,True
+1216,Perth Amboy City,34,33,,187 GORDON ST.,two-family,2025-11-07,623000,U,31,False
+1216,Perth Amboy City,46,23,,103 MARKET ST.,two-family,2025-11-20,625000,U,26,False
+1216,Perth Amboy City,388,42,,794 STEPHEN AVE.,single-family,2025-12-20,424000,U,26,False
+1216,Perth Amboy City,153,22,,399 PARK AVE.,single-family,2025-12-22,450000,U,26,False
+1216,Perth Amboy City,422,3,,800 VALLEY PL.,three-family,2026-01-14,565000,U,26,False
+1216,Perth Amboy City,203,29,,441 COMPTON AVE.,single-family,2026-04-20,258700,U,26,False
+1216,Perth Amboy City,202,13,,454 LAWRIE ST.,single-family,2026-05-18,440000,U,26,False
+1216,Perth Amboy City,359,84.2,,768B STATE ST.,two-family,2026-06-11,665000,U,26,False
+1217,Piscataway Twp,1205,15,,13 DICKERSON DR,single-family,2025-01-16,629000,U,26,True
+1217,Piscataway Twp,12704,12,,4 MEREDITH PL E,single-family,2025-05-06,625000,U,10,True
+1218,Plainsboro Twp,1813,25,,3 PADDOCK DRIVE,single-family,2024-07-01,1041000,"U, later record N",04,False
+1218,Plainsboro Twp,401,304,,304 SAYRE DRIVE,single-family,2024-08-19,860000,U,10,False
+1218,Plainsboro Twp,807,3,,5 GULICK LANE,single-family,2025-06-16,771000,U,32,True
+1219,Sayreville Boro,217,12,,86 MARSH AVENUE,single-family,2025-04-18,650000,U,10,True
+1219,Sayreville Boro,32.14,14,,18 HEMLOCK DRIVE,single-family,2025-11-26,479900,U,07,False
+1219,Sayreville Boro,383,54,,3350 WASHINGTON ROAD,single-family,2026-01-09,425000,U,07,False
+1219,Sayreville Boro,531,128,,244 TYLER STREET,single-family,2026-02-17,440000,U,26,False
+1220,South Amboy City,5,18,,382 HIGHLAND ST,single-family,2025-07-29,570000,U,32,True
+1221,South Brunswick Twp,96,21.2215,,5 ERIN COURT,single-family,2024-06-28,1700000,U,29,False
+1221,South Brunswick Twp,96,101,,24 RICHARD ROAD,single-family,2024-08-23,550000,U,26,False
+1221,South Brunswick Twp,35.6,44,,2 ESTHER DRIVE EAST,single-family,2024-10-22,525000,U,26,True
+1221,South Brunswick Twp,23,6.17,,290 FRESH PONDS ROAD,single-family,2024-12-19,375000,U,10,True
+1221,South Brunswick Twp,31.10,1,,5 LARKSPUR DRIVE,single-family,2025-06-13,905000,U,32,True
+1221,South Brunswick Twp,416,14,,91 OAKEY DRIVE,single-family,2025-10-10,610000,U,26,False
+1221,South Brunswick Twp,404,35,,18 CHRISTOPHER AVE,single-family,2025-10-23,530000,U,26,False
+1223,South River Boro,322,2,,185 WHITEHEAD AVE,single-family,2024-06-27,626000,U,07,False
+1223,South River Boro,34,4,,12 FLORENCE AVE,single-family,2024-07-23,550000,U,07,False
+1223,South River Boro,137.1,1,,26 SNAPPER AVE,single-family,2024-08-06,540000,U,07,False
+1223,South River Boro,219.1,3,,36 GARDEN ST,single-family,2024-10-17,290000,U,10,True
+1223,South River Boro,175,13.2,,13 CLARK ST,single-family,2025-03-06,285000,U,01,True
+1224,Spotswood Boro,104,2,C0805,289 MAIN STREET 8-E,condo,2025-02-06,220000,U,26,True
+1225,Woodbridge Twp,389.6,358,,33 GRAND AVE,single-family,2024-02-20,545000,U,05,False
+1225,Woodbridge Twp,478.2,19,,300 CHARLES ST,single-family,2024-06-28,500000,U,07,False
+1225,Woodbridge Twp,425.5,169.1,,227 NEW DOVER RD,single-family,2024-07-17,450000,U,07,False
+1225,Woodbridge Twp,711.2,519,,17 MEADE ST,single-family,2024-07-24,450000,U,07,False
+1225,Woodbridge Twp,440.5,16,,34 BRADFORD PL,single-family,2024-07-29,435000,U,07,False
+1225,Woodbridge Twp,479.3,12,,241 E ISELIN PKWY,single-family,2024-07-31,605000,U,07,False
+1225,Woodbridge Twp,936,385,,148 CHESTNUT ST,single-family,2024-08-01,465000,U,07,False
+1225,Woodbridge Twp,442.4,18,,98 TRIESTE ST,single-family,2024-08-02,550000,U,07,False
+1225,Woodbridge Twp,7.14,1.1,,138 LUTHER AVE,single-family,2024-08-07,415000,U,07,False
+1225,Woodbridge Twp,526,7.1,,87 S FULTON ST,single-family,2024-08-30,430000,U,07,False
+1225,Woodbridge Twp,509.4,12,,18 SPENCER AVE,single-family,2024-08-30,580000,U,07,False
+1225,Woodbridge Twp,516.6,33,,178 IRENE CT,single-family,2024-09-03,567000,U,07,False
+1225,Woodbridge Twp,349.2,366,,944 MAIN ST,single-family,2024-09-10,469000,U,07,False
+1225,Woodbridge Twp,413.19,39,,26 VALLEY RD,single-family,2024-09-17,625000,U,07,False
+1225,Woodbridge Twp,403.6,1,,106 EDWARD ST,single-family,2024-09-19,500000,U,07,False
+1225,Woodbridge Twp,517.7,95,,132 FLORENCE AVE,single-family,2024-09-19,486000,U,07,False
+1225,Woodbridge Twp,448.16,791,,51 WARWICK ST,single-family,2024-09-26,490000,U,07,False
+1225,Woodbridge Twp,15.6,7,,478 CROWS MILL RD,single-family,2024-10-01,375000,U,07,True
+1225,Woodbridge Twp,504.3,37,,343 CYPRESS DR,single-family,2024-10-03,590000,U,07,True
+1225,Woodbridge Twp,569.1,114.1,,635 BARRON AVE,single-family,2024-10-04,575000,U,07,True
+1225,Woodbridge Twp,362.3,8,,110 SWARTHMORE TERR,single-family,2024-10-09,535000,U,07,True
+1225,Woodbridge Twp,263.3,3,,175 CLINTON ST,single-family,2024-10-11,436500,U,07,True
+1225,Woodbridge Twp,848.23,21,,403 HUDSON BLVD,single-family,2024-10-15,390000,U,07,True
+1225,Woodbridge Twp,290.3,14.2,,36 DOROTHY ST,single-family,2024-10-23,505000,U,07,True
+1225,Woodbridge Twp,1079.9,8,,47 SPRUCE ST,single-family,2024-10-25,452000,U,07,True
+1225,Woodbridge Twp,408,1.1,C1351,135-A OVERLOOK CT,condo,2024-10-25,365000,"U, later record N",04,True
+1225,Woodbridge Twp,518.3,34,,13 FREDERICK AVE,single-family,2024-11-05,390000,U,10,True
+1225,Woodbridge Twp,859.13,31,,32 AVENEL ST,two-family,2024-11-05,605000,U,07,True
+1225,Woodbridge Twp,59.81,11,,1 MARCH PL,single-family,2024-11-11,505000,U,07,True
+1225,Woodbridge Twp,373.14,84,,203 BERKLEY CT,single-family,2024-11-20,480000,U,07,True
+1225,Woodbridge Twp,142,51,,18 S SECOND ST,single-family,2024-11-21,480000,U,07,True
+1225,Woodbridge Twp,4.7,18,,96 WORDEN AVE,single-family,2024-11-22,435000,U,07,True
+1225,Woodbridge Twp,716,189.2,,164 WOODBRIDGE AVE,two-family,2024-12-13,500000,U,07,True
+1225,Woodbridge Twp,327.3,21,,454 FORD AVE,single-family,2024-12-19,460000,U,10,True
+1225,Woodbridge Twp,155,231,,106 FAIRFIELD AVE,single-family,2024-12-20,425000,U,08,True
+1225,Woodbridge Twp,1079.2,1,,61 HAGAMAN ST,single-family,2024-12-26,408220,U,31,True
+1225,Woodbridge Twp,600.6,15,,152 HILLSIDE AVE,single-family,2024-12-30,550000,U,07,True
+1225,Woodbridge Twp,16.1,35,,427 CROWS MILL RD,single-family,2024-12-30,330000,U,10,True
+1225,Woodbridge Twp,563.2,468,,627 BAMFORD AVE,single-family,2025-01-08,569000,U,07,True
+1225,Woodbridge Twp,409.2,59.2,,194 GROVE AVE,single-family,2025-01-17,425000,U,07,True
+1225,Woodbridge Twp,563.28,19,,53 MELBOURNE CT,single-family,2025-01-31,540000,"U, later record N",04,True
+1225,Woodbridge Twp,5.10,27,,62 NEW BRUNSWICK AVE,single-family,2025-02-01,460000,U,07,True
+1225,Woodbridge Twp,4.15,1407,,99 LEE AVE,single-family,2025-04-23,435000,U,07,True
+1225,Woodbridge Twp,505.2,19.1,,109 JORDAN RD,single-family,2025-04-24,885000,U,10,True
+1225,Woodbridge Twp,855.9,443,,53A COMMERCIAL AVE,single-family,2025-04-25,365900,U,10,True
+1225,Woodbridge Twp,477.2,21.2,,26 KNOLLWOOD LN,single-family,2025-04-29,1400000,U,10,True
+1225,Woodbridge Twp,620,74,,103 FIRST AVE,two-family,2025-05-08,561000,U,10,True
+1225,Woodbridge Twp,401.2,11,,220 ELLSWORTH ST,single-family,2025-06-02,633000,U,10,True
+1225,Woodbridge Twp,252,100,C1029,1029 CRICKET LN,condo,2025-06-13,285000,U,10,True
+1225,Woodbridge Twp,511.1,131,,69 CLARIDGE PL,single-family,2025-06-27,600000,"U, later record N",04,True
+1225,Woodbridge Twp,525.3,118,,109 RUSSELL ST,single-family,2025-07-08,530000,U,32,True
+1225,Woodbridge Twp,408,1.1,C0892,89-B GOLDEN SQ,condo,2025-08-06,359900,U,31,True
+1225,Woodbridge Twp,589,9,,682 LEONE ST,single-family,2025-08-19,550000,U,31,True
+1225,Woodbridge Twp,309.13,5,,20 WICK DR,single-family,2025-09-04,655000,U,31,True
+1225,Woodbridge Twp,783,59,,313 DEMOREST AVE,single-family,2025-09-08,484000,U,32,True
+1225,Woodbridge Twp,474.1,11,,36 AMHERST AVE,single-family,2025-10-30,435000,U,32,False
+1225,Woodbridge Twp,156,151,,10 MARY AVE,single-family,2025-12-11,535000,"U, later record N",04,False
