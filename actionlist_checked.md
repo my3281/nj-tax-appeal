@@ -85,14 +85,14 @@
   > **Comment: Checked.**
   >
   > Proposed rule: living area “equal” within 100 sq ft; overall “inferior” / “superior” when the net adjustment excluding time is above +5% / below −5%, otherwise “similar”; “undetermined” when lot, year built or class is missing. Labels exclude condition (no data).
-- [x] **Add a location adjustment using grouped sales medians.**
+- [ ] **Add a location adjustment using grouped sales medians.**
   - Use 18–24 months of usable SR1A sales before the valuation date in the same municipality, matched on architectural style and a narrow GLA range. Use this longer window only to estimate the location adjustment.
   - Group sales by the subject’s location or exposure (A) and the comp’s (B), such as an arterial road versus a quiet street. Check that the groups have similar median GLA, age and condition before using the ratio.
   - For each group, calculate the median of individual sale prices per square foot after adjusting prices to October 1. Apply `(median A / median B) − 1` to the comp’s time-adjusted sale price before other property adjustments. For example, $305/sq ft versus $325/sq ft gives −6.15%, or −$40,000 on a $650,000 comp using the unrounded ratio.
   > **Comment: Checked.**
   >
   > Not feasible as specified yet: (1) no field for location or exposure (arterial vs quiet street); it would have to be derived from the state road layer; (2) style is known for only 12% of single-family homes, so grouping by style drops 88% of sales; (3) SR1A files are complete only from June 2024, about 16 months before 10/1/2025, not 18–24. Even without style, town × 10% GLA groups have a median of 3 sales, before splitting by location. Next steps: derive road exposure from the state road layer, add the 2024 SR1A file, and group without style (town × 20% GLA band: median 5 sales).
-- [x] **Find a data source for municipal market trends.** Use a municipality-level repeat-sales index or rolling median sale price per square foot to calculate time adjustments.
+- [ ] **Find a data source for municipal market trends.** Use a municipality-level repeat-sales index or rolling median sale price per square foot to calculate time adjustments.
   > **Comment: Checked.**
   >
   > No single source covers every town. Proposed: town rolling median price per sq ft where a quarter has at least 20 usable sales (47% of town-quarters), county trend elsewhere, FHFA index as a cross-check.
