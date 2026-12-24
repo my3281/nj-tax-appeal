@@ -34,8 +34,6 @@
   > **Comment: Checked.**
   >
   > Per the state appraisal manual, living area is finished, heated space above ground; basements are priced separately. SR1A does not say.
-  >
-  > Unconfirmed: how the lower level of split-level, bi-level and raised-ranch homes is counted (21% of homes with a known style). Next step: ask two or three assessors.
 - [x] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
   > **Comment: Done.**
 - [x] **Display architectural style** for the subject property and each comparable sale when available.
