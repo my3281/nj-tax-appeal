@@ -25,6 +25,6 @@ for f in ['Sales2025.txt','Sales2026.txt']:
         if L[369:378].strip():
             if ab==mb and al==ml and aq.startswith('C') and not a2: qual=aq
             else: multi=True
-        rows.append(dict(file=f,muni=L[0:4],block=mb,lot=ml,squal=qual,multi=multi,pclass=pc,un=L[33],nu=L[34:37].strip(),
+        rows.append(dict(file=f,muni=L[0:4],block=mb,lot=ml,squal=qual,multi=multi,pclass=pc,un=L[33],nu=L[34:37].strip(),anu=L[638:641].strip(),
             reported=num(L[37:46]),verified=num(L[46:55]),deed_date=ymd(L[338:344]),yb_s=num(L[652:656]),living=num(L[656:663]),addr=L[297:322].strip(),tot=num(L[73:82]),ayr=L[624:626]))
 S=pd.DataFrame(rows); S.to_pickle('sales_raw.pkl'); print(len(S)); print(S.groupby(['pclass','multi']).size()); print('condo-qual sales',(S.squal!='').sum())

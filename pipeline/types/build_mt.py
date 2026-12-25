@@ -29,6 +29,7 @@ print(S.p_type.value_counts().to_dict())
 S['price']=S.verified.where(S.verified>0,S.reported)
 def funnel(D,lab):
     out=[]; m=D.un=='U'; out.append(('usable per the state (U)',int(m.sum())))
+    m&=D.anu==''; out.append(('no NU code from the assessor either',int(m.sum())))
     m&=~D.multi; out.append(('single-parcel (or single condo unit) sale',int(m.sum())))
     m&=D.price>=10000; m&=D.deed_date.notna(); out.append(('price >= $10k and valid date',int(m.sum())))
     m&=D.living.fillna(0)>0; out.append(('living area recorded',int(m.sum())))

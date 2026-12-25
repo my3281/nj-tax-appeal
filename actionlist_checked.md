@@ -5,9 +5,14 @@
 - [x] **Confirm the arm’s-length sales filter excludes all 33 non-usable (NU) categories under N.J.A.C. 18:12-1.1.** Match the final comparable sales to raw SR1A records. Verify that every sale is marked `U` and flag any conflicting NU codes for review.
   > **Comment: Checked.**
   >
-  > **Conflicting NU codes:** 958 comps (563 in the comp window) are marked `U` by the state but carry an NU code from the assessor, mostly 07, 26 and 10. The state's `U` decides, so they stay as comps. All 958 are listed for manual review in `nu_conflict_review.csv`; they are not yet flagged in the app.
+  > **Conflicting NU codes:** 958 comps (563 in the comp window) are marked `U` by the state but carry an NU code from the assessor, mostly 07, 26 and 10. They are removed from the comps. The list is in `nu_conflict_review.csv`.
   >
-  > **Code 27** (sale before a revaluation or reassessment takes effect): Done.
+  > | Scope | Comps | With assessor NU code | Share |
+  > | --- | --- | --- | --- |
+  > | All comps | 22,708 | 958 | 4.2% |
+  > | In comp window (10/1/2024–9/30/2025) | 11,819 | 563 | 4.8% |
+  >
+  > **Code 27** (sale before a revaluation or reassessment takes effect): removed from the comps.
 - [ ] **Expand coverage to all New Jersey municipalities across all 21 counties.** Keep comparable sales within the subject property’s municipality, including when search criteria are relaxed.
 - [x] **Show straight-line distance in miles and compass direction** from the subject property to each comparable sale (e.g., “0.4 mi NW”).
   > **Comment: Done.**

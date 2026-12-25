@@ -34,7 +34,7 @@ for f in ['Sales2025.txt', 'Sales2026.txt']:
         if key not in vu.index: steps['x not in the v2 single-family list (two-family, condo, etc.)'] += 1; continue
         steps['2 matched to a v2 single-family home'] += 1
         rows.append(dict(
-            file=f, key=key, un=line[33], nu=line[34:37].strip(),
+            file=f, key=key, un=line[33], nu=line[34:37].strip(), anu=line[638:641].strip(),
             reported=num(line[37:46]), verified=num(line[46:55]),
             land_at_sale=num(line[55:64]), bldg_at_sale=num(line[64:73]), total_at_sale=num(line[73:82]),
             deed_date=ymd(line[338:344]), recorded=ymd(line[344:350]),
@@ -47,6 +47,7 @@ steps['3 same sale in both files removed'] = len(s); print('dups across files re
 s['price'] = s.verified.where(s.verified > 0, s.reported)
 st = []
 m = s.un == 'U'; st.append(('4 usable per the state (U)', m.sum()))
+m &= s.anu == ''; st.append(('4b no NU code from the assessor either', m.sum()))
 m &= s.addl_lot == ''; st.append(('5 single-parcel sale', m.sum()))
 m &= s.price >= 10000; st.append(('6 price >= $10,000', m.sum()))
 m &= s.deed_date.notna(); st.append(('7 valid deed date', m.sum()))
