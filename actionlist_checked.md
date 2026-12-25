@@ -44,6 +44,22 @@
   > | Condo | 2,402 | 28.4 | 13.0 | 134 | 599 |
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
+  >
+  > What counts as a qualifying sale, by its status in the app's comparable grid:
+  >
+  > | Position in the grid | Status | Meaning | Counted as qualifying |
+  > | --- | --- | --- | --- |
+  > | Comp 1–5 | used | Passes the limits and the adjustment limits |
+  > |  used in the value | Yes |
+  > | Comp with * | used, over limit | Passes the limits but its adjustments exceed 25% gross or 15% net |
+  > |  used because fewer than three comps passed | Yes |
+  > | Candidate | skipped: gross / net adjustment over… | Passes the limits but its adjustments exceed 25% gross or 15% net |
+  > |  not used | Yes |
+  > | Candidate | qualifies, not needed | Passes all limits |
+  > |  not used because five comps were already chosen | Yes |
+  > | Candidate | fails: living area / lot / year built… | Breaks at least one limit (marked in red) | No |
+  >
+  > All candidates (the N in “X used of N candidates”) = every same-type, located sale in the municipality in the window, including those that fail.
 - [ ] **Display architectural style** for the subject property and each comparable sale when available.
   > **Comment: Checked. Not feasible yet.**
   >
