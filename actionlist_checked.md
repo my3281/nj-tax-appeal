@@ -49,14 +49,10 @@
   >
   > | Position in the grid | Status | Meaning | Counted as qualifying |
   > | --- | --- | --- | --- |
-  > | Comp 1–5 | used | Passes the limits and the adjustment limits |
-  > |  used in the value | Yes |
-  > | Comp with * | used, over limit | Passes the limits but its adjustments exceed 25% gross or 15% net |
-  > |  used because fewer than three comps passed | Yes |
-  > | Candidate | skipped: gross / net adjustment over… | Passes the limits but its adjustments exceed 25% gross or 15% net |
-  > |  not used | Yes |
-  > | Candidate | qualifies, not needed | Passes all limits |
-  > |  not used because five comps were already chosen | Yes |
+  > | Comp 1–5 | used | Passes the limits and the adjustment limits, used in the value | Yes |
+  > | Comp with * | used, over limit | Passes the limits but its adjustments exceed 25% gross or 15% net, used because fewer than three comps passed | Yes |
+  > | Candidate | skipped: gross / net adjustment over… | Passes the limits but its adjustments exceed 25% gross or 15% net, not used | Yes |
+  > | Candidate | qualifies, not needed | Passes all limits, not used because five comps were already chosen | Yes |
   > | Candidate | fails: living area / lot / year built… | Breaks at least one limit (marked in red) | No |
   >
   > All candidates (the N in “X used of N candidates”) = every same-type, located sale in the municipality in the window, including those that fail.
