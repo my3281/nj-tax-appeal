@@ -7,11 +7,6 @@
   >
   > **Conflicting NU codes:** 958 comps (563 in the comp window) are marked `U` by the state but carry an NU code from the assessor, mostly 07, 26 and 10. The state's `U` decides, so they stay as comps. All 958 are listed for manual review in `nu_conflict_review.csv`; they are not yet flagged in the app.
   >
-  > | Scope | Comps | With assessor NU code | Share |
-  > | --- | --- | --- | --- |
-  > | All comps | 22,708 | 958 | 4.2% |
-  > | In comp window (10/1/2024–9/30/2025) | 11,819 | 563 | 4.8% |
-  >
   > **Code 27** (sale before a revaluation or reassessment takes effect): Done.
 - [ ] **Expand coverage to all New Jersey municipalities across all 21 counties.** Keep comparable sales within the subject property’s municipality, including when search criteria are relaxed.
 - [x] **Show straight-line distance in miles and compass direction** from the subject property to each comparable sale (e.g., “0.4 mi NW”).
@@ -21,7 +16,7 @@
   >
   > Re-downloaded all Class 2 parcels. Homes with no location: single-family 0.3%, two- to four-family 0%, condo 2.2% (before 0.5%, 6.2–16.1%, 3.8%). Two- to four-family homes located only by block center: under 1% (before 84–92%).
   >
-  > Penalty: a sale with no location scores 10 points, as if 2 km (1.24 mi) away (before 1 point, 200 m).
+  > Sales with no location are no longer used as comps.
 - [x] **Explain each closer qualifying sale skipped in favor of a farther one.** Cite the deciding difference, such as a closer match in living area. The project’s research checklist calls for this so appeal reviewers can see why the farther sale is more comparable. No specific NJ authority is cited.
   > **Comment: Done.**
 - [x] **Test a hard ±20% gross living area (GLA) limit.** Only allow comps with 80% to 120% of the subject’s GLA, even when fewer than three qualify. Apply an extra ranking penalty for differences greater than 15% in either direction. Measure the impact on comp availability and valuation accuracy.
@@ -51,6 +46,11 @@
   >
   > Style is known for 12% of single-family homes (parsed from MOD-IV building descriptions, mostly in 11 of 117 towns) and for none of the other types.
 - [ ] **Investigate sources of architectural style data**, starting with RentCast, to fill gaps in the property records.
+  > **Comment: Checked.**
+  >
+  > RentCast (Frank's Edgewater 07020 sample, 149 properties) adds only bedrooms and bathrooms (about 70% of single-family homes). Its `architectureType` is mostly “Townhouse” or “Condo / Apartment”, not a style, and it has no condition or quality and almost no basement, garage, pool or fireplace data.
+  >
+  > Still missing, by priority: (1) architectural style, condition and quality; (2) basement, garage, pool and fireplace.
 - [ ] **Find a data source for property condition on a 1–5 scale** (Poor, Fair, Good, Very Good, Excellent).
   > **Comment: Checked.**
   >

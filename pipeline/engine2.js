@@ -9,7 +9,7 @@
   const RELAX = { sqft: 0.40, yb: 30, lot: 1.00, cls: 2, stories: false };
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
-  const NO_LOC = 10;                                                  // score for a sale with no location: like one 2 km (1.24 mi) away
+  const located = c => c.lat != null && c.lon != null;              // a sale with no location is never a comp or candidate
   // Soft limits: a sale outside ±20% living area or ±25% lot stays eligible but ranks lower.
   const SOFT = { sqft: 0.20, lot: 0.25, pen: (root.PTA_PEN ?? 2) };
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
@@ -67,7 +67,7 @@
   function parts(s, c) {
     const d = km(s, c), W = root.PTA_W || {d: 5, s: 20};
     return {
-      dist: d == null ? NO_LOC : d * W.d,
+      dist: d == null ? 0 : d * W.d,                                    // 0 only when the subject itself has no location
       sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s + (c.sqft < s.sqft * (1 - SOFT.sqft) - 1e-9 || c.sqft > s.sqft * (1 + SOFT.sqft) + 1e-9 ? SOFT.pen : 0),
       yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
       lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot))
@@ -112,7 +112,7 @@
     const ty = s.type || '1';
     if (ty !== '1' && m.bt && m.bt[ty]) m = Object.assign({}, m, { b: m.bt[ty] });
     const allComps = comps;
-    comps = comps.filter(c => (c.type || '1') === ty);
+    comps = comps.filter(c => (c.type || '1') === ty && located(c));
     const pool = comps.filter(c => c.id !== s.id && c.date <= WIN.to);       // id = block|lot (|qualifier for condos); the subject's own sale is never a comp
     let relaxed = false, nextType = false;
     let cand = pool.filter(c => c.date >= WIN.from && passes(s, c, STRICT));
@@ -121,7 +121,7 @@
     // (2 <-> 3, 3 <-> 2 and 4, 4 <-> 3; never single-family or condo). Adjusted with the subject type's rates, no unit-count
     // adjustment; ranked after every same-type sale and flagged.
     if (cand.length < MIN_COMPS && NEXT_TYPE[ty]) {
-      const extra = allComps.filter(c => NEXT_TYPE[ty].includes(c.type || '1') && c.id !== s.id && c.date >= WIN.fromWide && c.date <= WIN.to && passes(s, c, RELAX));
+      const extra = allComps.filter(c => NEXT_TYPE[ty].includes(c.type || '1') && located(c) && c.id !== s.id && c.date >= WIN.fromWide && c.date <= WIN.to && passes(s, c, RELAX));
       if (extra.length) { nextType = true; cand = cand.concat(extra); }
     }
     // Same type first, then same street within SAME_ST_KM (by score), then everything else by score.
