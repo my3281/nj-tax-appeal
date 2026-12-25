@@ -26,8 +26,6 @@
   > **Comment: Done.**
 - [x] **Test a hard ±20% gross living area (GLA) limit.** Only allow comps with 80% to 120% of the subject’s GLA, even when fewer than three qualify. Apply an extra ranking penalty for differences greater than 15% in either direction. Measure the impact on comp availability and valuation accuracy.
   > **Comment: Done.**
-  >
-  > Living areas more than 20% away from the subject's add 2 points to the similarity score (no hard limit).
 - [x] **Clarify the homeowner’s living area input.** Ask for finished above-grade square footage only. Exclude all basements, even finished ones, when entering or confirming the recorded area.
   > **Comment: Done.**
 - [x] **Verify whether SR1A living area consistently excludes finished basements.** Document any exceptions or uncertainties.
@@ -37,13 +35,13 @@
 - [x] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
   > **Comment: Done.**
   >
-  > | Type | Recorded sales in window | Test subjects (homes sold in the window) | Avg. qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
-  > | --- | --- | --- | --- | --- | --- | --- |
-  > | Single-family | 9,250 | 7,706 | 18.0 | 4.6 | 158 | 3,332 |
-  > | Two-family | 1,348 | 1,183 | 13.6 | 2.9 | 69 | 728 |
-  > | Three-family | 403 | 385 | 28.7 | 6.5 | 7 | 175 |
-  > | Four-family | 102 | 92 | 10.3 | 1.4 | 14 | 71 |
-  > | Condo | 2,453 | 2,453 | 30.8 | 12.9 | 55 | 606 |
+  > | Type | Sales in window (test subjects) | Avg. qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
+  > | --- | --- | --- | --- | --- | --- |
+  > | Single-family | 7,364 | 12.1 | 3.7 | 740 | 3,946 |
+  > | Two-family | 1,080 | 8.6 | 2.2 | 220 | 754 |
+  > | Three-family | 352 | 21.3 | 5.3 | 37 | 171 |
+  > | Four-family | 81 | 6.7 | 1.1 | 26 | 66 |
+  > | Condo | 2,402 | 28.4 | 13.0 | 134 | 599 |
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
 - [ ] **Display architectural style** for the subject property and each comparable sale when available.
@@ -71,13 +69,9 @@
   - 20–49 years old → ±15 years
   - 50–79 years old → ±20 years
   - 80 years or older → ±30 years
-  > **Comment: Tested.**
-  >
-  > Usable results drop 1–2.5 points by type (single-family 84.4% → 82.4%); median error within 0.3 points (single-family 10.1% → 10.2%).
+  > **Comment: Done.**
 - [x] **Set a hard ±25% lot-size limit.** When both lot sizes are known, accept only comps with 75% to 125% of the subject’s lot size. Keep this limit even when fewer than three sales qualify.
   > **Comment: Done.**
-  >
-  > Lots more than 25% away from the subject's add 2 points to the similarity score (no hard limit).
 - [x] **Find alternative data sources for missing tax block and lot identifiers.** Prioritize 2–4-unit homes and condos, where the gaps are concentrated.
   > **Comment: Checked.**
   >
