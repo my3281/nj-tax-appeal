@@ -107,6 +107,18 @@
   > **Comment: Checked.**
   >
   > No single source covers every town. Proposed: town rolling median price per sq ft where a quarter has at least 20 usable sales (47% of town-quarters), county trend elsewhere, FHFA index as a cross-check.
+  >
+  > **Time adjustment now in the app:** one straight-line trend per county and property type, replacing the municipal three-segment trends that some outliers pushed to large adjustments (up to 24% in Oakland Boro). Each slope comes from a robust (Huber) log-price regression on the county's usable sales in the comp window (10/1/2024–9/30/2025), with living area, lot, age, building class, stories, garage spaces and a term for each municipality. Single-family and condo use their own slope. A two- to four-family type with 100 or more sales uses its own slope; with fewer, it uses the county's pooled two- to four-family slope (all those sales together, with a term for each unit count). The other rates are unchanged.
+  >
+  > | County | Single-family | Two-family | Three-family | Four-family | Condo |
+  > | --- | --- | --- | --- | --- | --- |
+  > | Bergen | +11.9% (2,888) | +1.0% (368) | +1.5% (34, pooled) | +1.5% (8, pooled) | +9.2% (978) |
+  > | Essex | +9.6% (2,057) | +8.2% (537) | +5.9% (304) | +9.1% (63, pooled) | +2.7% (522) |
+  > | Middlesex | +6.3% (2,419) | −3.3% (175) | −2.4% (14, pooled) | −2.4% (10, pooled) | +3.4% (902) |
+  >
+  > Annual change, with the number of sales in brackets. Pooled two- to four-family sales: Bergen 410, Essex 904, Middlesex 199. Slopes are in `pipeline/time_slopes.csv`. The Bergen and Middlesex two-family and pooled slopes are not distinguishable from zero.
+  >
+  > Result: the largest time adjustment falls from 24% to 11%. Median error changes by 0.1–0.4 points (single-family 10.4% → 10.5%, two-family 12.3% → 12.7%, condo 6.8% → 7.0%).
 - [x] **Set a 100 sq ft minimum difference for GLA adjustments.** Apply $0 when the absolute difference is under 100 sq ft. Apply the usual adjustment at 100 sq ft or more.
   > **Comment: Done.**
 - [x] **Apply $0 lot-size adjustment within ±10%** of the subject’s lot size, including both endpoints.
