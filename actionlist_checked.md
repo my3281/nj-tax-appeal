@@ -87,7 +87,18 @@
 - [x] **Find alternative data sources for missing tax block and lot identifiers.** Prioritize 2–4-unit homes and condos, where the gaps are concentrated.
   > **Comment: Checked.**
   >
-  > Block and lot are complete in MOD-IV; nothing was missing. The gaps were in coordinates (fixed, see the coordinates item) and in condo matching: 190 of 2,795 usable in-window condo sales (7%) are not tied to a unit, not yet fixed.
+  > Block and lot are complete in MOD-IV; nothing was missing. The gaps were in coordinates (fixed, see the coordinates item) and in condo matching.
+  >
+  > Condo matching: SR1A lists only the complex's block and lot, so each sale is matched to its MOD-IV unit (block, lot and qualifier) by the qualifier in the SR1A additional-lot field, then the unit number in the address, then the assessed value at sale. Of 2,736 usable condo sales in the comp window, 2,549 (93%) are matched to a unit: qualifier 16, address 2,373, assessed value 160. The other 187 are not used as comps:
+  >
+  > | Reason not matched | Sales |
+  > | --- | --- |
+  > | Several units share the address (no unit number in MOD-IV or SR1A) and the same assessed value | 173 |
+  > | SR1A address not found under that block and lot in MOD-IV | 9 |
+  > | SR1A address has no house number | 3 |
+  > | Several units share the address and none has the assessed value | 2 |
+  >
+  > Mostly in Hackensack (92) and Newark (28).
 - [ ] **Find individual apartment sales for Class 4C properties.** Identify a source for unit-level transactions and exclude whole-building sales from unit-level comparisons.
   > **Comment: Checked.**
   >
