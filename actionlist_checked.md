@@ -106,8 +106,6 @@
 - [ ] **Find a data source for municipal market trends.** Use a municipality-level repeat-sales index or rolling median sale price per square foot to calculate time adjustments.
   > **Comment: Checked.**
   >
-  > No single source covers every town. Proposed: town rolling median price per sq ft where a quarter has at least 20 usable sales (47% of town-quarters), county trend elsewhere, FHFA index as a cross-check.
-  >
   > **Time adjustment now in the app:** one straight-line trend per county and property type, replacing the municipal three-segment trends that some outliers pushed to large adjustments (up to 24% in Oakland Boro). Each slope comes from a robust (Huber) log-price regression on the county's usable sales in the comp window (10/1/2024–9/30/2025), with living area, lot, age, building class, stories, garage spaces and a term for each municipality. Single-family and condo use their own slope. A two- to four-family type with 100 or more sales uses its own slope; with fewer, it uses the county's pooled two- to four-family slope (all those sales together, with a term for each unit count). The other rates are unchanged.
   >
   > | County | Single-family | Two-family | Three-family | Four-family | Condo |
