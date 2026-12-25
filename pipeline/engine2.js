@@ -84,7 +84,7 @@
   }
 
   // Sequential multiplicative adjustments using the municipal coefficients (b_*)
-  // Time trend: piecewise linear in months from 10/1/2025 (knots b.months_k); building class: one level per band (edges b.cls_e).
+  // Time trend: b.months per month from 10/1/2025, one straight line per county and property type (fit_time.py; the hinge terms are 0); building class: one level per band (edges b.cls_e).
   function timeF(b, mo) { return b.months * mo + (b.months_k || []).reduce((t, k, j) => t + b['months_h' + (j + 1)] * Math.max(mo - k, 0), 0); }
   function clsV(b, x) { if (!b.cls_e) return b.cls * x; let j = 0; while (j < b.cls_e.length && b.cls_e[j] <= x) j++; return j ? b['cls_s' + j] : 0; }
   function adjust(s, c, b) {
