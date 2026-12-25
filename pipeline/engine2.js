@@ -5,13 +5,14 @@
   // Comps must close in the pre-tax year, 10/1/2024 - 9/30/2025 (state and county board guidance). The window is never
   // widened: when fewer than 3 sales qualify, only the size/age/lot/class/stories limits are relaxed.
   const WIN = { from: '2024-10-01', to: '2025-09-30', fromWide: '2024-10-01' };
-  const STRICT = { sqft: 0.25, yb: 15, lot: 0.50, cls: 1, stories: true };
-  const RELAX = { sqft: 0.40, yb: 30, lot: 1.00, cls: 2, stories: false };
+  // Hard limits on living area (80-120% of the subject's), lot (75-125%) and year built (by the subject's age) hold in both
+  // rounds; only building class and stories are relaxed when fewer than 3 sales qualify.
+  const STRICT = { sqft: 0.20, lot: 0.25, cls: 1, stories: true };
+  const RELAX = { sqft: 0.20, lot: 0.25, cls: 2, stories: false };
+  const YB_BY_AGE = [[20, 10], [50, 15], [80, 20], [Infinity, 30]];   // subject age under 20 -> ±10 years, 20-49 -> ±15, 50-79 -> ±20, 80+ -> ±30
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
   const located = c => c.lat != null && c.lon != null;              // a sale with no location is never a comp or candidate
-  // Soft limits: a sale outside ±20% living area or ±25% lot stays eligible but ranks lower.
-  const SOFT = { sqft: 0.20, lot: 0.25, pen: (root.PTA_PEN ?? 2) };
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
   const NOADJ = { sqft: 100, lot: 0.10 };
   const HIGH_SIM = 10;                                                // similarity score at or below this = high-similarity comp
@@ -39,6 +40,7 @@
   const lnLot = a => a > 0 ? Math.log(Math.min(Math.max(a, 0.02), 10)) : null;
   const age = y => y ? Math.min(Math.max(2026 - y, 0), 150) : null;
   const both = (a, b) => a != null && b != null;
+  const ybLimit = y => YB_BY_AGE.find(([a]) => age(y) < a)[1];       // year-built limit for a subject built in year y
 
   // Street name without house number, unit or punctuation; suffixes and directions in one spelling (AVENUE = AVE, NORTH = N).
   const SUF = { AVENUE: 'AVE', AV: 'AVE', STREET: 'ST', ROAD: 'RD', DRIVE: 'DR', PLACE: 'PL', COURT: 'CT', LANE: 'LN', LA: 'LN',
@@ -54,9 +56,10 @@
   // Rules a sale breaks under threshold set T (empty list = qualifies).
   function fails(s, c, T) {
     const f = [];
-    if (Math.abs(Math.log(c.sqft / s.sqft)) > Math.log(1 + T.sqft)) f.push('living area');
-    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > T.yb) f.push('year built');
-    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && Math.abs(Math.log(c.lot / s.lot)) > Math.log(1 + T.lot)) f.push('lot');
+    const out = (a, b, r) => a < b * (1 - r) - 1e-9 || a > b * (1 + r) + 1e-9;
+    if (out(c.sqft, s.sqft, T.sqft)) f.push('living area');
+    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > ybLimit(s.yb)) f.push('year built');
+    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && out(c.lot, s.lot, T.lot)) f.push('lot');
     if (both(okCls(s.cls), okCls(c.cls)) && Math.abs(s.cls - c.cls) > T.cls) f.push('building class');
     if (T.stories && both(s.stories, c.stories) && s.stories !== c.stories) f.push('stories');
     return f;
@@ -68,10 +71,9 @@
     const d = km(s, c), W = root.PTA_W || {d: 5, s: 20};
     return {
       dist: d == null ? 0 : d * W.d,                                    // 0 only when the subject itself has no location
-      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s + (c.sqft < s.sqft * (1 - SOFT.sqft) - 1e-9 || c.sqft > s.sqft * (1 + SOFT.sqft) + 1e-9 ? SOFT.pen : 0),
+      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s,
       yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
-      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot))
-        + (s.lot > 0 && c.lot > 0 && (c.lot < s.lot * (1 - SOFT.lot) - 1e-9 || c.lot > s.lot * (1 + SOFT.lot) + 1e-9) ? SOFT.pen : 0) : 0.5,
+      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5,
       cls: both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5,
       time: Math.abs(months(c.date)) / 12 };
   }
@@ -226,6 +228,6 @@
     }
   }
 
-  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ, HIGH_SIM };
+  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, YB_BY_AGE, ybLimit, NOADJ, HIGH_SIM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

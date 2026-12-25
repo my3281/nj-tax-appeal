@@ -116,7 +116,7 @@ details p,details li{max-width:80ch;font-size:15px}
 <ol>
 <li><b>Houses.</b> Class 2 residential property in Bergen, Essex and Middlesex, excluding South Plainfield: single-family homes (the 21-field v2 dataset), two- to four-family homes (MOD-IV number of dwellings) and condo units (MOD-IV qualifier C…). Assessments and last year's tax come from the 2026 MOD-IV tax list. Coordinates from the NJ Office of GIS parcel layer are used only to measure distance between houses; where a lot is missing from that layer, the centre of its block is used.</li>
 <li><b>Comparable sales.</b> SR-1A deed records for 2024–2026 that the state marked usable and the assessor gave no non-usable code, single-lot, matched to a property in the dataset; a condo sale is matched to its unit by address or assessment. Living area comes from SR-1A. Sales more than 3.5 standard deviations from the county model are removed. Sales the state coded NU 27 (sold before a revaluation or reassessment took effect) with no other non-usable code are also used as comps, marked “NU 27 sale”; they are not used to fit the adjustment rates.</li>
-<li><b>Comp rules.</b> Same municipality and same property type (single-family, two-, three- or four-family, condo), except that a two- to four-family home with fewer than 3 qualifying sales under the relaxed limits also takes sales one unit count away (two- with three-family, three- with two- and four-family, four- with three-family), ranked after all same-type sales and adjusted at the subject type's rates with no unit-count adjustment; such a result is at most medium confidence; sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Within ±25% living area, ±15 years built, ±50% lot, ±1 building class, same stories (if fewer than 3 qualify, relaxed once to ±40%, ±30, ±100%, ±2, any stories). A sale more than 20% away in living area or 25% away in lot size adds 2 points to its score, so it ranks lower. Sales on the subject's street within 0.5 mi (0.8 km) come first (for a condo, units in the same complex); the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5). Sales with no location are never used. Distances are straight-line, in miles, with the compass direction from the subject. When a closer qualifying sale is passed over for a farther one, the results list it with the deciding reason: its adjustments exceed the limits, the farther comp is on the same street (or in the same complex) or of the same unit count, or the farther comp is a closer match on the feature that adds the most to the closer sale's score.</li>
+<li><b>Comp rules.</b> Same municipality and same property type (single-family, two-, three- or four-family, condo), except that a two- to four-family home with fewer than 3 qualifying sales under the relaxed limits also takes sales one unit count away (two- with three-family, three- with two- and four-family, four- with three-family), ranked after all same-type sales and adjusted at the subject type's rates with no unit-count adjustment; such a result is at most medium confidence; sold in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require; the window is never widened and sales after the valuation date are never used. Hard limits, never relaxed: living area 80–120% of the subject's, lot 75–125% (when both are known), and year built within ±10 years for a subject under 20 years old, ±15 for 20–49, ±20 for 50–79 and ±30 for 80 or older. Also within ±1 building class and the same stories; if fewer than 3 qualify, these two are relaxed once to ±2 classes and any stories. Sales on the subject's street within 0.5 mi (0.8 km) come first (for a condo, units in the same complex); the rest are ranked by distance, living area, age, lot, class and sale date. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is skipped. Up to five comps are used (appeals take 3 to 5). Sales with no location are never used. Distances are straight-line, in miles, with the compass direction from the subject. When a closer qualifying sale is passed over for a farther one, the results list it with the deciding reason: its adjustments exceed the limits, the farther comp is on the same street (or in the same complex) or of the same unit count, or the farther comp is a closer match on the feature that adds the most to the closer sale's score.</li>
 <li><b>Adjustments.</b> One log-price regression per municipality and property type on its own sales up to 9/30/2025 (living area, lot, age, stories, garage spaces; building class as bands, each with its own price level; sale month as a trend that can change slope at three points in the year, to follow seasonal swings), shrunk toward the county model for that type when sales are few. Condos are not adjusted for lot size or stories. Coefficients with an impossible sign (garage, lot, living area, age) are set to zero; a town whose own time trend would move a sale by more than 25% uses its county's trend. Each comp's price is adjusted to the subject and to 10/1/2025. Living area differences under 100 sq ft and lot sizes within ±10% of the subject's are not adjusted.</li>
 <li><b>Indicated value.</b> Weighted average of the 3–5 adjusted prices; lower gross adjustment, higher weight.</li>
 <li><b>Confidence.</b> High: at least three comps within the adjustment limits, strict rules, adjusted prices within 15% of each other. Medium: at least three comps within the limits, but relaxed rules or a wider spread. Low: fewer than three comps, or a comp over the limits. A low-confidence result gives no over/under verdict and is sent for manual review. A comp with a similarity score of 10 or less counts as high-similarity; with fewer than three such sales among the qualifying sales, the result shows “Few close matches” and is at most medium confidence.</li>
@@ -135,13 +135,14 @@ details p,details li{max-width:80ch;font-size:15px}
   // Comps must close in the pre-tax year, 10/1/2024 - 9/30/2025 (state and county board guidance). The window is never
   // widened: when fewer than 3 sales qualify, only the size/age/lot/class/stories limits are relaxed.
   const WIN = { from: '2024-10-01', to: '2025-09-30', fromWide: '2024-10-01' };
-  const STRICT = { sqft: 0.25, yb: 15, lot: 0.50, cls: 1, stories: true };
-  const RELAX = { sqft: 0.40, yb: 30, lot: 1.00, cls: 2, stories: false };
+  // Hard limits on living area (80-120% of the subject's), lot (75-125%) and year built (by the subject's age) hold in both
+  // rounds; only building class and stories are relaxed when fewer than 3 sales qualify.
+  const STRICT = { sqft: 0.20, lot: 0.25, cls: 1, stories: true };
+  const RELAX = { sqft: 0.20, lot: 0.25, cls: 2, stories: false };
+  const YB_BY_AGE = [[20, 10], [50, 15], [80, 20], [Infinity, 30]];   // subject age under 20 -> ±10 years, 20-49 -> ±15, 50-79 -> ±20, 80+ -> ±30
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
   const located = c => c.lat != null && c.lon != null;              // a sale with no location is never a comp or candidate
-  // Soft limits: a sale outside ±20% living area or ±25% lot stays eligible but ranks lower.
-  const SOFT = { sqft: 0.20, lot: 0.25, pen: (root.PTA_PEN ?? 2) };
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
   const NOADJ = { sqft: 100, lot: 0.10 };
   const HIGH_SIM = 10;                                                // similarity score at or below this = high-similarity comp
@@ -169,6 +170,7 @@ details p,details li{max-width:80ch;font-size:15px}
   const lnLot = a => a > 0 ? Math.log(Math.min(Math.max(a, 0.02), 10)) : null;
   const age = y => y ? Math.min(Math.max(2026 - y, 0), 150) : null;
   const both = (a, b) => a != null && b != null;
+  const ybLimit = y => YB_BY_AGE.find(([a]) => age(y) < a)[1];       // year-built limit for a subject built in year y
 
   // Street name without house number, unit or punctuation; suffixes and directions in one spelling (AVENUE = AVE, NORTH = N).
   const SUF = { AVENUE: 'AVE', AV: 'AVE', STREET: 'ST', ROAD: 'RD', DRIVE: 'DR', PLACE: 'PL', COURT: 'CT', LANE: 'LN', LA: 'LN',
@@ -184,9 +186,10 @@ details p,details li{max-width:80ch;font-size:15px}
   // Rules a sale breaks under threshold set T (empty list = qualifies).
   function fails(s, c, T) {
     const f = [];
-    if (Math.abs(Math.log(c.sqft / s.sqft)) > Math.log(1 + T.sqft)) f.push('living area');
-    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > T.yb) f.push('year built');
-    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && Math.abs(Math.log(c.lot / s.lot)) > Math.log(1 + T.lot)) f.push('lot');
+    const out = (a, b, r) => a < b * (1 - r) - 1e-9 || a > b * (1 + r) + 1e-9;
+    if (out(c.sqft, s.sqft, T.sqft)) f.push('living area');
+    if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > ybLimit(s.yb)) f.push('year built');
+    if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && out(c.lot, s.lot, T.lot)) f.push('lot');
     if (both(okCls(s.cls), okCls(c.cls)) && Math.abs(s.cls - c.cls) > T.cls) f.push('building class');
     if (T.stories && both(s.stories, c.stories) && s.stories !== c.stories) f.push('stories');
     return f;
@@ -198,10 +201,9 @@ details p,details li{max-width:80ch;font-size:15px}
     const d = km(s, c), W = root.PTA_W || {d: 5, s: 20};
     return {
       dist: d == null ? 0 : d * W.d,                                    // 0 only when the subject itself has no location
-      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s + (c.sqft < s.sqft * (1 - SOFT.sqft) - 1e-9 || c.sqft > s.sqft * (1 + SOFT.sqft) + 1e-9 ? SOFT.pen : 0),
+      sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s,
       yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
-      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot))
-        + (s.lot > 0 && c.lot > 0 && (c.lot < s.lot * (1 - SOFT.lot) - 1e-9 || c.lot > s.lot * (1 + SOFT.lot) + 1e-9) ? SOFT.pen : 0) : 0.5,
+      lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5,
       cls: both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5,
       time: Math.abs(months(c.date)) / 12 };
   }
@@ -356,7 +358,7 @@ details p,details li{max-width:80ch;font-size:15px}
     }
   }
 
-  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, SOFT, NOADJ, HIGH_SIM };
+  const api = { analyze, mi, bearing, timeF, months, km, street, fails, parts, VAL, WIN, STRICT, RELAX, GROSS_MAX, NET_MAX, MIN_COMPS, MAX_COMPS, SAME_ST_KM, NEXT_TYPE, YB_BY_AGE, ybLimit, NOADJ, HIGH_SIM };
   if (typeof module !== 'undefined') module.exports = api; else root.PTA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
