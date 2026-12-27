@@ -29,7 +29,7 @@ Home features come from a 21-field dataset assembled for this project. Eleven fi
 
 ## Method
 
-1. **Comparable selection.** Same municipality and same property type (single-family, two-, three- or four-family, condo); usable single-lot sale (state `U`, no NU code from the assessor, and no `N` record for the same deed) in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Hard limits, never relaxed: living area 80–120% of the subject's, lot 75–125%, year built ±10/±15/±20/±30 years for a subject under 20, 20–49, 50–79 and 80+ years old. Within ±1 building class and the same stories; if fewer than 3 qualify, these two (not the dates) are relaxed once to ±2 classes and any stories. Sales with no location are left out. Qualifying sales on the subject's street within 0.8 km (for a condo, units in the same complex) come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
+1. **Comparable selection.** Same municipality and same property type (single-family, two-, three- or four-family, condo); usable single-lot sale (state `U`, and no NU code from the assessor on any record of the deed) in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Hard limits, never relaxed: living area 80–120% of the subject's, lot 75–125%, year built ±10/±15/±20/±30 years for a subject under 20, 20–49, 50–79 and 80+ years old. Within ±1 building class and the same stories; if fewer than 3 qualify, these two (not the dates) are relaxed once to ±2 classes and any stories. Sales with no location are left out. Qualifying sales on the subject's street within 0.8 km (for a condo, units in the same complex) come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
 2. **Adjustments.** One log-price regression per municipality and property type, fitted only on sales up to 9/30/2025: living area and lot (logs), age, stories, garage spaces, building class as bands (each band its own price level), shrunk toward the county model for that type when sales are few, with extra shrinkage on the class bands; condos are not adjusted for lot or stories. Coefficients with an implausible sign are set to zero. Time is one straight-line trend per county and property type (`fit_time.py`): a robust (Huber) log-price regression on the county's sales in the comp window, with the same features and municipality fixed effects; a two- to four-family type with fewer than 100 such sales uses the county's pooled two- to four-family trend (with a term for each unit count). Slopes are in `pipeline/time_slopes.csv`. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
 3. **Value.** Weighted average of the 3–5 adjusted prices (lower gross adjustment, higher weight).
 4. **Chapter 123.** Assessment ÷ value compared with the municipality's average ratio ±15% (ratios above 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value, flagged only beyond a 10% margin. Over-assessed homes get a corrected assessment (value × average ratio) and an estimated yearly overpayment.
@@ -39,13 +39,13 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 
 | Type | Sales tested | Median abs. error | Mean abs. error | Within 10% |
 |---|---|---|---|---|
-| Single-family | 6,594 | 10.5% | 14.2% | 48% |
-| Two-family | 851 | 12.8% | 17.6% | 41% |
-| Three-family | 313 | 14.3% | 19.6% | 35% |
-| Four-family | 55 | 10.9% | 16.2% | 45% |
-| Condo unit | 2,252 | 7.0% | 10.1% | 63% |
+| Single-family | 6,613 | 10.5% | 14.2% | 48% |
+| Two-family | 858 | 12.7% | 17.6% | 41% |
+| Three-family | 315 | 14.8% | 19.7% | 35% |
+| Four-family | 55 | 11.5% | 16.1% | 45% |
+| Condo unit | 2,263 | 7.0% | 10.1% | 63% |
 
-Under the hard limits some sales find no qualifying comp and get no result: single-family 732, two-family 222, three-family 37, four-family 23, condo 135. They are not in the table.
+Under the hard limits some sales find no qualifying comp and get no result: single-family 740, two-family 220, three-family 37, four-family 26, condo 135. They are not in the table.
 
 Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
 

@@ -41,16 +41,18 @@ for f in ['Sales2025.txt', 'Sales2026.txt']:
             addl_lot=line[369:378].strip(), assess_year=line[624:626],
             sr1a_year_built=num(line[652:656]), living=num(line[656:663]), sr1a_addr=line[297:322].strip()))
 s = pd.DataFrame(rows)
-# A deed with any non-usable record (state N, or an assessor NU code) is never used, even if another record of it is U.
-bad = set(map(tuple, s.loc[(s.un != 'U') | (s.anu != ''), ['key', 'deed_date']].astype(str).values))
-s['bad'] = [t in bad for t in map(tuple, s[['key', 'deed_date']].astype(str).values)]
+# A deed (same parcel, deed date and prices) with an NU code from the assessor on any of its records is never used,
+# even where the state marked it U: these are the 958 sales in nu_conflict_review.csv.
+K = ['key', 'deed_date', 'reported', 'verified']
+bad = set(map(tuple, s.loc[s.anu != '', K].astype(str).values))
+s['bad'] = [t in bad for t in map(tuple, s[K].astype(str).values)]
 n0 = len(s)
 s = s.drop_duplicates(subset=['key', 'deed_date', 'verified'])
 steps['3 same sale in both files removed'] = len(s); print('dups across files removed', n0 - len(s))
 s['price'] = s.verified.where(s.verified > 0, s.reported)
 st = []
 m = s.un == 'U'; st.append(('4 usable per the state (U)', m.sum()))
-m &= ~s.bad; st.append(('4b no NU code from the assessor, and no N record for the same deed', m.sum()))
+m &= ~s.bad; st.append(('4b no NU code from the assessor on any record of the deed', m.sum()))
 m &= s.addl_lot == ''; st.append(('5 single-parcel sale', m.sum()))
 m &= s.price >= 10000; st.append(('6 price >= $10,000', m.sum()))
 m &= s.deed_date.notna(); st.append(('7 valid deed date', m.sum()))

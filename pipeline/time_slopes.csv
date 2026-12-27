@@ -1,16 +1,16 @@
 county,type,sales,slope_per_month,se,per_year,source
-Bergen,Single-family,2876,0.00935,0.00104,+11.9%,own
-Bergen,Two-family,366,0.0007,0.00279,+0.8%,own
-Bergen,Three-family,34,0.0011,0.00265,+1.3%,pooled two- to four-family (408 sales)
-Bergen,Four-family,8,0.0011,0.00265,+1.3%,pooled two- to four-family (408 sales)
-Bergen,Condo,973,0.00737,0.0015,+9.2%,own
-Essex,Single-family,2044,0.00759,0.0013,+9.5%,own
-Essex,Two-family,534,0.00667,0.00277,+8.3%,own
-Essex,Three-family,302,0.0044,0.00369,+5.4%,own
-Essex,Four-family,62,0.00721,0.00213,+9.0%,pooled two- to four-family (898 sales)
-Essex,Condo,517,0.00199,0.00212,+2.4%,own
-Middlesex,Single-family,2406,0.00522,0.00092,+6.5%,own
-Middlesex,Two-family,173,-0.00175,0.00444,-2.1%,own
-Middlesex,Three-family,14,-0.00137,0.0044,-1.6%,pooled two- to four-family (195 sales)
-Middlesex,Four-family,8,-0.00137,0.0044,-1.6%,pooled two- to four-family (195 sales)
-Middlesex,Condo,897,0.00306,0.00144,+3.7%,own
+Bergen,Single-family,2886,0.00937,0.00104,+11.9%,own
+Bergen,Two-family,368,0.0008,0.00278,+1.0%,own
+Bergen,Three-family,34,0.0012,0.00262,+1.5%,pooled two- to four-family (410 sales)
+Bergen,Four-family,8,0.0012,0.00262,+1.5%,pooled two- to four-family (410 sales)
+Bergen,Condo,978,0.00732,0.0015,+9.2%,own
+Essex,Single-family,2054,0.00763,0.0013,+9.6%,own
+Essex,Two-family,535,0.00653,0.00276,+8.1%,own
+Essex,Three-family,304,0.00481,0.00372,+5.9%,own
+Essex,Four-family,63,0.00727,0.00214,+9.1%,pooled two- to four-family (902 sales)
+Essex,Condo,522,0.00218,0.00212,+2.7%,own
+Middlesex,Single-family,2413,0.00514,0.00092,+6.4%,own
+Middlesex,Two-family,175,-0.00282,0.00448,-3.3%,own
+Middlesex,Three-family,14,-0.00202,0.00431,-2.4%,pooled two- to four-family (199 sales)
+Middlesex,Four-family,10,-0.00202,0.00431,-2.4%,pooled two- to four-family (199 sales)
+Middlesex,Condo,898,0.00306,0.00144,+3.7%,own

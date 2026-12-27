@@ -5,14 +5,14 @@
 - [x] **Confirm the arm’s-length sales filter excludes all 33 non-usable (NU) categories under N.J.A.C. 18:12-1.1.** Match the final comparable sales to raw SR1A records. Verify that every sale is marked `U` and flag any conflicting NU codes for review.
   > **Comment: Checked.**
   >
-  > **Conflicting NU codes:** 958 comps (563 in the comp window) are marked `U` by the state but carry an NU code from the assessor, mostly 07, 26 and 10, or have a later `N` record for the same deed (32 of them). All are removed from the comps. The list is in `nu_conflict_review.csv`.
+  > **Conflicting NU codes:** 958 comps (563 in the comp window) are marked `U` by the state but carry an NU code from the assessor, on the `U` record (926) or on a later `N` record of the same deed (32), mostly 07, 26 and 10. All 958 are removed from the comps. The list is in `nu_conflict_review.csv`.
   >
   > | Scope | Comps | With assessor NU code | Share |
   > | --- | --- | --- | --- |
   > | All comps | 22,708 | 958 | 4.2% |
   > | In comp window (10/1/2024–9/30/2025) | 11,819 | 563 | 4.8% |
   >
-  > **Code 27** (sale before a revaluation or reassessment takes effect): removed from the comps.
+  > **Code 27** (state code, sale before a revaluation or reassessment takes effect; 1,737 sales): removed from the comps.
 - [ ] **Expand coverage to all New Jersey municipalities across all 21 counties.** Keep comparable sales within the subject property’s municipality, including when search criteria are relaxed.
 - [x] **Show straight-line distance in miles and compass direction** from the subject property to each comparable sale (e.g., “0.4 mi NW”).
   > **Comment: Done.**
@@ -37,11 +37,11 @@
   >
   > | Type | Sales in window (test subjects) | Avg. qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
   > | --- | --- | --- | --- | --- | --- |
-  > | Single-family | 7,326 | 12.1 | 3.7 | 732 | 3,938 |
-  > | Two-family | 1,073 | 8.6 | 2.2 | 222 | 750 |
-  > | Three-family | 350 | 21.4 | 5.4 | 37 | 169 |
-  > | Four-family | 78 | 6.9 | 1.2 | 23 | 63 |
-  > | Condo | 2,387 | 28.2 | 13.0 | 135 | 599 |
+  > | Single-family | 7,353 | 12.1 | 3.7 | 740 | 3,943 |
+  > | Two-family | 1,078 | 8.6 | 2.2 | 220 | 753 |
+  > | Three-family | 352 | 21.3 | 5.3 | 37 | 171 |
+  > | Four-family | 81 | 6.7 | 1.1 | 26 | 66 |
+  > | Condo | 2,398 | 28.3 | 13.0 | 135 | 598 |
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
   >
@@ -89,16 +89,16 @@
   >
   > Block and lot are complete in MOD-IV; nothing was missing. The gaps were in coordinates (fixed, see the coordinates item) and in condo matching.
   >
-  > Condo matching: SR1A lists only the complex's block and lot, so each sale is matched to its MOD-IV unit (block, lot and qualifier) by the qualifier in the SR1A additional-lot field, then the unit number in the address, then the assessed value at sale. Of 2,719 usable condo sales in the comp window, 2,533 (93%) are matched to a unit: qualifier 16, address 2,357, assessed value 160. The other 186 are not used as comps:
+  > Condo matching: SR1A lists only the complex's block and lot, so each sale is matched to its MOD-IV unit (block, lot and qualifier) by the qualifier in the SR1A additional-lot field, then the unit number in the address, then the assessed value at sale. Of 2,731 usable condo sales in the comp window, 2,544 (93%) are matched to a unit: qualifier 16, address 2,368, assessed value 160. The other 187 are not used as comps:
   >
   > | Reason not matched | Sales |
   > | --- | --- |
-  > | Several units share the address (no unit number in MOD-IV or SR1A) and the same assessed value | 172 |
+  > | Several units share the address (no unit number in MOD-IV or SR1A) and the same assessed value | 173 |
   > | SR1A address not found under that block and lot in MOD-IV | 9 |
   > | SR1A address has no house number | 3 |
   > | Several units share the address and none has the assessed value | 2 |
   >
-  > Mostly in Hackensack (91) and Newark (28).
+  > Mostly in Hackensack (92) and Newark (28).
 - [ ] **Find individual apartment sales for Class 4C properties.** Identify a source for unit-level transactions and exclude whole-building sales from unit-level comparisons.
   > **Comment: Checked.**
   >
@@ -121,11 +121,11 @@
   >
   > | County | Single-family | Two-family | Three-family | Four-family | Condo |
   > | --- | --- | --- | --- | --- | --- |
-  > | Bergen | +11.9% (2,876) | +0.8% (366) | +1.3% (34, pooled) | +1.3% (8, pooled) | +9.2% (973) |
-  > | Essex | +9.5% (2,044) | +8.3% (534) | +5.4% (302) | +9.0% (62, pooled) | +2.4% (517) |
-  > | Middlesex | +6.5% (2,406) | −2.1% (173) | −1.6% (14, pooled) | −1.6% (8, pooled) | +3.7% (897) |
+  > | Bergen | +11.9% (2,886) | +1.0% (368) | +1.5% (34, pooled) | +1.5% (8, pooled) | +9.2% (978) |
+  > | Essex | +9.6% (2,054) | +8.1% (535) | +5.9% (304) | +9.1% (63, pooled) | +2.7% (522) |
+  > | Middlesex | +6.4% (2,413) | −3.3% (175) | −2.4% (14, pooled) | −2.4% (10, pooled) | +3.7% (898) |
   >
-  > Annual change, with the number of sales in brackets. Pooled two- to four-family sales: Bergen 408, Essex 898, Middlesex 195. Slopes are in `pipeline/time_slopes.csv`. The Bergen and Middlesex two-family and pooled slopes are not distinguishable from zero.
+  > Annual change, with the number of sales in brackets. Pooled two- to four-family sales: Bergen 410, Essex 902, Middlesex 199. Slopes are in `pipeline/time_slopes.csv`. The Bergen and Middlesex two-family and pooled slopes are not distinguishable from zero.
   >
   > Result: the largest time adjustment falls from 24% to 11%. Median error changes by 0.1–0.4 points (single-family 10.4% → 10.5%, two-family 12.3% → 12.7%, condo 6.8% → 7.0%).
 - [x] **Set a 100 sq ft minimum difference for GLA adjustments.** Apply $0 when the absolute difference is under 100 sq ft. Apply the usual adjustment at 100 sq ft or more.
