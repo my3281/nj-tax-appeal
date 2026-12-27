@@ -5,6 +5,9 @@ exec(open('sales.py').read().split("print(M.groupby")[0].split("M=pd.read_pickle
 O=pd.read_pickle('condo_match.pkl')
 steps=[]
 S=S[S.pclass=='2'].copy(); steps.append(('Class 2 deeds, three counties', len(S)))
+K=['muni','block','lot','squal','deed_date','addr']   # a deed with any N record or assessor NU code is never used
+bad=set(map(tuple,S.loc[(S.un!='U')|(S.anu!=''),K].astype(str).values))
+S['bad']=[t in bad for t in map(tuple,S[K].astype(str).values)]
 n0=len(S); S=S.drop_duplicates(subset=['muni','block','lot','squal','deed_date','verified','addr']); steps.append(('same sale in both files removed', len(S)))
 # link to parcel
 cnt=M.groupby(['muni','block','lot']).size().rename('nrec')
@@ -29,7 +32,7 @@ print(S.p_type.value_counts().to_dict())
 S['price']=S.verified.where(S.verified>0,S.reported)
 def funnel(D,lab):
     out=[]; m=D.un=='U'; out.append(('usable per the state (U)',int(m.sum())))
-    m&=D.anu==''; out.append(('no NU code from the assessor either',int(m.sum())))
+    m&=~D.bad; out.append(('no NU code from the assessor, and no N record for the same deed',int(m.sum())))
     m&=~D.multi; out.append(('single-parcel (or single condo unit) sale',int(m.sum())))
     m&=D.price>=10000; m&=D.deed_date.notna(); out.append(('price >= $10k and valid date',int(m.sum())))
     m&=D.living.fillna(0)>0; out.append(('living area recorded',int(m.sum())))
