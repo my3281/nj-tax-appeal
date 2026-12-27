@@ -35,13 +35,13 @@
 - [x] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
   > **Comment: Done.**
   >
-  > | Type | Sales in window (test subjects) | Avg. qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
-  > | --- | --- | --- | --- | --- | --- |
-  > | Single-family | 7,353 | 12.1 | 3.7 | 740 | 3,943 |
-  > | Two-family | 1,078 | 8.6 | 2.2 | 220 | 753 |
-  > | Three-family | 352 | 21.3 | 5.3 | 37 | 171 |
-  > | Four-family | 81 | 6.7 | 1.1 | 26 | 66 |
-  > | Condo | 2,398 | 28.3 | 13.0 | 135 | 598 |
+  > | Type | Sales in window (test subjects) | Avg. qualifying sales | Median qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
+  > | --- | --- | --- | --- | --- | --- | --- |
+  > | Single-family | 7,353 | 12.1 | 7 | 3.7 | 740 | 3,943 |
+  > | Two-family | 1,078 | 8.6 | 3 | 2.2 | 220 | 753 |
+  > | Three-family | 352 | 21.3 | 16 | 5.3 | 37 | 171 |
+  > | Four-family | 81 | 6.7 | 3 | 1.1 | 26 | 66 |
+  > | Condo | 2,398 | 28.3 | 14 | 13.0 | 135 | 598 |
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
   >
