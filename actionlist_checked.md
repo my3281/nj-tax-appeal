@@ -45,6 +45,14 @@
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
   >
+  > Newark City (Essex) drives the two- to four-family averages:
+  >
+  > | Type | Overall average | Newark share of test subjects | Newark average | Average without Newark |
+  > | --- | --- | --- | --- | --- |
+  > | Two-family | 8.6 | 26% (283) | 24.4 | 3.0 |
+  > | Three-family | 21.3 | 72% (254) | 28.5 | 2.7 |
+  > | Four-family | 6.7 | 51% (41) | 12.5 | 0.7 |
+  >
   > What counts as a qualifying sale, by its status in the app's comparable grid:
   >
   > | Position in the grid | Status | Meaning | Counted as qualifying |
