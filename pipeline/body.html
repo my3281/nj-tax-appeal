@@ -144,7 +144,8 @@ $('f').addEventListener('submit', e => {
 
 function render(a, m, dup, edited) {
   last = a; $('out').classList.remove('hide');
-  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('gridnote').textContent = ''; $('skipnote').innerHTML = ''; $('gridcount').textContent = ''; $('cs').innerHTML = ''; return; }
+  if (a.error) { $('verdict').innerHTML = `<div class="big ok" style="font-size:28px">No result</div><p>${esc(a.error)}</p>`; $('kpis').innerHTML = ''; $('grid').innerHTML = ''; $('gridnote').textContent = ''; $('skipnote').innerHTML = ''; $('gridcount').textContent = ''; $('cs').innerHTML = '';
+    if (a.candidates && a.candidates.length) grid(a, m); return; }
   const s = a.subject;
   const head = { over: 'Over-assessed', 'high-within': 'Slightly high, within the legal range', fair: 'Fairly assessed', under: 'Under-assessed' }[a.status];
   const std = a.basis === 'reval' ? 'market value (revaluation year)' : `the ${pct(a.r)} average ratio`;

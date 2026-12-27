@@ -12,7 +12,8 @@
   const YB_BY_AGE = [[20, 10], [50, 15], [80, 20], [Infinity, 30]];   // subject age under 20 -> ±10 years, 20-49 -> ±15, 50-79 -> ±20, 80+ -> ±30
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
-  const located = c => c.lat != null && c.lon != null;              // a sale with no location is never a comp or candidate
+  const located = c => c.lat != null && c.lon != null;
+  const TYPE_NAME = { '1': 'single-family', '2': 'two-family', '3': 'three-family', '4': 'four-family', C: 'condo' };              // a sale with no location is never a comp or candidate
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
   const NOADJ = { sqft: 100, lot: 0.10 };
   const HIGH_SIM = 10;                                                // similarity score at or below this = high-similarity comp
@@ -145,11 +146,12 @@
     while (chosen.length < MIN_COMPS && rejected.length) {                   // fallback: least-adjusted rejects, flagged
       rejected.sort((a, b) => a.grossPct - b.grossPct); chosen.push(Object.assign(rejected.shift(), { overLimit: true })); overLimit++;
     }
-    if (!chosen.length) return { error: 'No comparable sales meet the rules in this municipality.', relaxed };
+    const noResult = !chosen.length;                                    // still list the candidates, with the reason
     // Candidate list for review: qualifying sales in the order considered, then the rest by score, each with its status.
     const T = relaxed ? RELAX : STRICT, inCand = new Set(cand.map(x => x.c)), used = new Set(chosen.map(c => c.row));
-    const others = pool.filter(c => c.date >= WIN.from && !inCand.has(c)).map(c => ({ c, sc: score(s, c), same: false }))
-      .sort((a, b) => a.sc - b.sc);
+    const nextPool = noResult && NEXT_TYPE[ty] ? allComps.filter(c => NEXT_TYPE[ty].includes(c.type || '1') && located(c) && c.id !== s.id && c.date <= WIN.to) : [];
+    const others = pool.concat(nextPool).filter(c => c.date >= WIN.from && !inCand.has(c)).map(c => ({ c, sc: score(s, c), same: false, xt: other(c) }))
+      .sort((a, b) => (a.xt - b.xt) || (a.sc - b.sc));
     const candidates = cand.concat(others).map((x, i) => {
       const it = checked.get(x.c), f = inCand.has(x.c) ? [] : fails(s, x.c, T);
       const status = used.has(x.c) ? (it && it.overLimit ? 'used, over limit' : 'used')
@@ -163,6 +165,16 @@
         qualifies: !f.length, status, lines: ad.lines, grossPct: ad.grossPct, netPct: ad.netPct, adjusted: ad.adjusted,
         overGross: ad.grossPct > GROSS_MAX, overNet: Math.abs(ad.netPct) > NET_MAX };
     });
+    if (noResult) {
+      const nm = TYPE_NAME[ty], n = candidates.filter(c => !c.otherType).length, nx = candidates.length - n;
+      const cnt = {}; candidates.forEach(c => c.fails.forEach(f => { cnt[f] = (cnt[f] || 0) + 1; }));
+      const why = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([f, k]) => `${k} fail ${f}`).join(', ');
+      const error = !candidates.length
+        ? `No ${nm} sales with a location in this municipality closed between 10/1/2024 and 9/30/2025${NEXT_TYPE[ty] ? ', and none of homes with one more or one fewer unit' : ''}, so there is nothing to compare.`
+        : `${n} ${nm} sale${n === 1 ? '' : 's'}${nx ? ` and ${nx} of homes with one more or one fewer unit` : ''} closed in this municipality between 10/1/2024 and 9/30/2025, but none passes the comp limits: ${why} (a sale can fail more than one).`;
+      return { error, noResult: true, subject: s, comps: [], candidates, relaxed, nextType: !!nextPool.length, value: null, ratio: null, nQual: 0, nHigh: 0,
+        rulesUsed: nextPool.length ? 'relaxed + next unit count' : relaxed ? 'relaxed' : 'strict', rates: m.b };
+    }
     // Closer qualifying sales passed over for a farther used comp, each with the deciding reason.
     explainSkips(candidates, chosen.map(c => candidates.find(x => x.row === c.row)));
     const w = chosen.map(c => 1 / (0.05 + c.grossPct)), W = w.reduce((a, b) => a + b, 0);
