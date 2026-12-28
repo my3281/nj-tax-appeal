@@ -13,3 +13,9 @@ pipeline/county_coef.json
 pipeline/fit_log.txt
 __pycache__/
 .DS_Store
+pipeline/nj_sf_homes.csv
+pipeline/nj_sf_comps_sr1a_2024_2026.csv
+pipeline/nj_coefficients_by_municipality.csv
+pipeline/types/*.pkl
+pipeline/types/*.json
+sr1a/

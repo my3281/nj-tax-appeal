@@ -1,16 +1,25 @@
 county,type,sales,slope_per_month,se,per_year,source
-Bergen,Single-family,2886,0.00937,0.00104,+11.9%,own
+Bergen,Single-family,2887,0.0094,0.00104,+11.9%,own
 Bergen,Two-family,368,0.0008,0.00278,+1.0%,own
 Bergen,Three-family,34,0.0012,0.00262,+1.5%,pooled two- to four-family (410 sales)
 Bergen,Four-family,8,0.0012,0.00262,+1.5%,pooled two- to four-family (410 sales)
+Bergen,Townhouse / semi-detached,200,0.00638,0.00242,+8.0%,own
 Bergen,Condo,978,0.00732,0.0015,+9.2%,own
-Essex,Single-family,2054,0.00763,0.0013,+9.6%,own
+Camden,Single-family,2519,0.00557,0.00106,+6.9%,own
+Camden,Two-family,72,-0.01173,0.01256,-13.1%,pooled two- to four-family (84 sales)
+Camden,Three-family,8,-0.01173,0.01256,-13.1%,pooled two- to four-family (84 sales)
+Camden,Four-family,4,-0.01173,0.01256,-13.1%,pooled two- to four-family (84 sales)
+Camden,Townhouse / semi-detached,781,0.01029,0.00247,+13.1%,own
+Camden,Condo,318,0.00251,0.00271,+3.1%,own
+Essex,Single-family,2054,0.00762,0.0013,+9.6%,own
 Essex,Two-family,535,0.00653,0.00276,+8.1%,own
 Essex,Three-family,304,0.00481,0.00372,+5.9%,own
 Essex,Four-family,63,0.00727,0.00214,+9.1%,pooled two- to four-family (902 sales)
+Essex,Townhouse / semi-detached,61,0.00762,0.0013,+9.6%,county single-family
 Essex,Condo,522,0.00218,0.00212,+2.7%,own
-Middlesex,Single-family,2413,0.00514,0.00092,+6.4%,own
+Middlesex,Single-family,2413,0.00518,0.00093,+6.4%,own
 Middlesex,Two-family,175,-0.00282,0.00448,-3.3%,own
 Middlesex,Three-family,14,-0.00202,0.00431,-2.4%,pooled two- to four-family (199 sales)
 Middlesex,Four-family,10,-0.00202,0.00431,-2.4%,pooled two- to four-family (199 sales)
+Middlesex,Townhouse / semi-detached,460,0.00149,0.00164,+1.8%,own
 Middlesex,Condo,898,0.00306,0.00144,+3.7%,own

@@ -1,10 +1,12 @@
 import pandas as pd, numpy as np, re, json
+import sys; sys.path.insert(0,'..')
+import bdesc
+from counties import ACTIVE, parcel_file
 import os; UP=os.environ.get('NJ_DATA','../../raw/')
 M=pd.read_pickle('modiv.pkl'); S=pd.read_pickle('sales_raw.pkl')
-exec(open('sales.py').read().split("print(M.groupby")[0].split("M=pd.read_pickle('modiv.pkl')")[1])   # defines ty(), sets M.type
 O=pd.read_pickle('condo_match.pkl')
 steps=[]
-S=S[S.pclass=='2'].copy(); steps.append(('Class 2 deeds, three counties', len(S)))
+S=S[S.pclass=='2'].copy(); steps.append(('Class 2 deeds, covered counties', len(S)))
 K=['muni','block','lot','squal','deed_date','addr','reported','verified']   # a deed with an assessor NU code on any record is never used
 bad=set(map(tuple,S.loc[S.anu!='',K].astype(str).values))
 S['bad']=[t in bad for t in map(tuple,S[K].astype(str).values)]
@@ -27,7 +29,7 @@ S=S[S.m.notna()].copy(); S['m']=S.m.astype(int)
 P=M.reset_index(drop=True)
 for c in ['type','qual','bdesc','acres','bcls','yb','net26','tax25','loc']: S['p_'+c]=P.loc[S.m,c].values
 steps.append(('matched to a MOD-IV parcel (condos to the unit)', len(S)))
-S=S[S.p_type.isin(['2F','3F','4F','condo'])]; steps.append(('two- to four-family or condo', len(S)))
+S=S[S.p_type.isin(['2F','3F','4F','TH','condo'])]; steps.append(('two- to four-family, townhouse or condo', len(S)))
 print(S.p_type.value_counts().to_dict())
 S['price']=S.verified.where(S.verified>0,S.reported)
 def funnel(D,lab):
@@ -38,7 +40,7 @@ def funnel(D,lab):
     m&=D.living.fillna(0)>0; out.append(('living area recorded',int(m.sum())))
     return m,out
 m,f=funnel(S,''); L=S[m].copy()
-for t in ['2F','3F','4F','condo']:
+for t in ['2F','3F','4F','TH','condo']:
     _,ft=funnel(S[S.p_type==t],t); print(t,len(S[S.p_type==t]),ft)
 # features
 def stories(b):
@@ -48,10 +50,11 @@ def gar(b):
 L['sqft']=L.living.astype(float)
 L['yb']=pd.to_numeric(L.p_yb,errors='coerce').where(lambda x:x.between(1700,2026)).fillna(L.yb_s.where(L.yb_s.between(1700,2026)))
 L['acres']=L.p_acres; L['clsv']=pd.to_numeric(L.p_bcls,errors='coerce'); L['sty']=L.p_bdesc.map(stories); L['garv']=L.p_bdesc.map(gar)
+th=L.p_type=='TH'; L.loc[th,'sty']=L.p_bdesc[th].map(bdesc.stories); L.loc[th,'garv']=L.p_bdesc[th].map(bdesc.garage_spaces)
 L.loc[L.p_type=='condo',['acres','sty']]=np.nan            # complex acreage / building stories not unit features
 L['date']=pd.to_datetime(L.deed_date); L['cx']=L.block+'|'+L.lot
 # coordinates: parcel file (condos and any listed lot), else block centroid
-G=pd.concat([pd.read_csv(UP+f'nj_c2_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
+G=pd.concat([pd.read_csv(UP+parcel_file(k),dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ACTIVE])
 G=G[G.LAT.notna()].copy(); G['LAT']=G.LAT.astype(float); G['LON']=G.LON.astype(float)
 def nkc(x):
     x=str(x or '').strip()

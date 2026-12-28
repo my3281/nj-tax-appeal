@@ -8,15 +8,16 @@ For each county and property type, a robust (Huber) log-price regression on the 
                 + missing-value indicators + municipality fixed effects
 A two-, three- or four-family type with fewer than MIN_N sales uses its county's pooled two- to four-family slope,
 fitted the same way on all those sales together with an indicator for each unit count.
+Townhouses with fewer than MIN_N sales use their county's single-family slope.
 Writes time_slopes.csv and sets months = slope and months_h1..3 = 0 in every municipality's rates.
 """
 import json, numpy as np, pandas as pd, statsmodels.api as sm
+from counties import NAME as COUNTY
 
 DATA = '../docs/data/'
 WIN = ('2024-10-01', '2025-09-30'); REF = pd.Timestamp('2025-10-01')
 MIN_N = 100
-COUNTY = {'02': 'Bergen', '07': 'Essex', '12': 'Middlesex'}
-TYPES = {'1': 'Single-family', '2': 'Two-family', '3': 'Three-family', '4': 'Four-family', 'C': 'Condo'}
+TYPES = {'1': 'Single-family', '2': 'Two-family', '3': 'Three-family', '4': 'Four-family', 'T': 'Townhouse / semi-detached', 'C': 'Condo'}
 COLS = ['block', 'lotno', 'addr', 'date', 'price', 'sqft', 'lot', 'yb', 'cls', 'stories', 'gar', 'lat', 'lon', 'net26', 'tax25', 'type', 'qual', 'nu']
 
 meta = json.load(open(DATA + 'meta.json'))
@@ -35,7 +36,7 @@ def design(g, units=False):
     Z['months'] = g.months; Z['ln_sqft'] = np.log(g.sqft)
     lot = g.lot.where(g.lot > 0); Z['lot_na'] = lot.isna().astype(float); Z['ln_lot'] = np.log(lot).fillna(0)
     yb = g.yb.where(g.yb > 1800); Z['yb_na'] = yb.isna().astype(float); Z['age'] = (2025 - yb).fillna(0)
-    c = g.cls.where((g.cls >= 12) & (g.cls <= 25)); Z['cls_na'] = c.isna().astype(float); Z['cls'] = c.fillna(0)
+    c = g.cls.where(((g.cls >= 12) & (g.cls <= 25)) | (g.type == 'T')); Z['cls_na'] = c.isna().astype(float); Z['cls'] = c.fillna(0)
     Z['sty_na'] = g.stories.isna().astype(float); Z['sty'] = g.stories.fillna(0).clip(0, 3)
     Z['gar_na'] = g.gar.isna().astype(float); Z['gar'] = g.gar.fillna(0).clip(0, 4)
     if units: Z['units3'] = (g.type == '3').astype(float); Z['units4'] = (g.type == '4').astype(float)
@@ -53,11 +54,12 @@ out, S = [], {}
 for cty in COUNTY.values():
     g24 = d[(d.county == cty) & d.type.isin(['2', '3', '4'])]
     pooled = slope(g24, units=True)
+    single = slope(d[(d.county == cty) & (d.type == '1')])
     for t in TYPES:
         g = d[(d.county == cty) & (d.type == t)]
         own = t in ('1', 'C') or len(g) >= MIN_N
-        b, se = slope(g) if own else pooled
-        src = 'own' if own else f'pooled two- to four-family ({len(g24)} sales)'
+        b, se = slope(g) if own else single if t == 'T' else pooled
+        src = 'own' if own else 'county single-family' if t == 'T' else f'pooled two- to four-family ({len(g24)} sales)'
         S[(cty, t)] = b
         out.append(dict(county=cty, type=TYPES[t], sales=len(g), slope_per_month=round(b, 5), se=round(se, 5),
                         per_year=f'{100 * (np.exp(12 * b) - 1):+.1f}%', source=src))

@@ -1,4 +1,6 @@
 import numpy as np, pandas as pd, json, os
+import sys; sys.path.insert(0,'..')
+from counties import EXCLUDE, NAME
 REF=pd.Timestamp('2025-10-01'); FIT_TO=pd.Timestamp('2025-09-30')
 # Same model form as single-family: class bands and time knots shared from ../county_coef.json, extra shrinkage on them.
 CC=json.load(open(os.environ.get('SF_COEF','../county_coef.json'))); CLS_E=CC['cls_edges']; MK=CC['months_knots']
@@ -6,7 +8,7 @@ PEN={'months':25.0,'cls':5.0}
 COLS=['ln_sqft','ln_lot','age','stories','gar']+[f'cls_s{j}' for j in range(1,len(CLS_E)+1)]+['months']+[f'months_h{j}' for j in range(1,len(MK)+1)]
 FEATS=['ln_sqft','ln_lot','age','cls','stories','gar','months']; MISS=['lot_na','cls_na','sty_na','gar_na']
 L=pd.read_pickle('lib_mt.pkl')
-d=L[(L.muni!='1222')].copy(); d['type']=d.p_type
+d=L[~L.muni.isin(EXCLUDE)].copy(); d['type']=d.p_type
 steps={}
 def st(t,lab,n): steps.setdefault(t,[]).append((lab,int(n)))
 for t,g in d.groupby('type'): st(t,'comp library (excluding South Plainfield)',len(g))
@@ -38,7 +40,7 @@ def ridge(Z,yy,prior,lam):
 def predict(Z,coef,icpt): return icpt+sum(Z[c]*coef[c] for c in Z.columns)
 cc={}; d['outlier']=False
 for (t,cty),g in d.groupby(['type','p_cty']) if 'p_cty' in d else []: pass
-cmap={'02':'Bergen','07':'Essex','12':'Middlesex'}; d['county']=d.muni.str[:2].map(cmap)
+d['county']=d.muni.str[:2].map(NAME)
 for (t,cty),g in d.groupby(['type','county']):
     idx=g.index
     for it in range(2):

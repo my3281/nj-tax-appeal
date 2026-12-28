@@ -13,7 +13,7 @@
   const GROSS_MAX = 0.25, NET_MAX = 0.15;
   const MIN_COMPS = 3, MAX_COMPS = 5;                               // appeals take 3 to 5 comparable sales
   const located = c => c.lat != null && c.lon != null;
-  const TYPE_NAME = { '1': 'single-family', '2': 'two-family', '3': 'three-family', '4': 'four-family', C: 'condo' };              // a sale with no location is never a comp or candidate
+  const TYPE_NAME = { '1': 'single-family', '2': 'two-family', '3': 'three-family', '4': 'four-family', T: 'townhouse / semi-detached', C: 'condo' };              // a sale with no location is never a comp or candidate
   // No adjustment for small differences: living area under 100 sq ft; lot within ±10% of the subject's (endpoints included).
   const NOADJ = { sqft: 100, lot: 0.10 };
   const HIGH_SIM = 10;                                                // similarity score at or below this = high-similarity comp
@@ -38,6 +38,9 @@
     return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((Math.atan2(y, x) / t + 360) % 360) / 45) % 8];
   };
   const okCls = c => c != null && c >= 12 && c <= 25 ? c : null;      // class 10 / out of R-12..R-23 range = unknown
+  // Townhouses use the manual's own classes: semi-detached 27-30, row/town house 33, 35, 37, 39. They filter and rank comps
+  // (±1 = same class, ±2 = the next one; semi-detached and row never mix) but carry no price adjustment.
+  const clsOf = r => r.type === 'T' ? (r.cls >= 27 && r.cls < 40 ? r.cls : null) : okCls(r.cls);
   const lnLot = a => a > 0 ? Math.log(Math.min(Math.max(a, 0.02), 10)) : null;
   const age = y => y ? Math.min(Math.max(2026 - y, 0), 150) : null;
   const both = (a, b) => a != null && b != null;
@@ -61,7 +64,7 @@
     if (out(c.sqft, s.sqft, T.sqft)) f.push('living area');
     if (both(s.yb, c.yb) && Math.abs(s.yb - c.yb) > ybLimit(s.yb)) f.push('year built');
     if (both(s.lot, c.lot) && s.lot > 0 && c.lot > 0 && out(c.lot, s.lot, T.lot)) f.push('lot');
-    if (both(okCls(s.cls), okCls(c.cls)) && Math.abs(s.cls - c.cls) > T.cls) f.push('building class');
+    if (both(clsOf(s), clsOf(c)) && Math.abs(s.cls - c.cls) > T.cls) f.push('building class');
     if (T.stories && both(s.stories, c.stories) && s.stories !== c.stories) f.push('stories');
     return f;
   }
@@ -75,7 +78,7 @@
       sqft: Math.abs(Math.log(c.sqft / s.sqft)) * W.s,
       yb: both(s.yb, c.yb) ? Math.abs(s.yb - c.yb) / 10 : 0.5,
       lot: both(lnLot(s.lot), lnLot(c.lot)) ? Math.abs(lnLot(c.lot) - lnLot(s.lot)) : 0.5,
-      cls: both(okCls(s.cls), okCls(c.cls)) ? Math.abs(s.cls - c.cls) : 0.5,
+      cls: both(clsOf(s), clsOf(c)) ? Math.abs(s.cls - c.cls) : 0.5,
       time: Math.abs(months(c.date)) / 12 };
   }
   // Similarity score: the sum of the parts above (lower = more similar).
@@ -110,7 +113,7 @@
   // s: subject {id (block|lot), sqft, lot (acres),yb,cls,stories,gar,lat,lon,net26,...}; comps: array; m: municipal parameters
   function analyze(s, comps, m) {
     if (!(s.sqft > 0)) return { error: 'Living area is required.' };
-    // Property type: '1' single-family, '2'/'3'/'4' two- to four-family, 'C' condo unit. Comps must be the same type,
+    // Property type: '1' single-family, '2'/'3'/'4' two- to four-family, 'T' townhouse or semi-detached, 'C' condo unit. Comps must be the same type,
     // and each type has its own adjustment rates (m.bt). Condos: units in the same complex (block|lot) rank first.
     const ty = s.type || '1';
     if (ty !== '1' && m.bt && m.bt[ty]) m = Object.assign({}, m, { b: m.bt[ty] });

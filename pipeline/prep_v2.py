@@ -1,6 +1,7 @@
 """v2 data prep: houses (v2 + coords + TY2026 MOD-IV assessment/tax) and comps (SR1A library + coords)."""
 import pandas as pd, numpy as np, json
 import os
+from counties import ACTIVE, EXCLUDE, modiv_file, parcel_file
 UP = os.environ.get('NJ_DATA', '../raw/')
 def nk_v2(x):
     x = (x or '').ljust(9); base = x[:5].strip().lstrip('0') or '0'; suf = x[5:].strip().lstrip('0')
@@ -12,16 +13,16 @@ def nk_c(x):
     return x.lstrip('0') or '0'
 num = lambda s: int(s.strip()) if s.strip().isdigit() else None
 
-v = pd.read_csv(UP + 'nj_sf_homes_21fields_v2.csv', dtype=str)
-v = v[v['COUNTY-DISTRICT'] != '1222'].copy()                       # South Plainfield excluded
+v = pd.read_csv('nj_sf_homes.csv', dtype=str)
+v = v[~v['COUNTY-DISTRICT'].isin(EXCLUDE)].copy()                       # South Plainfield excluded
 v['key'] = list(zip(v['COUNTY-DISTRICT'], v['BLOCK'].fillna('').map(nk_v2), v['LOT'].fillna('').map(nk_v2)))
 v['qual_k'] = v['QUALIFIER'].fillna('').str.strip()
 v['ambiguous'] = v.key.duplicated(keep=False)
 print('v2 houses excl. South Plainfield', len(v), '| ambiguous block/lot rows', int(v.ambiguous.sum()))
 
 # 1) coordinates from NJOGIS parcels (location only, not a valuation feature)
-c = pd.concat([pd.read_csv(UP + f'nj_c2_{k}.csv', dtype=str, usecols=['PCL_MUN', 'PCLBLOCK', 'PCLLOT', 'LAT', 'LON'])
-               for k in ['bergen', 'essex', 'middlesex']])
+c = pd.concat([pd.read_csv(UP + parcel_file(k), dtype=str, usecols=['PCL_MUN', 'PCLBLOCK', 'PCLLOT', 'LAT', 'LON'])
+               for k in ACTIVE])
 c = c[c.LAT.notna()]
 c['key'] = list(zip(c.PCL_MUN, c.PCLBLOCK.map(nk_c), c.PCLLOT.map(nk_c)))
 c[['LAT', 'LON']] = c[['LAT', 'LON']].astype(float)
@@ -31,7 +32,7 @@ print('coords matched', int(v.LAT.notna().sum()), f'{v.LAT.notna().mean()*100:.1
 
 # 2) TY2026 MOD-IV: assessment, last-year (2025) tax, prior-year (TY2025) assessment; keyed incl. qualifier
 recs = {}
-for f in ['Bergen 26 RE.txt', 'Essex 26 RE.txt', 'Middlesex 26 RE.txt']:
+for f in map(modiv_file, ACTIVE):
     for L in open(UP + f, encoding='latin-1'):
         if L[55:58].strip() != '2': continue
         k = (L[0:4], nk_v2(L[4:13]), nk_v2(L[13:22]), L[22:33].strip())
@@ -42,32 +43,24 @@ for i, col in enumerate(['land26', 'impr26', 'net26', 'tax25', 'net25']):
     v[col] = [x[i] if x else None for x in vals]
 print('MOD-IV matched', int(v.net26.notna().sum()), '| net26>0', int((v.net26 > 0).sum()), '| tax25>0', int((v.tax25 > 0).sum()))
 
-# 3) Municipal parameters: TY2026 Chapter 123 ratios (2026CH123.pdf) and 2025 general rates; revaluation detection
-ch = {}
-for L in open('ch123_2026.psv'):
-    cty, name, avg, lo, hi = L.strip().split('|'); ch[name.replace('**', '').strip()] = (float(avg), float(lo), float(hi))
-r25 = {}
-for L in open('rates_2024_2025.psv'):
-    p = L.strip().split('|'); r25[p[1]] = (float(p[4]), float(p[5]))       # 2025 general, effective
-ALIAS = {'Fair Lawn Boro': 'FAIRLAWN BORO', 'Ho-Ho-Kus Boro': 'HOHOKUS BORO', 'Hasbrouck Heights Boro': 'HASBROUCK HGHTS BORO',
-         'East Rutherford Boro': 'E RUTHERFORD BORO', 'South Hackensack Twp': 'SO HACKENSACK TWP', 'Upper Saddle River Boro': 'UPPER SADDLE RIV BORO',
-         'River Edge Boro': 'RIVEREDGE BORO', 'River Vale Twp': 'RIVERVALE TWP', 'Wood-Ridge Boro': 'WOOD RIDGE BORO', 'Caldwell Boro': 'CALDWELL BORO TWP',
-         'Orange City': 'ORANGE CITY TWP', 'South Orange Village': 'SOUTH ORANGE VILLAGE TWP', 'City Of Orange Twp': 'ORANGE CITY TWP', 'City of Orange Twp': 'ORANGE CITY TWP',
-         'Essex Fells Boro': 'ESSEX FELLS TWP', 'Glen Ridge Boro': 'GLEN RIDGE TWP', 'North Caldwell Boro': 'NORTH CALDWELL TWP'}
+# 3) Municipal parameters (municipal_2026.csv): TY2026 Chapter 123 ratios, 2024/2025 general and effective rates, and whether
+#    the town is on the state's list of approved 2026 revaluations and reassessments. That list, not the size of the change
+#    in assessments, decides which towns are held to 100% of market value.
+T = pd.read_csv('municipal_2026.csv', dtype={'code': str}).set_index('code')
 mun = []
 for (code, name), g in v.groupby(['COUNTY-DISTRICT', 'MUNICIPALITY']):
-    key = ALIAS.get(name, name.upper().replace('.', ''))
-    a = ch.get(key); r = r25.get(key)
+    t = T.loc[code]
     ok = g.net26.gt(0) & g.net25.gt(0)
     chg = float((g.net26[ok] / g.net25[ok]).median()) if ok.any() else None
     s26, s25 = g.net26[ok].sum(), g.net25[ok].sum()
-    reval = chg is not None and (chg > 1.15 or chg < 0.87)
-    rate26 = r[0] * s25 / s26 if (r and reval) else (r[0] if r else None)   # levy-neutral rescale in revaluation towns
-    mun.append(dict(code=code, name=name, county=g['COUNTY'].iloc[0], key=key, ch123=a, g25=r[0] if r else None, e25=r[1] if r else None,
-                    reval26=reval, assess_change=round(chg, 3) if chg else None, g26_est=round(rate26, 4) if rate26 else None, n=len(g)))
+    reval = bool(t.reval26)
+    rate26 = t.g25 * s25 / s26 if reval and s26 > 0 else t.g25              # levy-neutral rescale in revaluation towns
+    if not reval and chg is not None and not 0.87 <= chg <= 1.15: print('CHECK: assessments moved but not on the state list:', code, name, round(chg, 3))
+    mun.append(dict(code=code, name=name, county=t.county, ch123=(t.ch123_avg, t.ch123_lo, t.ch123_hi), g25=t.g25, e25=t.e25,
+                    reval26=reval, assess_change=round(chg, 3) if chg else None, g26_est=round(rate26, 4), n=len(g)))
 M = pd.DataFrame(mun)
-print('munis', len(M), '| missing ch123', M.ch123.isna().sum(), list(M[M.ch123.isna()].name), '| missing rate', M.g25.isna().sum(), list(M[M.g25.isna()].name))
-print('revaluation/reassessment in TY2026 (median TY26/TY25 assessment change outside 0.87–1.15):')
+print('munis', len(M))
+print('revaluation/reassessment in TY2026 (state list):')
 print(M[M.reval26][['name', 'assess_change', 'g25', 'g26_est']].to_string())
 M.to_json('munis_v2.json', orient='records', force_ascii=False, indent=1)
 v.drop(columns=['key']).to_pickle('houses_v2.pkl')

@@ -1,8 +1,9 @@
-"""Build the NJ comparable-sales library: SR1A sales (Sales2025 + Sales2026) joined to the v2 21-field dataset."""
+"""Build the NJ comparable-sales library: SR1A sales (Sales2025 + Sales2026) joined to the single-family home file (build_homes.py)."""
 import pandas as pd, collections, datetime as dt
 import os
+from counties import CODES
 UP = os.environ.get('NJ_DATA', '../raw/')
-v = pd.read_csv(UP + 'nj_sf_homes_21fields_v2.csv', dtype=str)
+v = pd.read_csv('nj_sf_homes.csv', dtype=str)
 
 def nk(x):
     x = (x or '').ljust(9)
@@ -13,7 +14,7 @@ v['key'] = list(zip(v['COUNTY-DISTRICT'], v['BLOCK'].fillna('').map(nk), v['LOT'
 dup = v['key'].duplicated(keep=False)
 amb = set(v.loc[dup, 'key'])
 vu = v[~dup].set_index('key')
-print(f'v2 houses {len(v)}; ambiguous (same muni+block+lot, differ only by qualifier) {dup.sum()} rows / {len(amb)} keys -> not linked')
+print(f'single-family homes {len(v)}; ambiguous (same muni+block+lot, differ only by qualifier) {dup.sum()} rows / {len(amb)} keys -> not linked')
 
 def num(s):
     s = s.strip(); return int(s) if s.isdigit() else None
@@ -26,13 +27,13 @@ def ymd(s):
 steps = collections.Counter(); rows = []
 for f in ['Sales2025.txt', 'Sales2026.txt']:
     for line in open(UP + f, encoding='latin-1'):
-        if line[0:2] not in ('02', '07', '12') or line[626:629].strip() != '2':
+        if line[0:2] not in CODES or line[626:629].strip() != '2':
             continue
-        steps['1 Class 2 deeds, three counties'] += 1
+        steps['1 Class 2 deeds, covered counties'] += 1
         key = (line[0:4], nk(line[350:359]), nk(line[359:368]))
         if key in amb: steps['x block/lot shared, cannot tell apart'] += 1; continue
-        if key not in vu.index: steps['x not in the v2 single-family list (two-family, condo, etc.)'] += 1; continue
-        steps['2 matched to a v2 single-family home'] += 1
+        if key not in vu.index: steps['x not in the single-family file (two-family, condo, etc.)'] += 1; continue
+        steps['2 matched to a single-family home'] += 1
         rows.append(dict(
             file=f, key=key, un=line[33], nu=line[34:37].strip(), anu=line[638:641].strip(),
             reported=num(line[37:46]), verified=num(line[46:55]),
@@ -70,7 +71,7 @@ pm = lib.groupby('COUNTY-DISTRICT').size()
 print('munis', len(pm), 'sales per muni: min', pm.min(), 'median', int(pm.median()), 'max', pm.max())
 print('munis with <25 sales', (pm < 25).sum(), list(pm[pm < 25].index))
 print('living coverage in library', f"{(lib.living.fillna(0) > 0).mean()*100:.1f}%")
-print('v2 munis', v['COUNTY-DISTRICT'].nunique())
+print('munis with homes', v['COUNTY-DISTRICT'].nunique())
 for c in ['CALCULATED-ACREAGE', 'YEAR-CONSTRUCTED', 'BUILDING-CLASS-CODE', 'GARAGE-TYPE', 'GARAGE-SPACES', 'STYLE', 'STORIES']:
     print(c, f"{lib[c].notna().mean()*100:.1f}%")
 cols = ['COUNTY', 'MUNICIPALITY', 'COUNTY-DISTRICT', 'BLOCK', 'LOT', 'QUALIFIER', 'PROPERTY-LOCATION', 'deed_date', 'price', 'reported', 'verified',

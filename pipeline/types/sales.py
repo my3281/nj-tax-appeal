@@ -1,12 +1,7 @@
 import pandas as pd, datetime as dt, collections
+import sys; sys.path.insert(0,'..')
+from counties import CODES
 import os; UP=os.environ.get('NJ_DATA','../../raw/')
-M=pd.read_pickle('modiv.pkl')
-def ty(r):
-    if r.pclass=='4C': return '4C'
-    if r.qual.startswith('C'): return 'condo'
-    return {'1':'1F','2':'2F','3':'3F','4':'4F'}.get(r.dwell.lstrip('0') if r.dwell else '', 'unk')
-M['type']=M.apply(ty,axis=1)
-print(M.groupby(['pclass','type']).size())
 def nk(x):
     x=(x or '').ljust(9); b=x[:5].strip().lstrip('0') or '0'; s=x[5:].strip().lstrip('0'); return b+('.'+s if s else '')
 num=lambda s: int(s.strip()) if s.strip().isdigit() else None
@@ -16,7 +11,7 @@ def ymd(s):
 rows=[]
 for f in ['Sales2025.txt','Sales2026.txt']:
     for L in open(UP+f,encoding='latin-1'):
-        if L[0:2] not in ('02','07','12'): continue
+        if L[0:2] not in CODES: continue
         pc=L[626:629].strip()
         if pc not in ('2','4C'): continue
         mb,ml=nk(L[350:359]),nk(L[359:368]); ab,al,aq=nk(L[369:378]) if L[369:378].strip() else '',nk(L[378:387]) if L[378:387].strip() else '',L[387:392].strip()

@@ -1,10 +1,13 @@
 import pandas as pd, numpy as np, json, re, os, sys
+sys.path.insert(0,'..')
+import bdesc
+from counties import ACTIVE, EXCLUDE, HOLD, NAME, parcel_file
 DATA=sys.argv[1]   # docs/data dir to augment in place
-M=pd.read_pickle('modiv.pkl'); exec(open('sales.py').read().split("print(M.groupby")[0].split("M=pd.read_pickle('modiv.pkl')")[1])
+M=pd.read_pickle('modiv.pkl')
 d=pd.read_pickle('comps_mt.pkl'); K=json.load(open('coef_mt.json'))
-TC={'2F':'2','3F':'3','4F':'4','condo':'C'}
+TC={'2F':'2','3F':'3','4F':'4','TH':'T','condo':'C'}
 import os; UP=os.environ.get('NJ_DATA','../../raw/')
-G=pd.concat([pd.read_csv(UP+f'nj_c2_{k}.csv',dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ['bergen','essex','middlesex']])
+G=pd.concat([pd.read_csv(UP+parcel_file(k),dtype=str,usecols=['PCL_MUN','PCLBLOCK','PCLLOT','LAT','LON']) for k in ACTIVE])
 G=G[G.LAT.notna()].copy(); G['LAT']=G.LAT.astype(float); G['LON']=G.LON.astype(float)
 def nkc(x):
     x=str(x or '').strip()
@@ -12,7 +15,8 @@ def nkc(x):
     return x.lstrip('0') or '0'
 G['b']=G.PCLBLOCK.map(nkc); G['l']=G.PCLLOT.map(nkc)
 lotc=G.groupby(['PCL_MUN','b','l'])[['LAT','LON']].mean(); blkc=G.groupby(['PCL_MUN','b'])[['LAT','LON']].mean()
-H=M[M.type.isin(TC)&(M.muni!='1222')].copy()
+H=M[M.type.isin(TC)&~M.muni.isin(EXCLUDE)].copy()
+H=H[[(NAME[m[:2]],t) not in HOLD for m,t in zip(H.muni,H.type)]].copy()
 a=H.join(lotc,on=['muni','block','lot']); H['LAT'],H['LON']=a.LAT.values,a.LON.values
 miss=H.LAT.isna(); b=H.loc[miss,['muni','block']].join(blkc,on=['muni','block']); H.loc[miss,'LAT']=b.LAT; H.loc[miss,'LON']=b.LON
 def stories(s):
@@ -39,7 +43,7 @@ for code,mm in meta['munis'].items():
         cond=t.type=='condo'; yb=pd.to_numeric(t.yb,errors='coerce'); cl=pd.to_numeric(t.bcls,errors='coerce')
         J['h'].append([t.block,t.lot,t.qual,t.addr,f(t.land26,int),f(t.impr26,int),f(t.net26,int),f(t.tax25),f(t.net25,int),f(t.sqftRec,int),
             None if cond else f(t.acres),f(yb if 1700<=yb<=2026 else None,int) if pd.notna(yb) else None,f(cl) if pd.notna(cl) else None,
-            None if cond else stories(t.bdesc),gar(t.bdesc),'','',f(t.LAT),f(t.LON),int(bool(t.amb)),TC[t.type]])
+            None if cond else (bdesc.stories if t.type=='TH' else stories)(t.bdesc),(bdesc.garage_spaces if t.type=='TH' else gar)(t.bdesc),'','',f(t.LAT),f(t.LON),int(bool(t.amb)),TC[t.type]])
     cs=d[d.muni==code]
     for t in cs.itertuples():
         J['c'].append([t.block,t.lot,(t.addr or '').strip().upper(),str(t.date.date()),int(t.price),int(t.sqft),f(t.acres),f(t.yb,int),

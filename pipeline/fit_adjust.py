@@ -9,6 +9,7 @@ three knots, so seasonal swings are not forced onto one straight line. Coefficie
 the valuation date (FIT_TO); later sales stay in the comp library but never inform the rates.
 """
 import numpy as np, pandas as pd, json
+from counties import ACTIVE, EXCLUDE
 
 SRC = 'nj_sf_comps_sr1a_2024_2026.csv'
 REF = pd.Timestamp('2025-10-01')             # TY2026 valuation date; months measured relative to it
@@ -22,7 +23,7 @@ FIT_TO = pd.Timestamp('2025-09-30')       # only pre-valuation-date sales inform
 MIN_CLS = 20                             # class levels with fewer fitting sales merge into the neighbouring band
 
 d = pd.read_csv(SRC, dtype=str)
-d = d[d['COUNTY-DISTRICT'] != '1222'].copy()                       # South Plainfield excluded by decision
+d = d[~d['COUNTY-DISTRICT'].isin(EXCLUDE)].copy()                       # South Plainfield excluded by decision
 num = lambda c: pd.to_numeric(d[c], errors='coerce')
 d['price'] = num('SALE-PRICE'); d['sqft'] = num('LIVING-SPACE'); d['acres'] = num('CALCULATED-ACREAGE')
 yb = num('YEAR-CONSTRUCTED').where(lambda x: x.between(1700, 2026)); d['yb'] = yb.fillna(pd.to_numeric(d['YEAR-BUILT'], errors='coerce'))
@@ -177,7 +178,7 @@ json.dump({'county_coef': county_coef, 'ref_date': str(REF.date()), 'fit_to': st
 for s, n in steps: print(f'{s}: {n}')
 print('\nOverall hold-out: n', len(ae), 'median abs err', round(ae['abs'].median(), 3), 'within10', round((ae['abs'] < .1).mean(), 3),
       'median signed', round(ae.err.median(), 3))
-for cty in ['Bergen', 'Essex', 'Middlesex']:
+for cty in ACTIVE:
     m = ae.muni.isin(res[res['COUNTY'] == cty]['COUNTY-DISTRICT'])
     print(cty, 'median abs', round(ae[m]['abs'].median(), 3), 'within10', round((ae[m]['abs'] < .1).mean(), 3))
 print('\nCounty coefficients (practical):')
