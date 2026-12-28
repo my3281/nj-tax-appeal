@@ -41,16 +41,25 @@ def predict(Z,coef,icpt): return icpt+sum(Z[c]*coef[c] for c in Z.columns)
 cc={}; d['outlier']=False
 for (t,cty),g in d.groupby(['type','p_cty']) if 'p_cty' in d else []: pass
 d['county']=d.muni.str[:2].map(NAME)
+# A county with few sales of a type cannot fix its own rates: below MIN_CTY sales its model is pulled toward the model of all
+# covered counties for that type, the more the fewer its sales. With no sales at all it uses that model as it is.
+MIN_CTY=150; state={}
+for t,g in d.groupby('type'):
+    g=g[g.date<=FIT_TO]; Z=design(X.loc[g.index],X.loc[g.index].median()); D=pd.get_dummies(d.loc[g.index,'muni'],drop_first=True,dtype=float)
+    ZZ=pd.concat([Z,D],axis=1); c0,i0=ridge(ZZ,y.loc[g.index],{},1.0); r=y.loc[g.index]-predict(ZZ,c0,i0); s=1.4826*np.median(np.abs(r-np.median(r)))
+    k=(np.abs(r-np.median(r))<3.5*s).values; c0,_=ridge(ZZ[k],y.loc[g.index][k],{},1.0); state[t]={c:c0[c] for c in COLS+MISS}
 for (t,cty),g in d.groupby(['type','county']):
-    idx=g.index
+    idx=g.index; small=len(g)<MIN_CTY; prior,lam=(state[t],600.0/len(g)) if small else ({},1.0)
     for it in range(2):
         Z=design(X.loc[idx],X.loc[idx].median()); D=pd.get_dummies(d.loc[idx,'muni'],drop_first=True,dtype=float)
-        ZZ=pd.concat([Z,D],axis=1); coef,icpt=ridge(ZZ,y.loc[idx],{},1.0); r=y.loc[idx]-predict(ZZ,coef,icpt)
+        ZZ=pd.concat([Z,D],axis=1); coef,icpt=ridge(ZZ,y.loc[idx],prior,lam); r=y.loc[idx]-predict(ZZ,coef,icpt)
         if it==0:
             s=1.4826*np.median(np.abs(r-np.median(r))); keep=np.abs(r-np.median(r))<3.5*s
             d.loc[idx[~keep.values],'outlier']=True; idx=idx[keep.values]
             idx=idx[(d.loc[idx,'date']<=FIT_TO).values]          # county rates from pre-valuation-date sales
     cc[(t,cty)]={c:coef[c] for c in COLS+MISS}
+for t in state:
+    for cty in NAME.values(): cc.setdefault((t,cty),state[t])
 for t,g in d.groupby('type'): st(t,'outliers over 3.5 sigma removed',int((~g.outlier).sum()))
 d=d[~d.outlier]; X=X.loc[d.index]; y=y.loc[d.index]
 SIGN={'ln_sqft':1,'ln_lot':1,'gar':1,'age':-1}

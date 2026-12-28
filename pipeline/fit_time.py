@@ -8,7 +8,8 @@ For each county and property type, a robust (Huber) log-price regression on the 
                 + missing-value indicators + municipality fixed effects
 A two-, three- or four-family type with fewer than MIN_N sales uses its county's pooled two- to four-family slope,
 fitted the same way on all those sales together with an indicator for each unit count.
-Townhouses with fewer than MIN_N sales use their county's single-family slope.
+If the county has fewer than MIN_N two- to four-family sales in all, or fewer than MIN_N condo sales, the slope of all covered
+counties together is used for that type. Townhouses with fewer than MIN_N sales use their county's single-family slope.
 Writes time_slopes.csv and sets months = slope and months_h1..3 = 0 in every municipality's rates.
 """
 import json, numpy as np, pandas as pd, statsmodels.api as sm
@@ -50,16 +51,19 @@ def slope(g, units=False):
     f = sm.RLM(np.log(g.price), Z, M=sm.robust.norms.HuberT()).fit()
     return float(f.params['months']), float(f.bse['months'])
 
+state24 = slope(d[d.type.isin(['2', '3', '4'])], units=True)      # all covered counties together, for counties with few sales
+stateC = slope(d[d.type == 'C'])
 out, S = [], {}
 for cty in COUNTY.values():
     g24 = d[(d.county == cty) & d.type.isin(['2', '3', '4'])]
-    pooled = slope(g24, units=True)
+    small24 = len(g24) < MIN_N
+    pooled = state24 if small24 else slope(g24, units=True)
     single = slope(d[(d.county == cty) & (d.type == '1')])
     for t in TYPES:
         g = d[(d.county == cty) & (d.type == t)]
-        own = t in ('1', 'C') or len(g) >= MIN_N
-        b, se = slope(g) if own else single if t == 'T' else pooled
-        src = 'own' if own else 'county single-family' if t == 'T' else f'pooled two- to four-family ({len(g24)} sales)'
+        own = t == '1' or len(g) >= MIN_N
+        b, se = slope(g) if own else single if t == 'T' else stateC if t == 'C' else pooled
+        src = 'own' if own else 'county single-family' if t == 'T' else 'all counties, condo' if t == 'C' else 'all counties, two- to four-family' if small24 else f'pooled two- to four-family ({len(g24)} sales)'
         S[(cty, t)] = b
         out.append(dict(county=cty, type=TYPES[t], sales=len(g), slope_per_month=round(b, 5), se=round(se, 5),
                         per_year=f'{100 * (np.exp(12 * b) - 1):+.1f}%', source=src))

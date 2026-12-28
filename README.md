@@ -10,10 +10,11 @@ Enter a county, municipality, address and the home's living area. The tool picks
 
 | | |
 |---|---|
-| Area | Bergen, Camden, Essex and Middlesex counties (South Plainfield excluded) |
-| Homes | 537,816 detached single-family homes, 55,891 townhouses and semi-detached homes, 79,712 two- to four-family homes, 90,367 condo units (all Class 2) |
-| Held back | Two- to four-family homes in Camden County: too few sales for a reliable result (`HOLD` in `pipeline/counties.py`) |
-| Comparable sales | 30,488 usable SR-1A sales, Jan 2024 – Jun 2026 |
+| Area | 18 of New Jersey's 21 counties |
+| Not covered | Hudson (missing building classes and condo unit numbers); Monmouth and Somerset (annual reassessment: about half of their sales are coded NU 27, which is not used); South Plainfield, Delran, Upper Twp, Paterson and Plainfield (key fields missing) |
+| Homes | 1,561,231 detached single-family homes, 153,989 townhouses and semi-detached homes, 127,228 two- to four-family homes, 225,037 condo units (all Class 2) |
+| Held back | County and type pairs with fewer than 30 testable sales or a median error over 20% (`HOLD` in `pipeline/counties.py`) |
+| Comparable sales | 87,809 usable SR-1A sales, Jan 2024 – Jun 2026 |
 | Tax year | 2026 (valuation date October 1, 2025) |
 
 ## Data sources (all public)
@@ -43,16 +44,37 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 
 | Type | Sales tested | Median abs. error | Mean abs. error | Within 10% | No result |
 |---|---|---|---|---|---|
-| Single-family | 8,914 | 10.7% | 14.8% | 47% | 959 |
-| Townhouse / semi-detached | 1,356 | 8.5% | 14.3% | 56% | 146 |
-| Two-family | 909 | 12.8% | 18.2% | 40% | 241 |
-| Three-family | 317 | 14.7% | 19.6% | 35% | 43 |
-| Four-family | 55 | 11.4% | 16.1% | 46% | 30 |
-| Condo unit | 2,575 | 6.9% | 10.1% | 63% | 141 |
+| Single-family | 28,119 | 10.6% | 14.9% | 47% | 3,974 |
+| Townhouse / semi-detached | 3,813 | 7.5% | 11.8% | 61% | 441 |
+| Two-family | 1,785 | 13.2% | 18.3% | 40% | 617 |
+| Three-family | 379 | 14.5% | 19.1% | 36% | 88 |
+| Four-family | 81 | 10.8% | 14.9% | 47% | 89 |
+| Condo unit | 6,188 | 7.0% | 10.7% | 63% | 383 |
 
-"No result" counts sales with no comp inside the hard limits; they are not in the error columns. Two- to four-family rows include Camden County sales, whose homes are held back from the app.
+"No result" counts sales with no comp inside the hard limits; they are not in the error columns. The table includes the held-back pairs.
 
-Camden County alone: single-family 11.3%, condo 6.8%, townhouse 12.4% (Camden City townhouses 25%, Gloucester City 20%, Gloucester Twp 9%, Winslow 8%), two-family 24%.
+Median absolute error by county (a dash = held back):
+
+| County | Single-family | Townhouse / semi-detached | Two-family | Three-family | Four-family | Condo unit |
+|---|---|---|---|---|---|---|
+| Atlantic | 12.5% | 9.1% | – | – | – | 12.0% |
+| Bergen | 11.0% | 6.4% | 11.5% | 5.7% | 32.0% | 7.2% |
+| Burlington | 9.8% | 6.2% | 16.4% | – | – | 5.3% |
+| Camden | 11.3% | 12.4% | – | – | – | 6.8% |
+| Cape May | 16.4% | – | 7.5% | – | – | 10.6% |
+| Cumberland | 15.7% | – | 18.7% | – | – | – |
+| Essex | 12.8% | 7.7% | 13.3% | 15.0% | 11.6% | 7.8% |
+| Gloucester | 8.4% | 4.9% | – | – | – | 5.0% |
+| Hunterdon | 9.4% | 8.4% | – | – | – | 5.4% |
+| Mercer | 9.9% | 9.7% | 15.3% | – | – | 5.7% |
+| Middlesex | 8.7% | 6.5% | 14.2% | 11.4% | 4.0% | 6.4% |
+| Morris | 10.2% | 5.3% | – | – | – | 5.3% |
+| Ocean | 11.0% | 7.9% | 13.3% | – | – | 7.9% |
+| Passaic | 9.2% | 5.2% | 10.1% | – | – | 5.0% |
+| Salem | 15.3% | – | – | – | – | – |
+| Sussex | 11.5% | 7.4% | – | – | – | 6.5% |
+| Union | 11.4% | 9.2% | 13.0% | – | – | 6.0% |
+| Warren | 8.6% | 5.6% | – | – | – | 7.2% |
 
 Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
 
