@@ -1,7 +1,7 @@
 import pandas as pd, numpy as np, json, re, os, sys
 sys.path.insert(0,'..')
 import bdesc
-from counties import ACTIVE, EXCLUDE, HOLD, NAME, parcel_file
+from counties import ACTIVE, EXCLUDE, HOLD, HOLD_TOWN, NAME, parcel_file
 DATA=sys.argv[1]   # docs/data dir to augment in place
 M=pd.read_pickle('modiv.pkl')
 d=pd.read_pickle('comps_mt.pkl'); K=json.load(open('coef_mt.json'))
@@ -16,7 +16,7 @@ def nkc(x):
 G['b']=G.PCLBLOCK.map(nkc); G['l']=G.PCLLOT.map(nkc)
 lotc=G.groupby(['PCL_MUN','b','l'])[['LAT','LON']].mean(); blkc=G.groupby(['PCL_MUN','b'])[['LAT','LON']].mean()
 H=M[M.type.isin(TC)&~M.muni.isin(EXCLUDE)].copy()
-H=H[[(NAME[m[:2]],t) not in HOLD for m,t in zip(H.muni,H.type)]].copy()
+H=H[[(NAME[m[:2]],t) not in HOLD and t not in HOLD_TOWN.get(m,[]) for m,t in zip(H.muni,H.type)]].copy()
 a=H.join(lotc,on=['muni','block','lot']); H['LAT'],H['LON']=a.LAT.values,a.LON.values
 miss=H.LAT.isna(); b=H.loc[miss,['muni','block']].join(blkc,on=['muni','block']); H.loc[miss,'LAT']=b.LAT; H.loc[miss,'LON']=b.LON
 def stories(s):
@@ -37,6 +37,8 @@ CC=json.load(open(os.environ.get('SF_COEF','../county_coef.json')))
 cnt={}
 for code,mm in meta['munis'].items():
     J=json.load(open(f'{DATA}/m{code}.json'))
+    held=HOLD_TOWN.get(code,[]); mm['held']=[{'1F':'1',**TC}[t] for t in held]      # the page says why these types are missing
+    if '1F' in held: J['h']=[]; mm['n']=0
     J['h']=[r[:20]+['1'] for r in J['h']]; J['c']=[r[:15]+['1',''] for r in J['c']]
     hs=H[H.muni==code].sort_values('addr')
     for t in hs.itertuples():

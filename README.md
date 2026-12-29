@@ -12,8 +12,8 @@ Enter a county, municipality, address and the home's living area. The tool picks
 |---|---|
 | Area | 18 of New Jersey's 21 counties |
 | Not covered | Hudson (missing building classes and condo unit numbers); Monmouth and Somerset (annual reassessment: about half of their sales are coded NU 27, which is not used); South Plainfield, Delran, Upper Twp, Paterson and Plainfield (key fields missing) |
-| Homes | 1,561,231 detached single-family homes, 153,989 townhouses and semi-detached homes, 127,228 two- to four-family homes, 225,037 condo units (all Class 2) |
-| Held back | County and type pairs with fewer than 30 testable sales or a median error over 20% (`HOLD` in `pipeline/counties.py`) |
+| Homes | 1,533,596 detached single-family homes, 137,856 townhouses and semi-detached homes, 119,104 two- to four-family homes, 222,936 condo units (all Class 2) |
+| Held back | County and type pairs with fewer than 30 testable sales or a median error over 20% (`HOLD` in `pipeline/counties.py`); town and type pairs with a median error over 20% on at least 15 tested sales, 24 pairs in 22 towns (`HOLD_TOWN`) |
 | Comparable sales | 87,809 usable SR-1A sales, Jan 2024 – Jun 2026 |
 | Tax year | 2026 (valuation date October 1, 2025) |
 
@@ -51,7 +51,7 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 | Four-family | 81 | 10.8% | 14.9% | 47% | 89 |
 | Condo unit | 6,188 | 7.0% | 10.7% | 63% | 383 |
 
-"No result" counts sales with no comp inside the hard limits; they are not in the error columns. The table includes the held-back pairs.
+"No result" counts sales with no comp inside the hard limits; they are not in the error columns. The table includes the held-back county and town pairs.
 
 Median absolute error by county (a dash = held back):
 
