@@ -10,11 +10,11 @@ Enter a county, municipality, address and the home's living area. The tool picks
 
 | | |
 |---|---|
-| Area | 18 of New Jersey's 21 counties |
-| Not covered | Hudson (missing building classes and condo unit numbers); Monmouth and Somerset (annual reassessment: about half of their sales are coded NU 27, which is not used); South Plainfield, Delran, Upper Twp, Paterson and Plainfield (key fields missing) |
-| Homes | 1,533,596 detached single-family homes, 137,856 townhouses and semi-detached homes, 119,104 two- to four-family homes, 222,936 condo units (all Class 2) |
-| Held back | County and type pairs with fewer than 30 testable sales or a median error over 20% (`HOLD` in `pipeline/counties.py`); town and type pairs with a median error over 20% on at least 15 tested sales, 24 pairs in 22 towns (`HOLD_TOWN`) |
-| Comparable sales | 87,809 usable SR-1A sales, Jan 2024 – Jun 2026 |
+| Area | 20 of New Jersey's 21 counties |
+| Not covered | Hudson (missing building classes and condo unit numbers); South Plainfield, Delran, Upper Twp, Paterson and Plainfield (key fields missing) |
+| Homes | 1,767,445 detached single-family homes, 166,037 townhouses and semi-detached homes, 117,222 two- to four-family homes, 254,837 condo units (all Class 2) |
+| Release standard | A property type is published in a county only with at least 30 testable sales and a median error of 20% or less (`HOLD` in `pipeline/counties.py`), and is left out of a single town when its median error there is over 20% on at least 15 tested sales, 27 cases in 25 towns (`HOLD_TOWN`) |
+| Comparable sales | 109,021 SR-1A sales, Jan 2024 – Jun 2026, of which 13,761 are NU 27 sales |
 | Tax year | 2026 (valuation date October 1, 2025) |
 
 ## Data sources (all public)
@@ -34,7 +34,7 @@ Home features are read straight from MOD-IV (`pipeline/build_homes.py`, `pipelin
 
 ## Method
 
-1. **Comparable selection.** Same municipality and same property type (single-family, townhouse / semi-detached, two-, three- or four-family, condo); usable single-lot sale (state `U`, and no NU code from the assessor on any record of the deed) in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Hard limits, never relaxed: living area 80–120% of the subject's, lot 75–125%, year built ±10/±15/±20/±30 years for a subject under 20, 20–49, 50–79 and 80+ years old. Within ±1 building class and the same stories; if fewer than 3 qualify, these two (not the dates) are relaxed once to ±2 classes and any stories. Sales with no location are left out. Qualifying sales on the subject's street within 0.8 km (for a condo, units in the same complex) come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
+1. **Comparable selection.** Same municipality and same property type (single-family, townhouse / semi-detached, two-, three- or four-family, condo); usable single-lot sale (state `U`, or non-usable only as NU 27, and no NU code from the assessor on any record of the deed) in the pre-tax year, 10/1/2024–9/30/2025, as the state and county tax board guides require. The window is never widened and later sales are never used. Hard limits, never relaxed: living area 80–120% of the subject's, lot 75–125%, year built ±10/±15/±20/±30 years for a subject under 20, 20–49, 50–79 and 80+ years old. Within ±1 building class and the same stories; if fewer than 3 qualify, these two (not the dates) are relaxed once to ±2 classes and any stories. Sales with no location are left out. Qualifying sales on the subject's street within 0.8 km (for a condo, units in the same complex) come first; the rest are ranked by distance, living area, age, lot, class and sale date. Comps are adjusted in that order and up to five within the 25% gross / 15% net limits are used (appeals take 3 to 5). The comparable grid shows the comps used, then every other candidate sale, each adjusted, with its similarity points per feature and the rule or limit it fails marked in red.
 2. **Adjustments.** One log-price regression per municipality and property type, fitted only on sales up to 9/30/2025: living area and lot (logs), age, stories, garage spaces, building class as bands (each band its own price level), shrunk toward the county model for that type when sales are few, with extra shrinkage on the class bands; condos are not adjusted for lot or stories. Coefficients with an implausible sign are set to zero. Time is one straight-line trend per county and property type (`fit_time.py`): a robust (Huber) log-price regression on the county's sales in the comp window, with the same features and municipality fixed effects; a two- to four-family type with fewer than 100 such sales uses the county's pooled two- to four-family trend (with a term for each unit count). Slopes are in `pipeline/time_slopes.csv`. A comp whose gross adjustment exceeds 25% or net adjustment exceeds 15% is replaced.
 3. **Value.** Weighted average of the 3–5 adjusted prices (lower gross adjustment, higher weight).
 4. **Chapter 123.** Assessment ÷ value compared with the municipality's average ratio ±15% (ratios above 100% count as 100%). In towns that revalued for 2026 the standard is 100% of market value, flagged only beyond a 10% margin. Over-assessed homes get a corrected assessment (value × average ratio) and an estimated yearly overpayment.
@@ -44,37 +44,39 @@ Leave-one-out test on sales of 10/1/2024 – 9/30/2025 (median of |estimate ÷ p
 
 | Type | Sales tested | Median abs. error | Mean abs. error | Within 10% | No result |
 |---|---|---|---|---|---|
-| Single-family | 28,119 | 10.6% | 14.9% | 47% | 3,974 |
-| Townhouse / semi-detached | 3,813 | 7.5% | 11.8% | 61% | 441 |
-| Two-family | 1,785 | 13.2% | 18.3% | 40% | 617 |
-| Three-family | 379 | 14.5% | 19.1% | 36% | 88 |
-| Four-family | 81 | 10.8% | 14.9% | 47% | 89 |
-| Condo unit | 6,188 | 7.0% | 10.7% | 63% | 383 |
+| Single-family | 30,754 | 10.5% | 14.7% | 48% | 4,084 |
+| Townhouse / semi-detached | 4,295 | 7.3% | 11.4% | 62% | 458 |
+| Two-family | 1,873 | 13.0% | 18.4% | 40% | 677 |
+| Three-family | 392 | 14.4% | 19.0% | 38% | 96 |
+| Four-family | 86 | 11.7% | 15.8% | 45% | 94 |
+| Condo unit | 6,680 | 6.9% | 10.4% | 64% | 378 |
 
-"No result" counts sales with no comp inside the hard limits; they are not in the error columns. The table includes the held-back county and town pairs.
+The test sales are state-usable (`U`) sales only; NU 27 sales serve as comps. "No result" counts sales with no comp inside the hard limits; they are not in the error columns. The table includes the held-back county and town pairs.
 
 Median absolute error by county (a dash = held back):
 
 | County | Single-family | Townhouse / semi-detached | Two-family | Three-family | Four-family | Condo unit |
 |---|---|---|---|---|---|---|
 | Atlantic | 12.5% | 9.1% | – | – | – | 12.0% |
-| Bergen | 11.0% | 6.4% | 11.5% | 5.7% | 32.0% | 7.2% |
-| Burlington | 9.8% | 6.2% | 16.4% | – | – | 5.3% |
-| Camden | 11.3% | 12.4% | – | – | – | 6.8% |
-| Cape May | 16.4% | – | 7.5% | – | – | 10.6% |
-| Cumberland | 15.7% | – | 18.7% | – | – | – |
-| Essex | 12.8% | 7.7% | 13.3% | 15.0% | 11.6% | 7.8% |
-| Gloucester | 8.4% | 4.9% | – | – | – | 5.0% |
-| Hunterdon | 9.4% | 8.4% | – | – | – | 5.4% |
-| Mercer | 9.9% | 9.7% | 15.3% | – | – | 5.7% |
-| Middlesex | 8.7% | 6.5% | 14.2% | 11.4% | 4.0% | 6.4% |
-| Morris | 10.2% | 5.3% | – | – | – | 5.3% |
-| Ocean | 11.0% | 7.9% | 13.3% | – | – | 7.9% |
+| Bergen | 10.8% | 6.2% | 10.8% | – | – | 6.9% |
+| Burlington | 9.8% | 6.2% | 16.7% | – | – | 5.4% |
+| Camden | 11.4% | 12.4% | – | – | – | 6.9% |
+| Cape May | 16.1% | – | 7.3% | – | – | 10.6% |
+| Cumberland | 15.7% | – | 19.0% | – | – | – |
+| Essex | 12.9% | 7.8% | 13.0% | 14.7% | 11.7% | 7.9% |
+| Gloucester | 8.3% | 5.1% | – | – | – | 4.8% |
+| Hunterdon | 9.6% | 7.7% | – | – | – | 5.4% |
+| Mercer | 9.9% | 9.7% | 15.8% | – | – | 5.7% |
+| Middlesex | 8.7% | 6.5% | 14.7% | – | – | 6.3% |
+| Monmouth | 9.6% | 6.9% | – | – | – | 6.3% |
+| Morris | 10.2% | 5.9% | – | – | – | 4.8% |
+| Ocean | 10.9% | 7.7% | 13.4% | – | – | 8.1% |
 | Passaic | 9.2% | 5.2% | 10.1% | – | – | 5.0% |
-| Salem | 15.3% | – | – | – | – | – |
-| Sussex | 11.5% | 7.4% | – | – | – | 6.5% |
+| Salem | 15.0% | – | – | – | – | – |
+| Somerset | 9.3% | 5.0% | 8.9% | – | – | 5.5% |
+| Sussex | 11.0% | 8.4% | – | – | – | 5.8% |
 | Union | 11.4% | 9.2% | 13.0% | – | – | 6.0% |
-| Warren | 8.6% | 5.6% | – | – | – | 7.2% |
+| Warren | 8.6% | 5.6% | – | – | – | 7.3% |
 
 Four-family results rest on few sales. Class 4C apartment buildings (5+ units) are not covered: 74 usable sales in the window, unit counts mostly missing, and they are normally valued by the income approach.
 
@@ -113,7 +115,7 @@ node validate2.js            # leave-one-out accuracy
 
 Townhouses, two- to four-family homes and condo units are added afterwards by the scripts in `pipeline/types/` (see its README).
 
-Then run `python fit_time.py` (needs statsmodels) and `python assemble_page.py`. Sales that the assessor coded non-usable, and NU 27 sales, are not used as comps.
+Then run `python fit_time.py` (needs statsmodels) and `python assemble_page.py`. Sales that the assessor coded non-usable are not used as comps. NU 27 sales (closed before a revaluation or reassessment took effect) are used and labelled when the assessor gave no code of their own.
 
 For a new tax year, replace the inputs (MOD-IV list, Chapter 123 table, tax rates, newer SR-1A files), update the valuation date in `fit_adjust.py` and `engine2.js`, and rerun.
 

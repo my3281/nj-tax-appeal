@@ -5,96 +5,108 @@ Atlantic,Three-family,12,0.00956,0.00887,+12.2%,pooled two- to four-family (111 
 Atlantic,Four-family,7,0.00956,0.00887,+12.2%,pooled two- to four-family (111 sales)
 Atlantic,Townhouse / semi-detached,133,-0.00405,0.00447,-4.7%,own
 Atlantic,Condo,720,-0.00244,0.00277,-2.9%,own
-Bergen,Single-family,2887,0.0094,0.00104,+11.9%,own
-Bergen,Two-family,368,0.0008,0.00278,+1.0%,own
-Bergen,Three-family,34,0.0012,0.00262,+1.5%,pooled two- to four-family (410 sales)
-Bergen,Four-family,8,0.0012,0.00262,+1.5%,pooled two- to four-family (410 sales)
-Bergen,Townhouse / semi-detached,200,0.00638,0.00242,+8.0%,own
-Bergen,Condo,978,0.00732,0.0015,+9.2%,own
+Bergen,Single-family,4043,0.00777,0.00077,+9.8%,own
+Bergen,Two-family,497,0.00347,0.00206,+4.3%,own
+Bergen,Three-family,46,0.00262,0.00197,+3.2%,pooled two- to four-family (558 sales)
+Bergen,Four-family,15,0.00262,0.00197,+3.2%,pooled two- to four-family (558 sales)
+Bergen,Townhouse / semi-detached,208,0.00704,0.00222,+8.8%,own
+Bergen,Condo,1231,0.00704,0.00122,+8.8%,own
 Burlington,Single-family,2728,0.00557,0.00091,+6.9%,own
-Burlington,Two-family,67,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Burlington,Three-family,4,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Burlington,Four-family,4,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
+Burlington,Two-family,67,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Burlington,Three-family,5,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Burlington,Four-family,4,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
 Burlington,Townhouse / semi-detached,517,0.0054,0.00136,+6.7%,own
 Burlington,Condo,534,0.00638,0.00135,+8.0%,own
-Camden,Single-family,2519,0.00557,0.00106,+6.9%,own
-Camden,Two-family,72,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Camden,Three-family,6,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Camden,Four-family,5,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Camden,Townhouse / semi-detached,781,0.01029,0.00247,+13.1%,own
-Camden,Condo,318,0.00251,0.00271,+3.1%,own
+Camden,Single-family,2721,0.00588,0.00097,+7.3%,own
+Camden,Two-family,78,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Camden,Three-family,9,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Camden,Four-family,5,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Camden,Townhouse / semi-detached,816,0.00813,0.00233,+10.2%,own
+Camden,Condo,361,0.00286,0.00235,+3.5%,own
 Cape May,Single-family,644,0.00332,0.00304,+4.1%,own
-Cape May,Two-family,63,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Cape May,Three-family,10,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Cape May,Four-family,5,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
+Cape May,Two-family,64,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Cape May,Three-family,10,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Cape May,Four-family,5,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
 Cape May,Townhouse / semi-detached,31,0.00332,0.00304,+4.1%,county single-family
 Cape May,Condo,683,0.00331,0.00217,+4.1%,own
 Cumberland,Single-family,697,0.00658,0.00272,+8.2%,own
-Cumberland,Two-family,78,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Cumberland,Three-family,1,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Cumberland,Four-family,6,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Cumberland,Townhouse / semi-detached,16,0.00658,0.00272,+8.2%,county single-family
-Cumberland,Condo,22,0.0036,0.00058,+4.4%,"all counties, condo"
-Essex,Single-family,2054,0.00762,0.0013,+9.6%,own
-Essex,Two-family,535,0.00653,0.00276,+8.1%,own
-Essex,Three-family,304,0.00481,0.00372,+5.9%,own
-Essex,Four-family,63,0.00727,0.00214,+9.1%,pooled two- to four-family (902 sales)
-Essex,Townhouse / semi-detached,61,0.00762,0.0013,+9.6%,county single-family
-Essex,Condo,522,0.00218,0.00212,+2.7%,own
-Gloucester,Single-family,1758,0.00492,0.00098,+6.1%,own
-Gloucester,Two-family,39,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Gloucester,Three-family,7,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Gloucester,Four-family,3,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Gloucester,Townhouse / semi-detached,183,0.00444,0.00265,+5.5%,own
-Gloucester,Condo,237,0.00293,0.00169,+3.6%,own
-Hunterdon,Single-family,674,0.00793,0.00169,+10.0%,own
-Hunterdon,Two-family,16,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Hunterdon,Three-family,5,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Hunterdon,Four-family,2,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Hunterdon,Townhouse / semi-detached,97,0.00793,0.00169,+10.0%,county single-family
-Hunterdon,Condo,100,0.00437,0.0038,+5.4%,own
-Mercer,Single-family,1299,0.00602,0.00123,+7.5%,own
-Mercer,Two-family,59,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Mercer,Three-family,8,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Mercer,Four-family,3,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
+Cumberland,Two-family,78,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Cumberland,Three-family,1,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Cumberland,Four-family,6,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Cumberland,Townhouse / semi-detached,15,0.00658,0.00272,+8.2%,county single-family
+Cumberland,Condo,22,0.00376,0.00049,+4.6%,"all counties, condo"
+Essex,Single-family,2223,0.00696,0.00121,+8.7%,own
+Essex,Two-family,548,0.00507,0.00273,+6.3%,own
+Essex,Three-family,308,0.0053,0.00368,+6.6%,own
+Essex,Four-family,66,0.00662,0.00212,+8.3%,pooled two- to four-family (922 sales)
+Essex,Townhouse / semi-detached,61,0.00696,0.00121,+8.7%,county single-family
+Essex,Condo,582,0.00317,0.00192,+3.9%,own
+Gloucester,Single-family,1859,0.00478,0.00093,+5.9%,own
+Gloucester,Two-family,40,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Gloucester,Three-family,7,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Gloucester,Four-family,4,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Gloucester,Townhouse / semi-detached,190,0.00507,0.00261,+6.3%,own
+Gloucester,Condo,257,0.00254,0.00158,+3.1%,own
+Hunterdon,Single-family,754,0.00676,0.00154,+8.5%,own
+Hunterdon,Two-family,26,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Hunterdon,Three-family,6,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Hunterdon,Four-family,3,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Hunterdon,Townhouse / semi-detached,99,0.00676,0.00154,+8.5%,county single-family
+Hunterdon,Condo,112,0.00442,0.00334,+5.4%,own
+Mercer,Single-family,1297,0.00612,0.00123,+7.6%,own
+Mercer,Two-family,59,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Mercer,Three-family,8,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Mercer,Four-family,3,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
 Mercer,Townhouse / semi-detached,516,0.00377,0.00254,+4.6%,own
 Mercer,Condo,227,-0.00093,0.00212,-1.1%,own
-Middlesex,Single-family,2414,0.00523,0.00093,+6.5%,own
-Middlesex,Two-family,175,-0.00282,0.00448,-3.3%,own
-Middlesex,Three-family,14,-0.00202,0.00431,-2.4%,pooled two- to four-family (199 sales)
-Middlesex,Four-family,10,-0.00202,0.00431,-2.4%,pooled two- to four-family (199 sales)
-Middlesex,Townhouse / semi-detached,460,0.00149,0.00164,+1.8%,own
-Middlesex,Condo,899,0.00302,0.00144,+3.7%,own
-Morris,Single-family,2302,0.01,0.0011,+12.8%,own
-Morris,Two-family,51,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Morris,Three-family,3,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Morris,Four-family,5,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Morris,Townhouse / semi-detached,396,0.00378,0.00171,+4.6%,own
-Morris,Condo,253,0.00232,0.00206,+2.8%,own
-Ocean,Single-family,5286,0.00572,0.00092,+7.1%,own
-Ocean,Two-family,135,0.01784,0.00605,+23.9%,own
-Ocean,Three-family,6,0.01494,0.00525,+19.6%,pooled two- to four-family (157 sales)
-Ocean,Four-family,16,0.01494,0.00525,+19.6%,pooled two- to four-family (157 sales)
-Ocean,Townhouse / semi-detached,424,-0.00152,0.00312,-1.8%,own
-Ocean,Condo,501,0.00133,0.00255,+1.6%,own
-Passaic,Single-family,1515,0.00686,0.00104,+8.6%,own
+Middlesex,Single-family,2608,0.00542,0.00085,+6.7%,own
+Middlesex,Two-family,191,-0.00276,0.00424,-3.3%,own
+Middlesex,Three-family,14,-0.00218,0.00407,-2.6%,pooled two- to four-family (215 sales)
+Middlesex,Four-family,10,-0.00218,0.00407,-2.6%,pooled two- to four-family (215 sales)
+Middlesex,Townhouse / semi-detached,464,0.00164,0.00167,+2.0%,own
+Middlesex,Condo,968,0.00261,0.0013,+3.2%,own
+Monmouth,Single-family,3933,0.00708,0.00081,+8.9%,own
+Monmouth,Two-family,173,0.01017,0.00744,+13.0%,own
+Monmouth,Three-family,29,0.00988,0.00684,+12.6%,pooled two- to four-family (212 sales)
+Monmouth,Four-family,10,0.00988,0.00684,+12.6%,pooled two- to four-family (212 sales)
+Monmouth,Townhouse / semi-detached,810,0.00451,0.00166,+5.6%,own
+Monmouth,Condo,472,0.0033,0.00202,+4.0%,own
+Morris,Single-family,2603,0.01,0.001,+12.8%,own
+Morris,Two-family,57,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Morris,Three-family,5,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Morris,Four-family,5,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Morris,Townhouse / semi-detached,484,0.00241,0.00136,+2.9%,own
+Morris,Condo,288,0.00212,0.00179,+2.6%,own
+Ocean,Single-family,5712,0.00556,0.00085,+6.9%,own
+Ocean,Two-family,157,0.01215,0.00555,+15.7%,own
+Ocean,Three-family,7,0.01102,0.0048,+14.1%,pooled two- to four-family (183 sales)
+Ocean,Four-family,19,0.01102,0.0048,+14.1%,pooled two- to four-family (183 sales)
+Ocean,Townhouse / semi-detached,471,0.00075,0.00247,+0.9%,own
+Ocean,Condo,527,0.00118,0.0024,+1.4%,own
+Passaic,Single-family,1514,0.0069,0.00104,+8.6%,own
 Passaic,Two-family,253,0.00203,0.00255,+2.5%,own
 Passaic,Three-family,19,0.00274,0.00254,+3.3%,pooled two- to four-family (279 sales)
 Passaic,Four-family,7,0.00274,0.00254,+3.3%,pooled two- to four-family (279 sales)
 Passaic,Townhouse / semi-detached,175,0.00363,0.00214,+4.5%,own
 Passaic,Condo,237,0.00403,0.00166,+5.0%,own
-Salem,Single-family,397,0.00922,0.00359,+11.7%,own
-Salem,Two-family,23,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Salem,Three-family,3,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Salem,Four-family,1,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Salem,Townhouse / semi-detached,15,0.00922,0.00359,+11.7%,county single-family
-Salem,Condo,0,0.0036,0.00058,+4.4%,"all counties, condo"
-Sussex,Single-family,1006,0.00956,0.00153,+12.2%,own
-Sussex,Two-family,11,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Sussex,Three-family,1,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Sussex,Four-family,3,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Sussex,Townhouse / semi-detached,104,-0.00459,0.00505,-5.4%,own
-Sussex,Condo,92,0.0036,0.00058,+4.4%,"all counties, condo"
+Salem,Single-family,421,0.00935,0.00329,+11.9%,own
+Salem,Two-family,23,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Salem,Three-family,4,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Salem,Four-family,1,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Salem,Townhouse / semi-detached,15,0.00935,0.00329,+11.9%,county single-family
+Salem,Condo,0,0.00376,0.00049,+4.6%,"all counties, condo"
+Somerset,Single-family,1665,0.00628,0.00098,+7.8%,own
+Somerset,Two-family,85,0.00316,0.0062,+3.9%,pooled two- to four-family (100 sales)
+Somerset,Three-family,6,0.00316,0.0062,+3.9%,pooled two- to four-family (100 sales)
+Somerset,Four-family,9,0.00316,0.0062,+3.9%,pooled two- to four-family (100 sales)
+Somerset,Townhouse / semi-detached,223,0.0053,0.0019,+6.6%,own
+Somerset,Condo,517,0.00496,0.00138,+6.1%,own
+Sussex,Single-family,1181,0.00946,0.00128,+12.0%,own
+Sussex,Two-family,23,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Sussex,Three-family,1,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Sussex,Four-family,5,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Sussex,Townhouse / semi-detached,162,-0.00236,0.00305,-2.8%,own
+Sussex,Condo,139,0.00259,0.00302,+3.2%,own
 Union,Single-family,1923,0.00564,0.00127,+7.0%,own
 Union,Two-family,321,0.00949,0.00325,+12.1%,own
 Union,Three-family,26,0.00855,0.00295,+10.8%,pooled two- to four-family (367 sales)
@@ -102,8 +114,8 @@ Union,Four-family,20,0.00855,0.00295,+10.8%,pooled two- to four-family (367 sale
 Union,Townhouse / semi-detached,47,0.00564,0.00127,+7.0%,county single-family
 Union,Condo,169,0.00721,0.00267,+9.0%,own
 Warren,Single-family,591,0.00614,0.00184,+7.6%,own
-Warren,Two-family,44,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Warren,Three-family,4,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
-Warren,Four-family,2,0.0063,0.00116,+7.9%,"all counties, two- to four-family"
+Warren,Two-family,44,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Warren,Three-family,4,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
+Warren,Four-family,2,0.00538,0.00104,+6.7%,"all counties, two- to four-family"
 Warren,Townhouse / semi-detached,98,0.00614,0.00184,+7.6%,county single-family
-Warren,Condo,79,0.0036,0.00058,+4.4%,"all counties, condo"
+Warren,Condo,79,0.00376,0.00049,+4.6%,"all counties, condo"

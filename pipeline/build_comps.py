@@ -1,7 +1,7 @@
 """Build the NJ comparable-sales library: SR1A sales (Sales2025 + Sales2026) joined to the single-family home file (build_homes.py)."""
 import pandas as pd, collections, datetime as dt
 import os
-from counties import CODES
+from counties import CODES, NU27_CODES
 UP = os.environ.get('NJ_DATA', '../raw/')
 v = pd.read_csv('nj_sf_homes.csv', dtype=str)
 
@@ -52,7 +52,8 @@ s = s.drop_duplicates(subset=['key', 'deed_date', 'verified'])
 steps['3 same sale in both files removed'] = len(s); print('dups across files removed', n0 - len(s))
 s['price'] = s.verified.where(s.verified > 0, s.reported)
 st = []
-m = s.un == 'U'; st.append(('4 usable per the state (U)', m.sum()))
+s['nu27'] = (s.un == 'N') & (s.nu == '27') & s.key.map(lambda k: k[0][:2] in NU27_CODES)      # see counties.NU27
+m = (s.un == 'U') | s.nu27; st.append(('4 usable per the state (U), or NU 27 only in a county that takes them', m.sum()))
 m &= ~s.bad; st.append(('4b no NU code from the assessor on any record of the deed', m.sum()))
 m &= s.addl_lot == ''; st.append(('5 single-parcel sale', m.sum()))
 m &= s.price >= 10000; st.append(('6 price >= $10,000', m.sum()))
@@ -61,7 +62,7 @@ m2 = m & (s.living.fillna(0) > 0); st.append(('8 living area recorded', m2.sum()
 for k_, val in sorted(steps.items()): print(f'{k_}: {val}')
 for k_, val in st: print(f'{k_}: {val}')
 print('NU codes among N:', s[s.un == 'N'].nu.value_counts().head(8).to_dict())
-lib = s[m].copy()
+lib = s[m].copy(); lib['NU-TAG'] = lib.nu27.map({True: 'nu27', False: ''}); print('NU 27 sales kept', int(lib.nu27.sum()))
 lib = lib.join(vu, on='key')
 lib['COUNTY-DISTRICT'] = lib.key.map(lambda k: k[0])
 d = pd.to_datetime(lib.deed_date)
@@ -76,7 +77,7 @@ for c in ['CALCULATED-ACREAGE', 'YEAR-CONSTRUCTED', 'BUILDING-CLASS-CODE', 'GARA
     print(c, f"{lib[c].notna().mean()*100:.1f}%")
 cols = ['COUNTY', 'MUNICIPALITY', 'COUNTY-DISTRICT', 'BLOCK', 'LOT', 'QUALIFIER', 'PROPERTY-LOCATION', 'deed_date', 'price', 'reported', 'verified',
         'land_at_sale', 'bldg_at_sale', 'total_at_sale', 'assess_year', 'living', 'sr1a_year_built',
-        'CALCULATED-ACREAGE', 'YEAR-CONSTRUCTED', 'BUILDING-CLASS-CODE', 'GARAGE-TYPE', 'GARAGE-SPACES', 'STYLE', 'STORIES', 'BUILDING-DESCRIPTION', 'file']
+        'CALCULATED-ACREAGE', 'YEAR-CONSTRUCTED', 'BUILDING-CLASS-CODE', 'GARAGE-TYPE', 'GARAGE-SPACES', 'STYLE', 'STORIES', 'BUILDING-DESCRIPTION', 'file', 'NU-TAG']
 out = lib[cols].rename(columns={'deed_date': 'DEED-DATE', 'price': 'SALE-PRICE', 'reported': 'REPORTED-SALES-PRICE', 'verified': 'VERIFIED-SALES-PRICE',
       'land_at_sale': 'ASSESSED-VALUE-LAND', 'bldg_at_sale': 'ASSESSED-VALUE-BLDG', 'total_at_sale': 'ASSESSED-VALUE-TOTAL', 'assess_year': 'ASSESSMENT-YEAR',
       'living': 'LIVING-SPACE', 'sr1a_year_built': 'YEAR-BUILT', 'file': 'SOURCE-FILE'})

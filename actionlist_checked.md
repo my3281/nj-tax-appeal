@@ -12,7 +12,7 @@
   > | All comps | 22,708 | 958 | 4.2% |
   > | In comp window (10/1/2024–9/30/2025) | 11,819 | 563 | 4.8% |
   >
-  > **Code 27** (state code, sale before a revaluation or reassessment takes effect; 1,737 sales): removed from the comps.
+  > **Code 27** (state code, sale before a revaluation or reassessment takes effect): used as comps when the assessor gave no NU code of their own, and labelled “NU 27 sale” in the app. Those with an assessor code stay out.
 - [ ] **Expand coverage to all New Jersey municipalities across all 21 counties.** Keep comparable sales within the subject property’s municipality, including when search criteria are relaxed.
 - [x] **Show straight-line distance in miles and compass direction** from the subject property to each comparable sale (e.g., “0.4 mi NW”).
   > **Comment: Done.**
@@ -35,16 +35,16 @@
 - [x] **Report average comp counts per subject property by property type.** Show the average number of qualifying sales and the average number of those sales with low similarity scores (high similarity). Define and display the score cutoff. Count all qualifying sales before final selection and include properties with zero matches.
   > **Comment: Done.**
   >
-  > 18 counties in the app (Hudson, Monmouth and Somerset not covered), published county and type pairs only.
+  > 20 counties in the app (Hudson not covered), published county and type pairs only. Test subjects are sales the state marked `U`; NU 27 sales count as comps.
   >
   > | Type | Sales in window (test subjects) | Avg. qualifying sales | Median qualifying sales | Avg. high-similarity (score ≤ 10) | Subjects with zero qualifying | Subjects with fewer than 3 high-similarity |
   > | --- | --- | --- | --- | --- | --- | --- |
-  > | Single-family | 32,093 | 18.5 | 6 | 5.1 | 3,974 | 18,335 |
-  > | Townhouse / semi-detached | 4,192 | 12.8 | 7 | 7.1 | 421 | 1,486 |
-  > | Two-family | 2,054 | 8.0 | 3 | 2.6 | 452 | 1,397 |
-  > | Three-family | 352 | 21.3 | 16 | 5.3 | 37 | 171 |
-  > | Four-family | 81 | 6.7 | 3 | 1.1 | 26 | 66 |
-  > | Condo | 6,549 | 25.7 | 12 | 11.1 | 381 | 1,667 |
+  > | Single-family | 34,838 | 18.9 | 6 | 5.2 | 4,084 | 19,522 |
+  > | Townhouse / semi-detached | 4,692 | 13.7 | 8 | 7.9 | 439 | 1,550 |
+  > | Two-family | 2,115 | 7.9 | 3 | 2.7 | 454 | 1,428 |
+  > | Three-family | 304 | 24.5 | 20.5 | 6.1 | 11 | 129 |
+  > | Four-family | 64 | 8.5 | 4 | 1.4 | 11 | 49 |
+  > | Condo | 7,036 | 26.4 | 14 | 11.8 | 376 | 1,673 |
   >
   > Cutoff: score ≤ 10 = high similarity. With fewer than 3 high-similarity comps the result shows “Few close matches” and is at most medium confidence.
   >
@@ -52,9 +52,9 @@
   >
   > | Type | Overall average | Newark share of test subjects | Newark average | Average without Newark |
   > | --- | --- | --- | --- | --- |
-  > | Two-family | 8.0 | 14% (283) | 24.4 | 5.3 |
-  > | Three-family | 21.3 | 72% (254) | 28.5 | 2.7 |
-  > | Four-family | 6.7 | 51% (41) | 12.5 | 0.7 |
+  > | Two-family | 7.9 | 13% (282) | 24.2 | 5.4 |
+  > | Three-family | 24.5 | 84% (254) | 28.5 | 4.2 |
+  > | Four-family | 8.5 | 66% (42) | 12.3 | 1.2 |
   >
   > What counts as a qualifying sale, by its status in the app's comparable grid:
   >

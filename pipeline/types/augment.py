@@ -39,7 +39,7 @@ for code,mm in meta['munis'].items():
     J=json.load(open(f'{DATA}/m{code}.json'))
     held=HOLD_TOWN.get(code,[]); mm['held']=[{'1F':'1',**TC}[t] for t in held]      # the page says why these types are missing
     if '1F' in held: J['h']=[]; mm['n']=0
-    J['h']=[r[:20]+['1'] for r in J['h']]; J['c']=[r[:15]+['1',''] for r in J['c']]
+    J['h']=[r[:20]+['1'] for r in J['h']]; J['c']=[r[:15]+['1','']+r[15:16]*(r[15:16]!=['']) for r in J['c']]      # 18th field, the 'nu27' tag, only where it applies
     hs=H[H.muni==code].sort_values('addr')
     for t in hs.itertuples():
         cond=t.type=='condo'; yb=pd.to_numeric(t.yb,errors='coerce'); cl=pd.to_numeric(t.bcls,errors='coerce')
@@ -49,7 +49,7 @@ for code,mm in meta['munis'].items():
     cs=d[d.muni==code]
     for t in cs.itertuples():
         J['c'].append([t.block,t.lot,(t.addr or '').strip().upper(),str(t.date.date()),int(t.price),int(t.sqft),f(t.acres),f(t.yb,int),
-            f(t.clsv),f(t.sty),f(t.garv,int),f(t.LAT),f(t.LON),f(t.p_net26,int),f(t.p_tax25),TC[t.type],t.p_qual if t.type=='condo' else ''])
+            f(t.clsv),f(t.sty),f(t.garv,int),f(t.LAT),f(t.LON),f(t.p_net26,int),f(t.p_tax25),TC[t.type],t.p_qual if t.type=='condo' else '']+['nu27']*bool(t.nu27))
     json.dump(J,open(f'{DATA}/m{code}.json','w'),separators=(',',':'))
     cty=mm['county']; bt={}; nt={}
     for t,c in TC.items():

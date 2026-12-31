@@ -30,8 +30,8 @@ for _, m in M.iterrows():
                                           'STORIES': 'c26', 'GARAGE-SPACES': 'c21', 'GARAGE-TYPE': 'c20', 'STYLE': 'c25'}).sort_values('addr').itertuples()]
     cs = C[C['COUNTY-DISTRICT'] == code]
     comps = [[t.b, t.l, (t.addr or '').strip().upper(), str(t.date.date()), int(t.price), int(t.sqft), nf(t.acres), nf(t.yb, int),
-              nf(t.clsv), nf(t.sty), nf(t.garv, int), nf(t.LAT), nf(t.LON), nf(t.net26, int), nf(t.tax25)]
-             for t in cs.rename(columns={'PROPERTY-LOCATION': 'addr'}).itertuples()]
+              nf(t.clsv), nf(t.sty), nf(t.garv, int), nf(t.LAT), nf(t.LON), nf(t.net26, int), nf(t.tax25), t.nu_tag if isinstance(t.nu_tag, str) else '']
+             for t in cs.rename(columns={'PROPERTY-LOCATION': 'addr', 'NU-TAG': 'nu_tag'}).itertuples()]
     json.dump({'h': houses, 'c': comps}, open(f'{OUT}/m{code}.json', 'w'), separators=(',', ':'))
     b = {k[2:]: float(r[k]) for k in r.index if k.startswith('b_') and pd.notna(r[k])}
     b['cls_e'] = CC['cls_edges']; b['months_k'] = CC['months_knots']
